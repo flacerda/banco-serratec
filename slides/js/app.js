@@ -60,8 +60,6 @@
     { num: 6, title: 'DQL: Consultas Básicas' },
     { num: 7, title: 'JOINs e Subconsultas' },
     { num: 8, title: 'Agregação, Índices e Views' },
-    { num: 9, title: 'Prova Online' },
-    { num: 10, title: 'Projeto Final' },
   ];
 
   function setupDayList() {
@@ -88,7 +86,7 @@
   // ============================================
 
   function loadDay(dayNum, slideIndex) {
-    if (dayNum < 1 || dayNum > 10) return;
+    if (dayNum < 1 || dayNum > 8) return;
     state.currentDay = dayNum;
 
     const padded = String(dayNum).padStart(2, '0');
