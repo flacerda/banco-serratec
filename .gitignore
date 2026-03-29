@@ -1,0 +1,11 @@
+node_modules/
+.agents/
+.claude/
+exercises/
+package.json
+package-lock.json
+extract-pdf.js
+slides/merge.js
+slides/replace_aluno.js
+slides/professor.html
+Apostila_Banco-de-Dados.pdf

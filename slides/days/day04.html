@@ -1,0 +1,542 @@
+<!-- DIA 4 - DDL: Integridade Referencial e Chaves Estrangeiras -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 4</div>
+  <h1>Integridade Referencial e Chaves Estrangeiras</h1>
+  <h2>FOREIGN KEY, REFERENCES, ALTER TABLE e ON DELETE</h2>
+</section>
+
+<!-- SLIDE 2 — Ponte com o Dia 3 -->
+<section class="slide">
+  <h1>Criamos as Tabelas. E agora?</h1>
+  <p>Ontem criamos as três tabelas do sistema universidade:</p>
+  <div class="concept-grid">
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>docente ✓</h3>
+      <p>id, nome, titulacao</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>curso ✓</h3>
+      <p>id, nome, carga_horaria</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>aluno ✓</h3>
+      <p>id, nome, curso_id</p>
+    </div>
+  </div>
+  <div class="alert alert-warning" style="margin-top:20px">
+    Problema: o campo <strong>curso_id</strong> em aluno é apenas um número solto. O banco não sabe que ele representa um curso real. Um aluno pode ser cadastrado com curso_id = 9999 mesmo que esse curso não exista!
+  </div>
+  <div class="alert alert-info" style="margin-top:10px">
+    Hoje vamos resolver isso com <strong>Foreign Keys</strong> — o mecanismo que garante que os relacionamentos entre tabelas são válidos.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 3 — DER como contexto visual -->
+<section class="slide">
+  <h1>O que Estamos Implementando</h1>
+  <p>Nosso DER define estes relacionamentos. Hoje vamos enforçá-los no banco:</p>
+  <div class="er-diagram" style="flex-direction: column; gap: 25px; margin-top:20px">
+    <div style="display:flex; align-items:center; gap:15px; justify-content:center">
+      <div class="er-entity">
+        <strong>docente</strong><br>
+        <span style="font-size:0.7rem">id, nome, titulacao</span>
+      </div>
+      <span class="er-arrow">(1,1) &#8594; (0,N)</span>
+      <div class="er-entity">
+        <strong>curso</strong><br>
+        <span style="font-size:0.7rem">id, nome, carga_horaria, <u>docente_id</u></span>
+      </div>
+      <span class="er-arrow">(1,1) &#8594; (0,N)</span>
+      <div class="er-entity">
+        <strong>aluno</strong><br>
+        <span style="font-size:0.7rem">id, nome, <u>curso_id</u></span>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:20px">
+    Os campos <u>sublinhados</u> (<strong>docente_id</strong> em curso, <strong>curso_id</strong> em aluno) são as <strong>Chaves Estrangeiras (FK)</strong> — eles criam o vínculo entre as tabelas.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 4 — Integridade Referencial -->
+<section class="slide">
+  <h1>Integridade Referencial</h1>
+  <p>A integridade referencial garante que os <strong>relacionamentos entre tabelas sejam consistentes</strong>.</p>
+  <ul>
+    <li>As chaves estrangeiras (<strong>FOREIGN KEY</strong>) asseguram que os registros referenciem dados válidos</li>
+    <li>Regras de integridade referencial evitam <strong>inserções e exclusões inconsistentes</strong></li>
+  </ul>
+  <div class="concept-grid" style="margin-top:20px">
+    <div class="concept-card" style="border-left:3px solid var(--danger)">
+      <h3>Sem FK</h3>
+      <p>Aluno com curso_id = 9999 é aceito mesmo que o curso não exista</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--success)">
+      <h3>Com FK</h3>
+      <p>O banco verifica: "existe um curso com esse id?" Se não, recusa o registro</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 5 — Definindo FK no CREATE TABLE -->
+<section class="slide">
+  <h1>FK na Criação da Tabela</h1>
+  <p>A forma mais limpa: definir a FK diretamente no <strong>CREATE TABLE</strong>:</p>
+  <div class="code-block"><span class="sql-keyword">CREATE TABLE</span> docente (
+  id        <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
+  nome      <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  titulacao <span class="sql-keyword">VARCHAR</span>(50)  <span class="sql-keyword">NOT NULL</span>
+);
+
+<span class="sql-keyword">CREATE TABLE</span> curso (
+  id            <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
+  nome          <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  carga_horaria <span class="sql-keyword">INT          NOT NULL</span>,
+  docente_id    <span class="sql-keyword">INT          REFERENCES</span> docente(id)
+);
+
+<span class="sql-keyword">CREATE TABLE</span> aluno (
+  id       <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
+  nome     <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  curso_id <span class="sql-keyword">INT          NOT NULL REFERENCES</span> curso(id)
+);</div>
+  <div class="alert alert-warning" style="margin-top:10px">
+    A ordem importa! Você precisa criar a tabela <strong>referenciada</strong> antes da tabela que referencia. Crie <strong>docente</strong> antes de <strong>curso</strong>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 6 — Definindo FK via ALTER TABLE -->
+<section class="slide">
+  <h1>Adicionando FK em Tabelas Existentes</h1>
+  <p>Se as tabelas já foram criadas (como ontem), usamos <strong>ALTER TABLE</strong>:</p>
+  <div class="code-block"><span class="sql-comment">-- Adicionar coluna docente_id na tabela curso</span>
+<span class="sql-keyword">ALTER TABLE</span> curso
+<span class="sql-keyword">ADD COLUMN</span> docente_id <span class="sql-keyword">INT</span>;
+
+<span class="sql-comment">-- Definir FK na tabela curso -> docente</span>
+<span class="sql-keyword">ALTER TABLE</span> curso
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_curso_docente
+<span class="sql-keyword">FOREIGN KEY</span> (docente_id)
+<span class="sql-keyword">REFERENCES</span> docente(id);
+
+<span class="sql-comment">-- Definir FK na tabela aluno -> curso</span>
+<span class="sql-keyword">ALTER TABLE</span> aluno
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_discente_curso
+<span class="sql-keyword">FOREIGN KEY</span> (curso_id)
+<span class="sql-keyword">REFERENCES</span> curso(id);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- SLIDE 7.5 — Pare e Pense: Tabela N:M -->
+<section class="slide">
+  <h1>Pare e Pense: Tabela Associativa</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Imagine que um aluno pode se matricular em várias disciplinas, e uma disciplina tem vários alunos (N:M). Como criar a tabela de ligação?</strong>
+  </div>
+  <p>Crie a tabela <code>matricula</code> ligando <code>discente_id</code> e <code>disciplina_id</code>.</p>
+  <div class="fragment" style="margin-top:15px">
+    <div class="code-block"><span class="sql-keyword">CREATE TABLE</span> matricula (
+  discente_id   <span class="sql-keyword">INT REFERENCES</span> aluno(id),
+  disciplina_id <span class="sql-keyword">INT REFERENCES</span> disciplina(id),
+  data_mat      <span class="sql-keyword">DATE DEFAULT CURRENT_DATE</span>,
+  <span class="sql-keyword">PRIMARY KEY</span> (discente_id, disciplina_id)
+);</div>
+    <div class="alert alert-info" style="margin-top:10px">
+      A <strong>Chave Primária Composta</strong> impede que o mesmo aluno seja matriculado duas vezes na mesma disciplina.
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 8 — Pare e Pense: FK (sem usar INSERT) -->
+<section class="slide">
+  <h1>Pare e Pense: FK</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>O banco tem a FK configurada: aluno.curso_id → curso.id</strong><br>
+    O que acontece em cada situação?
+  </div>
+  <div style="display:flex; flex-direction:column; gap:6px">
+    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Tentativa de cadastrar um aluno com <code>curso_id = 999</code>, mas não existe curso com esse id
+    </div>
+    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
+      <strong style="color:#ff5555">Erro de FK!</strong> <span style="color:var(--text-secondary)">— O banco recusa. A FK exige que o curso_id exista na tabela curso antes de ser referenciado.</span>
+    </div>
+    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> Tentativa de excluir um curso que ainda tem alunos vinculados
+    </div>
+    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
+      <strong style="color:#ff5555">Erro de FK!</strong> <span style="color:var(--text-secondary)">— O banco protege: não pode deletar o curso enquanto alunos apontam para ele.</span>
+    </div>
+    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Cadastrar um aluno com <code>curso_id = 1</code>, sendo que o curso 1 existe
+    </div>
+    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
+      <strong style="color:#50fa7b">Funciona!</strong> <span style="color:var(--text-secondary)">— A FK está satisfeita: o curso referenciado existe na tabela.</span>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 9 — Erros de Integridade Referencial -->
+<section class="slide">
+  <h1>Erros de Integridade Referencial</h1>
+  <p>Quando a FK é violada, o PostgreSQL retorna uma mensagem de erro clara:</p>
+  <div class="code-block"><span class="sql-comment">-- ERRO: curso_id 999 não existe na tabela curso</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id)
+<span class="sql-keyword">VALUES</span> ('João', 999);
+<span class="sql-comment">-- ERROR: insert or update on table "aluno" violates</span>
+<span class="sql-comment">-- foreign key constraint "fk_discente_curso"</span></div>
+  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- ERRO: não pode deletar curso que tem alunos</span>
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = 2;
+<span class="sql-comment">-- ERROR: update or delete on table "curso" violates</span>
+<span class="sql-comment">-- foreign key constraint on table "aluno"</span></div>
+  <div class="alert alert-success" style="margin-top:15px">
+    Esses erros são <strong>proteções</strong> — o banco está impedindo que seus dados fiquem inconsistentes!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 10 — ON DELETE / ON UPDATE -->
+<section class="slide">
+  <h1>ON DELETE e ON UPDATE</h1>
+  <p>Podemos configurar o comportamento quando o registro pai é deletado ou alterado:</p>
+  <table class="table-visual">
+    <tr><th>Opção</th><th>Comportamento</th></tr>
+    <tr><td><strong>RESTRICT</strong> (padrão)</td><td>Impede a deleção/alteração se houver dependentes</td></tr>
+    <tr><td><strong>CASCADE</strong></td><td>Deleta/Atualiza automaticamente os registros dependentes</td></tr>
+    <tr><td><strong>SET NULL</strong></td><td>Define a FK como NULL nos registros dependentes</td></tr>
+    <tr><td><strong>SET DEFAULT</strong></td><td>Define a FK como o valor DEFAULT</td></tr>
+  </table>
+  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- Exemplo com CASCADE no delete e update</span>
+<span class="sql-keyword">ALTER TABLE</span> aluno
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_discente_curso
+<span class="sql-keyword">FOREIGN KEY</span> (curso_id) <span class="sql-keyword">REFERENCES</span> curso(id)
+<span class="sql-keyword">ON DELETE CASCADE ON UPDATE CASCADE</span>;
+<span class="sql-comment">-- Se deletar o curso, os alunos são deletados!</span>
+<span class="sql-comment">-- Se mudar o ID do curso, o curso_id dos alunos muda junto!</span></div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 11 — Pare e Pense: ON DELETE -->
+<section class="slide">
+  <h1>Pare e Pense: ON DELETE</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Qual opção de ON DELETE usar em cada cenário?</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Ao deletar um <strong>curso</strong>, deletar todos os <strong>alunos</strong> do curso
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ CASCADE</strong> <span style="color:var(--text-secondary)">— Remove os registros dependentes junto</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> Não permitir deletar um <strong>departamento</strong> que tem <strong>funcionários</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ RESTRICT</strong> <span style="color:var(--text-secondary)">— Bloqueia a deleção enquanto houver dependentes</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Ao deletar um <strong>docente</strong>, os cursos ficam <strong>sem docente</strong> vinculado
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ SET NULL</strong> <span style="color:var(--text-secondary)">— Define a FK como NULL nos dependentes</span>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12 — Prática: Preparação -->
+<section class="slide">
+  <h1>Vamos praticar! Passo 1: Preparar o Banco</h1>
+  <p>Primeiro, vamos popular as tabelas com dados para testar as FKs:</p>
+  <div class="code-block"><span class="sql-comment">-- Inserir docentes</span>
+<span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao) <span class="sql-keyword">VALUES</span>
+  ('Ana Souza', 'Doutora'),
+  ('Carlos Lima', 'Mestre');
+
+<span class="sql-comment">-- Inserir cursos</span>
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria) <span class="sql-keyword">VALUES</span>
+  ('Engenharia de Software', 3200),
+  ('Ciência de Dados', 2800);
+
+<span class="sql-comment">-- Inserir alunos (curso_id ainda sem FK!)</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span>
+  ('João Silva', 1),
+  ('Maria Santos', 2),
+  ('Pedro Rocha', 1);</div>
+  <div class="alert alert-warning" style="margin-top:10px">
+    Repare: por enquanto nada impede inserir <code>curso_id = 9999</code>. Vamos corrigir isso agora!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12.5 — Prática: Criando as FKs -->
+<section class="slide">
+  <h1>Passo 2: Criar as Foreign Keys</h1>
+  <p>Agora vamos adicionar as FKs nas tabelas existentes:</p>
+  <div class="code-block"><span class="sql-comment">-- Adicionar coluna docente_id na tabela curso</span>
+<span class="sql-keyword">ALTER TABLE</span> curso
+<span class="sql-keyword">ADD COLUMN</span> docente_id <span class="sql-keyword">INT</span>;
+
+<span class="sql-comment">-- Criar FK: curso.docente_id -> docente.id</span>
+<span class="sql-keyword">ALTER TABLE</span> curso
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_curso_docente
+<span class="sql-keyword">FOREIGN KEY</span> (docente_id) <span class="sql-keyword">REFERENCES</span> docente(id);
+
+<span class="sql-comment">-- Criar FK: aluno.curso_id -> curso.id</span>
+<span class="sql-keyword">ALTER TABLE</span> aluno
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_discente_curso
+<span class="sql-keyword">FOREIGN KEY</span> (curso_id) <span class="sql-keyword">REFERENCES</span> curso(id);</div>
+  <div class="alert alert-success" style="margin-top:10px">
+    Pronto! Agora o banco <strong>protege</strong> os relacionamentos. Vamos testar!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12.7 — Prática: Testando as FKs -->
+<section class="slide">
+  <h1>Passo 3: Testar as Proteções</h1>
+  <p>Execute cada comando e observe o resultado:</p>
+  <div class="code-block"><span class="sql-comment">-- TESTE 1: Inserir aluno com curso que NÃO existe</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id)
+<span class="sql-keyword">VALUES</span> ('Lucas Fantasma', 999);
+<span class="sql-comment">-- RESULTADO: ERRO! FK violada</span></div>
+  <div class="code-block" style="margin-top:12px"><span class="sql-comment">-- TESTE 2: Deletar um curso que TEM alunos</span>
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = 1;
+<span class="sql-comment">-- RESULTADO: ERRO! Não pode deletar — alunos dependem dele</span></div>
+  <div class="code-block" style="margin-top:12px"><span class="sql-comment">-- TESTE 3: Inserir aluno com curso válido</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id)
+<span class="sql-keyword">VALUES</span> ('Ana Oliveira', 2);
+<span class="sql-comment">-- RESULTADO: Funciona! O curso 2 existe</span></div>
+  <div class="code-block" style="margin-top:12px"><span class="sql-comment">-- TESTE 4: Vincular docente ao curso</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> docente_id = 1 <span class="sql-keyword">WHERE</span> id = 1;
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> docente_id = 2 <span class="sql-keyword">WHERE</span> id = 2;
+<span class="sql-comment">-- RESULTADO: Funciona! Docentes 1 e 2 existem</span></div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12.8 — Prática: Testando CASCADE -->
+<section class="slide">
+  <h1>Passo 4: Testando ON DELETE CASCADE</h1>
+  <p>Vamos trocar a FK para CASCADE e ver o que acontece ao deletar um curso:</p>
+  <div class="code-block"><span class="sql-comment">-- Remover a FK atual e recriar com CASCADE</span>
+<span class="sql-keyword">ALTER TABLE</span> aluno <span class="sql-keyword">DROP CONSTRAINT</span> fk_discente_curso;
+
+<span class="sql-keyword">ALTER TABLE</span> aluno
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_discente_curso
+<span class="sql-keyword">FOREIGN KEY</span> (curso_id) <span class="sql-keyword">REFERENCES</span> curso(id)
+<span class="sql-keyword">ON DELETE CASCADE</span>;
+
+<span class="sql-comment">-- Verificar quantos alunos temos no curso 1</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> curso_id = 1;
+
+<span class="sql-comment">-- Agora deletar o curso 1</span>
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = 1;
+
+<span class="sql-comment">-- Ver o resultado: os alunos do curso 1 sumiram!</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno;</div>
+  <div class="alert alert-danger" style="margin-top:10px">
+    CASCADE deletou os alunos junto com o curso! Use com cuidado.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12.9 — Prática: Testando SET NULL -->
+<section class="slide">
+  <h1>Passo 5: Testando ON DELETE SET NULL</h1>
+  <p>Vamos recriar os dados e testar com SET NULL:</p>
+  <div class="code-block"><span class="sql-comment">-- Recriar o curso e alunos para testar de novo</span>
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria) <span class="sql-keyword">VALUES</span>
+  ('Engenharia de Software', 3200);
+
+<span class="sql-comment">-- Trocar FK de CASCADE para SET NULL</span>
+<span class="sql-keyword">ALTER TABLE</span> aluno <span class="sql-keyword">DROP CONSTRAINT</span> fk_discente_curso;
+
+<span class="sql-comment">-- curso_id precisa aceitar NULL para SET NULL funcionar</span>
+<span class="sql-keyword">ALTER TABLE</span> aluno <span class="sql-keyword">ALTER COLUMN</span> curso_id <span class="sql-keyword">DROP NOT NULL</span>;
+
+<span class="sql-keyword">ALTER TABLE</span> aluno
+<span class="sql-keyword">ADD CONSTRAINT</span> fk_discente_curso
+<span class="sql-keyword">FOREIGN KEY</span> (curso_id) <span class="sql-keyword">REFERENCES</span> curso(id)
+<span class="sql-keyword">ON DELETE SET NULL</span>;
+
+<span class="sql-comment">-- Inserir alunos no novo curso</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span>
+  ('João Silva', 3),
+  ('Pedro Rocha', 3);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12.95 — Prática: Resultado SET NULL -->
+<section class="slide">
+  <h1>Passo 5: Resultado do SET NULL</h1>
+  <div class="code-block"><span class="sql-comment">-- Verificar os alunos antes</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno;
+
+<span class="sql-comment">-- Deletar o curso</span>
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = 3;
+
+<span class="sql-comment">-- Ver o resultado: alunos continuam, mas curso_id virou NULL!</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno;</div>
+  <div class="concept-grid" style="margin-top:20px">
+    <div class="concept-card" style="border-left:3px solid var(--danger)">
+      <h3>CASCADE</h3>
+      <p>Deletou o curso <strong>e os alunos</strong> junto</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--warning)">
+      <h3>SET NULL</h3>
+      <p>Deletou o curso, alunos ficaram com <strong>curso_id = NULL</strong></p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--success)">
+      <h3>RESTRICT</h3>
+      <p><strong>Bloqueou</strong> a deleção do curso (o que vimos no Passo 3)</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE — Escolha uma Porta (pegadinha) -->
+<section class="slide">
+  <h1>Hora de Escolher!</h1>
+  <p style="font-size:1.3rem; margin-bottom:10px;">Vocês foram ótimos hoje! Como recompensa, escolham uma porta para o fim de semana:</p>
+
+  <div id="doors-container" style="display:flex; gap:30px; justify-content:center; margin-top:30px;">
+    <!-- Porta 1 -->
+    <div class="door-wrapper" onclick="openDoor(this)" style="cursor:pointer; text-align:center;">
+      <div class="door-front" style="width:180px; height:260px; background:linear-gradient(135deg, #50fa7b, #2d8f4e); border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 8px 25px rgba(80,250,123,0.3); transition:transform 0.6s;">
+        <span style="font-size:4rem;">🚪</span>
+        <span style="font-size:1.5rem; font-weight:700; margin-top:10px;">Porta 1</span>
+        <span style="font-size:0.9rem; color:#000; margin-top:5px;">Descanso</span>
+      </div>
+      <div class="door-back" style="display:none; width:180px; height:260px; background:linear-gradient(135deg, var(--danger), #b22); border-radius:15px; align-items:center; justify-content:center; flex-direction:column; box-shadow:0 8px 25px rgba(255,85,85,0.4);">
+        <span style="font-size:3rem;">📝</span>
+        <span style="font-size:1.8rem; font-weight:700; color:#fff;">50</span>
+        <span style="font-size:1rem; color:#fff;">exercícios</span>
+      </div>
+    </div>
+
+    <!-- Porta 2 -->
+    <div class="door-wrapper" onclick="openDoor(this)" style="cursor:pointer; text-align:center;">
+      <div class="door-front" style="width:180px; height:260px; background:linear-gradient(135deg, #00d4ff, #0077b6); border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 8px 25px rgba(0,212,255,0.3); transition:transform 0.6s;">
+        <span style="font-size:4rem;">🚪</span>
+        <span style="font-size:1.5rem; font-weight:700; margin-top:10px;">Porta 2</span>
+        <span style="font-size:0.9rem; color:#000; margin-top:5px;">Surpresa</span>
+      </div>
+      <div class="door-back" style="display:none; width:180px; height:260px; background:linear-gradient(135deg, var(--danger), #b22); border-radius:15px; align-items:center; justify-content:center; flex-direction:column; box-shadow:0 8px 25px rgba(255,85,85,0.4);">
+        <span style="font-size:3rem;">📝</span>
+        <span style="font-size:1.8rem; font-weight:700; color:#fff;">50</span>
+        <span style="font-size:1rem; color:#fff;">exercícios</span>
+      </div>
+    </div>
+
+    <!-- Porta 3 -->
+    <div class="door-wrapper" onclick="openDoor(this)" style="cursor:pointer; text-align:center;">
+      <div class="door-front" style="width:180px; height:260px; background:linear-gradient(135deg, #f1fa8c, #c7a800); border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 8px 25px rgba(241,250,140,0.3); transition:transform 0.6s;">
+        <span style="font-size:4rem;">🚪</span>
+        <span style="font-size:1.5rem; font-weight:700; margin-top:10px;">Porta 3</span>
+        <span style="font-size:0.9rem; color:#000; margin-top:5px;">Diversão</span>
+      </div>
+      <div class="door-back" style="display:none; width:180px; height:260px; background:linear-gradient(135deg, var(--danger), #b22); border-radius:15px; align-items:center; justify-content:center; flex-direction:column; box-shadow:0 8px 25px rgba(255,85,85,0.4);">
+        <span style="font-size:3rem;">📝</span>
+        <span style="font-size:1.8rem; font-weight:700; color:#fff;">50</span>
+        <span style="font-size:1rem; color:#fff;">exercícios</span>
+      </div>
+    </div>
+  </div>
+
+  <p id="doors-message" style="margin-top:25px; font-size:1.4rem; font-weight:700; color:var(--accent); opacity:0; transition:opacity 0.5s;">
+    🎉 Parabéns! Todas as portas levam a 50 exercícios para o fim de semana!
+  </p>
+
+  <div id="doors-reset" style="display:none; margin-top:15px;">
+    <button onclick="resetDoors()" style="background:var(--accent-secondary,#7b68ee); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer;">🔄 Próximo aluno</button>
+  </div>
+
+  <script>
+    function openDoor(wrapper) {
+      var front = wrapper.querySelector('.door-front');
+      var back = wrapper.querySelector('.door-back');
+      front.style.display = 'none';
+      back.style.display = 'flex';
+      wrapper.style.cursor = 'default';
+      wrapper.onclick = null;
+
+      // Mostra botão de reset após abrir
+      document.getElementById('doors-reset').style.display = 'block';
+    }
+
+    function resetDoors() {
+      var allWrappers = document.querySelectorAll('#doors-container .door-wrapper');
+      allWrappers.forEach(function(w) {
+        w.querySelector('.door-front').style.display = 'flex';
+        w.querySelector('.door-back').style.display = 'none';
+        w.style.cursor = 'pointer';
+        w.onclick = function() { openDoor(w); };
+      });
+      document.getElementById('doors-reset').style.display = 'none';
+      document.getElementById('doors-message').style.opacity = '0';
+    }
+  </script>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE — Lista de Exercícios Dia 4 (para download) -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 4</div>
+  <h1>Lista de Exercícios</h1>
+  <h2>20 questões sobre integridade referencial e chaves estrangeiras</h2>
+  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
+    <a href="../exercises/day04-exercicios.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
+      📄 Abrir Exercícios
+    </a>
+    <a href="../exercises/day04-gabarito.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
+      🔒 Abrir Gabarito
+    </a>
+  </div>
+</section>
+
+<!-- SLIDE — Revisão de Fim de Semana: 50 questões (para download) -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Fim de Semana</div>
+  <h1>Revisão Completa</h1>
+  <h2>50 questões cobrindo os Dias 1 a 4</h2>
+  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
+    <a href="../exercises/day04-weekend-exercicios.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
+      📄 Abrir Exercícios
+    </a>
+    <a href="../exercises/day04-weekend-gabarito.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
+      🔒 Abrir Gabarito
+    </a>
+  </div>
+</section>
+
+<!-- SLIDE 13 — Resumo -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Resumo do Dia 4</h1>
+  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
+    <ul>
+      <li><strong>Foreign Keys (FK):</strong> Garantem a Integridade Referencial entre tabelas.</li>
+      <li><strong>REFERENCES:</strong> Liga a FK de uma tabela à PK de outra.</li>
+      <li><strong>ALTER TABLE:</strong> Permite adicionar/remover colunas e constraints de tabelas já criadas.</li>
+      <li><strong>Erros de Integridade:</strong> São proteções contra dados inválidos.</li>
+      <li><strong>ON DELETE / UPDATE:</strong> Controla o que fazer com filhos quando o pai é alterado (CASCADE, RESTRICT, SET NULL).</li>
+    </ul>
+  </div>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Manipulando dados com INSERT, UPDATE e DELETE! 📝</p>
+</section>

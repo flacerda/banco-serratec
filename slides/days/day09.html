@@ -1,0 +1,207 @@
+<!-- DIA 9 - Prova Online -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 9</div>
+  <h1>Prova Online</h1>
+  <h2>Avaliação individual + Entrega do projeto final</h2>
+</section>
+
+<section class="slide">
+  <h1>Orientações da Prova</h1>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Formato</h3>
+      <ul>
+        <li>Prova <strong>individual</strong></li>
+        <li>Realização <strong>online</strong></li>
+        <li>Questões de <strong>múltipla escolha</strong> e <strong>escrita SQL</strong></li>
+        <li>Consulta a anotações pessoais permitida</li>
+        <li>Sem comunicação entre alunos</li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Conteúdo</h3>
+      <ul>
+        <li>Conceitos de banco de dados e SGBD</li>
+        <li>Normalização (1FN, 2FN, 3FN)</li>
+        <li>DDL: CREATE TABLE, ALTER TABLE</li>
+        <li>DML: INSERT, UPDATE, DELETE</li>
+        <li>DQL: SELECT, WHERE, JOINs</li>
+        <li>Agregação: GROUP BY, HAVING</li>
+      </ul>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Revisão Rápida: DDL</h1>
+  <div class="code-block">-- Criar tabela
+CREATE TABLE curso (
+  id            SERIAL PRIMARY KEY,
+  nome          VARCHAR(100) NOT NULL,
+  carga_horaria INT NOT NULL
+);
+
+-- Alterar tabela
+ALTER TABLE curso ADD COLUMN docente_id INT;
+
+-- Chave estrangeira
+ALTER TABLE aluno ADD CONSTRAINT fk_discente_curso
+  FOREIGN KEY (curso_id) REFERENCES curso(id);</div>
+  <div class="alert alert-info" style="margin-top:15px">
+    Lembre: <strong>SERIAL</strong> = auto-incremento | <strong>PRIMARY KEY</strong> = único e obrigatório | <strong>FOREIGN KEY</strong> = vincula tabelas
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Revisão Rápida: DML</h1>
+  <div class="code-block">-- Inserir
+INSERT INTO docente (nome, titulacao)
+VALUES ('Carlos Silva', 'Doutor');
+
+-- Inserir múltiplos
+INSERT INTO aluno (nome, curso_id) VALUES
+  ('João Pereira', 1),
+  ('Maria Oliveira', 2);
+
+-- Atualizar (SEMPRE com WHERE!)
+UPDATE curso SET carga_horaria = 3800 WHERE id = 1;
+
+-- Deletar (SEMPRE com WHERE!)
+DELETE FROM aluno WHERE nome = 'Maria Oliveira';</div>
+  <div class="alert alert-danger" style="margin-top:15px">
+    UPDATE e DELETE <strong>sem WHERE</strong> afetam TODAS as linhas!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Revisão Rápida: DQL e JOINs</h1>
+  <div class="code-block">-- SELECT básico com filtro
+SELECT * FROM aluno WHERE curso_id = 1;
+
+-- ORDER BY + LIMIT
+SELECT nome FROM docente ORDER BY nome ASC LIMIT 5;
+
+-- INNER JOIN
+SELECT d.nome AS aluno, c.nome AS curso
+FROM aluno d
+INNER JOIN curso c ON d.curso_id = c.id;
+
+-- Agregação + GROUP BY + HAVING
+SELECT curso_id, COUNT(*) AS total
+FROM aluno
+GROUP BY curso_id
+HAVING COUNT(*) > 2;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Revisão: Normalização</h1>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h3>1FN</h3>
+      <p>Valores atômicos</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary)">Cada célula tem UM único valor. Sem listas ou grupos repetitivos.</p>
+    </div>
+    <div class="concept-card">
+      <h3>2FN</h3>
+      <p>Dependência total da PK</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary)">Todos os atributos dependem da chave primária INTEIRA.</p>
+    </div>
+    <div class="concept-card">
+      <h3>3FN</h3>
+      <p>Sem dependência transitiva</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary)">Nenhum atributo depende de outro atributo não-chave.</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Dicas para a Prova</h1>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">📝</div>
+      <h3>Leia com atenção</h3>
+      <p>Entenda o que a questão pede antes de responder</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔍</div>
+      <h3>Verifique o SQL</h3>
+      <p>Confira ponto-e-vírgula, aspas e nomes de colunas</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">⚠️</div>
+      <h3>WHERE sempre</h3>
+      <p>Em UPDATE/DELETE, sempre verifique se o WHERE está presente</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔗</div>
+      <h3>JOINs</h3>
+      <p>Identifique qual tabela tem a FK para montar o ON corretamente</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Projeto Final</h1>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Descrição</h3>
+      <p>Modelar e implementar um banco de dados completo para um tema à sua escolha:</p>
+      <ul>
+        <li>Sistema de biblioteca</li>
+        <li>Loja virtual</li>
+        <li>Clínica médica</li>
+        <li>Escola / universidade</li>
+        <li>Restaurante / delivery</li>
+        <li>Rede social simplificada</li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Requisitos Mínimos</h3>
+      <ul>
+        <li>Mínimo <strong>4 tabelas</strong> relacionadas</li>
+        <li>Pelo menos 1 relacionamento <strong>1:N</strong> — (1,1):(0,N)</li>
+        <li>Pelo menos 1 relacionamento <strong>N:M</strong> — (0,N):(0,N)</li>
+        <li>Script SQL com CREATE TABLE + INSERT</li>
+        <li>Mínimo <strong>5 consultas</strong> úteis (com JOIN, GROUP BY)</li>
+        <li>Diagrama ER</li>
+      </ul>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Projeto Final - Entrega</h1>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h3>Entrega</h3>
+      <p>Arquivo .sql com todo o script</p>
+    </div>
+    <div class="concept-card">
+      <h3>Prazo</h3>
+      <p>Dia 10 - apresentação em sala</p>
+    </div>
+    <div class="concept-card">
+      <h3>Apresentação</h3>
+      <p>5-10 minutos por grupo/individual</p>
+    </div>
+  </div>
+  <div class="alert alert-success" style="margin-top:20px">
+    O projeto deve funcionar no PostgreSQL. Teste tudo antes de apresentar!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Boa Prova!</h1>
+  <h2>Leia com atenção, verifique o SQL e confie no que aprendeu!</h2>
+</section>

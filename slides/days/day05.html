@@ -1,0 +1,270 @@
+<!-- DIA 5 - DML: Manipulação de Dados -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 5</div>
+  <h1>DML: Manipulação de Dados</h1>
+  <h2>INSERT INTO, UPDATE, DELETE - Inserindo, atualizando e removendo dados</h2>
+</section>
+
+<!-- SLIDE 2 — Ponte com o Dia 4 -->
+<section class="slide">
+  <h1>Estrutura Pronta. Agora Vamos Preencher.</h1>
+  <p>Nos dias 3 e 4 criamos toda a estrutura do banco:</p>
+  <div class="flow-steps" style="flex-wrap:wrap">
+    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
+      <h4>DDL ✓</h4>
+      <p>CREATE TABLE, constraints, tipos de dados</p>
+    </div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
+      <h4>FK ✓</h4>
+      <p>FOREIGN KEY, integridade referencial, ON DELETE</p>
+    </div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step" style="border-color:var(--accent)">
+      <h4>DML ← Hoje</h4>
+      <p>Inserir, atualizar e deletar dados nas tabelas</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:20px">
+    As tabelas estão vazias. Hoje as preenchemos com dados reais que usaremos nas aulas de SELECT (Dia 6) e JOINs (Dia 7).
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Comandos DML</h1>
+  <p>Os comandos DML são usados para <strong>manipular dados em tabelas</strong>. Eles permitem adicionar, atualizar e excluir registros.</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h3>INSERT INTO</h3>
+      <p>Inserir novos registros</p>
+    </div>
+    <div class="concept-card">
+      <h3>UPDATE</h3>
+      <p>Atualizar registros existentes</p>
+    </div>
+    <div class="concept-card">
+      <h3>DELETE FROM</h3>
+      <p>Remover registros</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>INSERT INTO - Inserindo Dados</h1>
+  <div class="code-block"><span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria)
+<span class="sql-keyword">VALUES</span>
+  ('Engenharia de Software', 3600),
+  ('Ciência da Computação', 4000);
+
+<span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao)
+<span class="sql-keyword">VALUES</span>
+  ('Carlos Silva', 'Doutor'),
+  ('Alice Souza', 'Mestre');
+
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id)
+<span class="sql-keyword">VALUES</span>
+  ('João Pereira', 1),
+  ('Maria Oliveira', 2);</div>
+  <div class="alert alert-info" style="margin-top:10px">
+    Colunas com <strong>SERIAL</strong> (id) não precisam ser informadas — são preenchidas automaticamente.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>INSERT Múltiplo</h1>
+  <p>Inserir <strong>vários registros</strong> de uma vez é mais eficiente:</p>
+  <div class="code-block"><span class="sql-comment">-- Inserir vários alunos de uma vez</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span>
+  ('Alice Costa', 1),
+  ('Pedro Santos', 2),
+  ('Julia Lima', 1),
+  ('Lucas Rocha', 2),
+  ('Camila Dias', 1);</div>
+  <div class="alert alert-success" style="margin-top:10px">
+    INSERT múltiplo é <strong>mais eficiente</strong> do que vários INSERTs individuais!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Pare e Pense: INSERT -->
+<section class="slide">
+  <h1>Pare e Pense: INSERT</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Escreva um INSERT para adicionar um novo docente chamado "Maria Costa" com titulação "Doutora".</strong>
+  </div>
+  <p>Lembre-se: a coluna <code>id</code> é SERIAL (auto-incremento).</p>
+  <div class="fragment" style="margin-top:15px">
+    <div class="code-block"><span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao)
+<span class="sql-keyword">VALUES</span> ('Maria Costa', 'Doutora');</div>
+    <div class="alert alert-info" style="margin-top:10px">
+      Não precisamos informar o <strong>id</strong> — o SERIAL cuida disso automaticamente!
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>UPDATE - Atualizando Dados</h1>
+  <div class="code-block"><span class="sql-comment">-- Atualizar carga horária de um curso</span>
+<span class="sql-keyword">UPDATE</span> curso
+<span class="sql-keyword">SET</span> carga_horaria = 3800
+<span class="sql-keyword">WHERE</span> id = 1;
+
+<span class="sql-comment">-- Atualizar titulação de um docente</span>
+<span class="sql-keyword">UPDATE</span> docente
+<span class="sql-keyword">SET</span> titulacao = 'Doutor'
+<span class="sql-keyword">WHERE</span> nome = 'Alice Souza';
+
+<span class="sql-comment">-- Mudar um aluno de curso</span>
+<span class="sql-keyword">UPDATE</span> aluno
+<span class="sql-keyword">SET</span> curso_id = 2
+<span class="sql-keyword">WHERE</span> nome = 'João Pereira';</div>
+  <div class="alert alert-warning" style="margin-top:10px">
+    <strong>SEMPRE</strong> use WHERE com UPDATE! Sem WHERE, TODAS as linhas são afetadas.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>DELETE FROM - Excluindo Dados</h1>
+  <div class="code-block"><span class="sql-comment">-- Excluir um aluno específico</span>
+<span class="sql-keyword">DELETE FROM</span> aluno
+<span class="sql-keyword">WHERE</span> nome = 'Maria Oliveira';
+
+<span class="sql-comment">-- ERRO! Não pode deletar curso com alunos vinculados</span>
+<span class="sql-keyword">DELETE FROM</span> curso
+<span class="sql-keyword">WHERE</span> id = 2;
+<span class="sql-comment">-- ERROR: update or delete on table "curso" violates</span>
+<span class="sql-comment">-- foreign key constraint "fk_discente_curso"</span></div>
+  <div class="alert alert-danger" style="margin-top:15px">
+    O erro se refere à exclusão na tabela "curso", pois viola a restrição de chave estrangeira "fk_discente_curso" na tabela "aluno". <strong>Primeiro</strong> delete os alunos do curso, <strong>depois</strong> delete o curso.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>PERIGO: UPDATE/DELETE sem WHERE</h1>
+  <div class="alert alert-danger" style="font-size:1.2rem; text-align:center; padding:30px">
+    <strong>NUNCA</strong> execute UPDATE ou DELETE sem WHERE!
+  </div>
+  <div class="comparison" style="margin-top:20px">
+    <div class="comparison-before">
+      <h4>PERIGOSO</h4>
+      <div class="code-block" style="font-size:0.85rem"><span class="sql-comment">-- Atualiza TODOS os cursos!</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = 0;
+
+<span class="sql-comment">-- Deleta TODOS os alunos!</span>
+<span class="sql-keyword">DELETE FROM</span> aluno;</div>
+    </div>
+    <div class="comparison-after">
+      <h4>SEGURO</h4>
+      <div class="code-block" style="font-size:0.85rem"><span class="sql-comment">-- Atualiza apenas o curso com id 1</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = 0
+<span class="sql-keyword">WHERE</span> id = 1;
+
+<span class="sql-comment">-- Deleta apenas o aluno com id 3</span>
+<span class="sql-keyword">DELETE FROM</span> aluno
+<span class="sql-keyword">WHERE</span> id = 3;</div>
+    </div>
+  </div>
+  <div class="alert alert-warning" style="margin-top:15px">
+    Dica: sempre faça um <strong>SELECT</strong> com o mesmo WHERE antes, para ver o que será afetado!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+</section>
+
+
+<!-- Pare e Pense: UPDATE/DELETE -->
+<section class="slide">
+  <h1>Pare e Pense: UPDATE/DELETE</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Qual o erro em cada comando abaixo?</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:6px; margin-top:12px">
+    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent)">
+      <strong>1.</strong> <code>UPDATE aluno SET curso_id = 5;</code>
+    </div>
+    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
+      <strong style="color:#ff5555">Falta o WHERE!</strong> <span style="color:var(--text-secondary)">— Vai alterar TODOS os alunos para o curso 5</span>
+    </div>
+    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent)">
+      <strong>2.</strong> <code>DELETE FROM curso WHERE id = 1;</code> <span style="font-size:0.8rem">(curso tem alunos vinculados)</span>
+    </div>
+    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
+      <strong style="color:#ff5555">Erro de FK!</strong> <span style="color:var(--text-secondary)">— Primeiro delete os alunos do curso, depois delete o curso</span>
+    </div>
+    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent)">
+      <strong>3.</strong> <code>UPDATE docente SET titulacao = 'PhD' WHERE nome = 'Alice';</code>
+    </div>
+    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
+      <strong style="color:#50fa7b">Correto!</strong> <span style="color:var(--text-secondary)">— Tem WHERE e os valores são válidos</span>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Missão Prática: Povoamento</h1>
+  <p>Vamos preencher nosso banco <strong>universidade</strong> para usarmos nas próximas aulas!</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Estrutura Base</h3>
+      <p>Use `INSERT` únicos para 2 docentes. Depois, use um <strong>`INSERT` múltiplo</strong> para adicionar 3 cursos de uma vez vinculados a eles.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Alunos e Ajustes</h3>
+      <p>Insira 5 alunos. Em seguida, a faculdade mudou de ideia: use `UPDATE` para mudar a carga de <strong>todos</strong> os cursos para 4200.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Teste de Segurança</h3>
+      <p>Tente usar `DELETE` num curso que possui alunos para ver o erro de FK. Então, crie e remova um aluno "teste".</p>
+    </div>
+  </div>
+  <div class="alert alert-success" style="margin-top:10px">
+    Esses mesmos dados serão a base das nossas consultas com <strong>SELECT e JOINs</strong> nos Dias 6 e 7!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE — Lista de Exercícios Dia 5 (para download) -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 5</div>
+  <h1>Lista de Exercícios</h1>
+  <h2>30 questões práticas sobre manipulação de dados</h2>
+  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
+    <a href="../exercises/day05-exercicios.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
+      📄 Abrir Exercícios
+    </a>
+    <a href="../exercises/day05-gabarito.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
+      🔒 Abrir Gabarito
+    </a>
+  </div>
+</section>
+
+<!-- SLIDE 15 — Resumo -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Resumo do Dia 5</h1>
+  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
+    <ul>
+      <li><strong>DML:</strong> Comandos para manipular dados (inserir, atualizar, excluir).</li>
+      <li><strong>INSERT:</strong> Adiciona novos registros nas tabelas; o SERIAL preenche IDs sozinho.</li>
+      <li><strong>UPDATE:</strong> Muda valores existentes. <strong>NUNCA use sem WHERE.</strong></li>
+      <li><strong>DELETE:</strong> Remove registros existentes. <strong>NUNCA use sem WHERE.</strong></li>
+    </ul>
+  </div>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Recuperando dados com SELECT, WHERE, ORDER BY e LIMIT! 🔍</p>
+</section>

@@ -1,0 +1,393 @@
+<!-- DIA 8 - Funções de Agregação, Agrupamento, Índices e Views -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 8</div>
+  <h1>Agregação, CASE e Views</h1>
+  <h2>COUNT, SUM, AVG, GROUP BY, HAVING, COALESCE, CASE WHEN, Views</h2>
+</section>
+
+<!-- SLIDE 2 — Ponte com o Dia 7 -->
+<section class="slide">
+  <h1>Combinamos Tabelas. Agora Vamos Calcular.</h1>
+  <p>Nos dias 6 e 7 aprendemos a <strong>consultar e combinar</strong> dados. Hoje vamos um passo além — <strong>calcular</strong> sobre esses dados e organizar o banco para crescer:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>Funções de Agregação</h3>
+      <p>COUNT, SUM, AVG, MIN, MAX — respostas a perguntas como "quantos?" e "qual a média?"</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>GROUP BY + HAVING</h3>
+      <p>Agrupar e filtrar por grupo — "quantos alunos POR CURSO?"</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>Índices</h3>
+      <p>Acelerar buscas em tabelas grandes</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>Views</h3>
+      <p>Salvar consultas complexas como tabelas virtuais reutilizáveis</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 2.1 — COALESCE -->
+<section class="slide">
+  <h1>COALESCE - Lidando com Nulos</h1>
+  <p>Valores <code>NULL</code> podem quebrar cálculos ou ficar feios em relatórios. A função <code>COALESCE</code> resolve isso substituindo o Nulo por um valor padrão:</p>
+  <div class="code-block"><span class="sql-comment">-- Se carga_horaria for NULL, mostra 0</span>
+<span class="sql-keyword">SELECT</span> nome, <span class="sql-function">COALESCE</span>(carga_horaria, 0) <span class="sql-keyword">AS</span> carga_segura
+<span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Pode encadear várias opções: o primeiro que não for NULL vence</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">COALESCE</span>(telefone_celular, telefone_fixo, 'Sem Contato')
+<span class="sql-keyword">FROM</span> aluno;</div>
+  <div class="alert alert-success" style="margin-top:10px">
+    Essencial para exibir <strong>"Não Informado"</strong> no Front-End em vez de deixar espaços em branco!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 2.2 — CASE WHEN -->
+<section class="slide">
+  <h1>CASE WHEN - "IF" no SQL</h1>
+  <p>Permite criar lógica condicional direto na consulta, gerando novas colunas baseadas em regras:</p>
+  <div class="code-block"><span class="sql-keyword">SELECT</span>
+  nome,
+  carga_horaria,
+  <span class="sql-keyword">CASE</span>
+    <span class="sql-keyword">WHEN</span> carga_horaria > 3800 <span class="sql-keyword">THEN</span> 'Longo'
+    <span class="sql-keyword">WHEN</span> carga_horaria <span class="sql-keyword">BETWEEN</span> 3000 <span class="sql-keyword">AND</span> 3800 <span class="sql-keyword">THEN</span> 'Médio'
+    <span class="sql-keyword">ELSE</span> 'Curto'
+  <span class="sql-keyword">END AS</span> duracao
+<span class="sql-keyword">FROM</span> curso;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Funções de Agregação</h1>
+  <p>As funções de agregação permitem realizar <strong>cálculos sobre grupos de dados</strong>:</p>
+  <table class="table-visual">
+    <tr><th>Função</th><th>O que faz</th><th>Exemplo</th></tr>
+    <tr><td><strong>COUNT(*)</strong></td><td>Conta registros</td><td>Quantos alunos temos?</td></tr>
+    <tr><td><strong>SUM()</strong></td><td>Soma valores</td><td>Soma das cargas horárias</td></tr>
+    <tr><td><strong>AVG()</strong></td><td>Média dos valores</td><td>Carga horária média</td></tr>
+    <tr><td><strong>MIN()</strong></td><td>Menor valor</td><td>Menor carga horária</td></tr>
+    <tr><td><strong>MAX()</strong></td><td>Maior valor</td><td>Maior carga horária</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Funções de Agregação - Exemplos</h1>
+  <div class="code-block"><span class="sql-comment">-- Quantos alunos temos?</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">COUNT</span>(*) <span class="sql-keyword">FROM</span> aluno;
+
+<span class="sql-comment">-- Carga horária média dos cursos</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Maior carga horária</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">MAX</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Menor carga horária</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">MIN</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Soma total das cargas horárias</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">SUM</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Agrupamento de Dados (GROUP BY)</h1>
+  <p>O <strong>GROUP BY</strong> agrupa dados com base em um atributo específico, permitindo aplicar funções de agregação <strong>por grupo</strong>:</p>
+  <div class="code-block"><span class="sql-comment">-- Quantos alunos por curso</span>
+<span class="sql-keyword">SELECT</span> curso_id, <span class="sql-function">COUNT</span>(*)
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">GROUP BY</span> curso_id;
+
+<span class="sql-comment">-- Carga horária média por docente (usando JOIN)</span>
+<span class="sql-keyword">SELECT</span> doc.nome, <span class="sql-function">AVG</span>(c.carga_horaria) <span class="sql-keyword">AS</span> media_carga
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">INNER JOIN</span> docente doc <span class="sql-keyword">ON</span> c.docente_id = doc.id
+<span class="sql-keyword">GROUP BY</span> doc.nome;
+
+<span class="sql-comment">-- Com nome do curso</span>
+<span class="sql-keyword">SELECT</span> c.nome <span class="sql-keyword">AS</span> curso, <span class="sql-function">COUNT</span>(d.id) <span class="sql-keyword">AS</span> total_discentes
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">LEFT JOIN</span> aluno d <span class="sql-keyword">ON</span> c.id = d.curso_id
+<span class="sql-keyword">GROUP BY</span> c.nome
+<span class="sql-keyword">ORDER BY</span> total_discentes <span class="sql-keyword">DESC</span>;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Pare e Pense: GROUP BY -->
+<section class="slide">
+  <h1>Pare e Pense: GROUP BY</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Escreva uma query que mostre quantos alunos existem em cada curso, junto com o nome do curso.</strong>
+  </div>
+  <p>Dica: use <code>COUNT</code>, <code>GROUP BY</code> e um <code>JOIN</code>.</p>
+  <div class="fragment" style="margin-top:15px">
+    <div class="code-block"><span class="sql-keyword">SELECT</span> c.nome <span class="sql-keyword">AS</span> curso, <span class="sql-function">COUNT</span>(d.id) <span class="sql-keyword">AS</span> total_discentes
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">LEFT JOIN</span> aluno d <span class="sql-keyword">ON</span> c.id = d.curso_id
+<span class="sql-keyword">GROUP BY</span> c.nome
+<span class="sql-keyword">ORDER BY</span> total_discentes <span class="sql-keyword">DESC</span>;</div>
+    <div class="alert alert-info" style="margin-top:10px">
+      Usamos <strong>LEFT JOIN</strong> para incluir cursos sem alunos (apareceriam com 0). O <strong>GROUP BY</strong> agrupa por curso e o <strong>COUNT</strong> conta os alunos de cada grupo.
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Filtros Avançados com HAVING</h1>
+  <p><strong>HAVING</strong> permite filtrar resultados de agregações (após o agrupamento):</p>
+  <div class="comparison">
+    <div class="comparison-before">
+      <h4>WHERE</h4>
+      <p style="font-size:0.85rem">Filtra <strong>antes</strong> do agrupamento. Não aceita funções de agregação.</p>
+      <div class="code-block" style="font-size:0.8rem"><span class="sql-comment">-- Filtra cursos antes de agrupar</span>
+<span class="sql-keyword">SELECT</span> curso_id, <span class="sql-function">COUNT</span>(*)
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id > 0
+<span class="sql-keyword">GROUP BY</span> curso_id;</div>
+    </div>
+    <div class="comparison-after">
+      <h4>HAVING</h4>
+      <p style="font-size:0.85rem">Filtra <strong>depois</strong> do agrupamento. Aceita funções de agregação.</p>
+      <div class="code-block" style="font-size:0.8rem"><span class="sql-comment">-- Cursos com mais de 2 alunos</span>
+<span class="sql-keyword">SELECT</span> curso_id, <span class="sql-function">COUNT</span>(*)
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">GROUP BY</span> curso_id
+<span class="sql-keyword">HAVING COUNT</span>(*) > 2;</div>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>HAVING - Exemplo da Apostila</h1>
+  <div class="code-block"><span class="sql-comment">-- Cursos com mais de 2 alunos</span>
+<span class="sql-keyword">SELECT</span> curso_id, <span class="sql-function">COUNT</span>(*)
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">GROUP BY</span> curso_id
+<span class="sql-keyword">HAVING COUNT</span>(*) > 2;
+
+<span class="sql-comment">-- Cursos com carga horária acima da média</span>
+<span class="sql-keyword">SELECT</span> nome, carga_horaria
+<span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">WHERE</span> carga_horaria > (
+  <span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso
+);</div>
+  <div class="alert alert-info" style="margin-top:15px">
+    <strong>WHERE</strong> filtra linhas individuais. <strong>HAVING</strong> filtra grupos após o GROUP BY.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Pare e Pense: WHERE vs HAVING -->
+<section class="slide">
+  <h1>Pare e Pense: WHERE vs HAVING</h1>
+  <div class="alert alert-warning" style="padding:15px; margin-bottom:12px">
+    Voce e seus amigos foram a um restaurante. O sistema tem uma tabela com todos os pedidos de todas as mesas.<br>
+    <strong>Para cada pergunta abaixo — use WHERE ou HAVING?</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px">
+    <div class="fragment" style="padding:10px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      🍕 <strong>"Me mostre apenas os pedidos de pizza"</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ WHERE tipo = 'pizza'</strong>
+      <span style="color:var(--text-secondary)"> — Filtra cada linha individualmente, ANTES de qualquer agrupamento</span>
+    </div>
+    <div class="fragment" style="padding:10px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      👥 <strong>"Me mostre apenas as mesas que fizeram mais de 3 pedidos"</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ GROUP BY mesa HAVING COUNT(*) > 3</strong>
+      <span style="color:var(--text-secondary)"> — Agrupa por mesa e filtra os grupos, DEPOIS de contar</span>
+    </div>
+  </div>
+  <div class="fragment" style="margin-top:12px">
+    <div class="alert alert-info">
+      <strong>Macete:</strong> O filtro fala de <strong>uma linha</strong>? → <strong>WHERE</strong>. O filtro fala de um <strong>resultado de COUNT/SUM/AVG</strong>? → <strong>HAVING</strong>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TRANSIÇÃO: Agregação → Índices -->
+<section class="slide">
+  <h1>Próximo Passo: Performance</h1>
+  <p>Sabemos consultar e agregar dados. Mas e quando a tabela tem <strong>milhões de linhas</strong>?</p>
+  <div class="alert alert-danger" style="margin-top:20px">
+    <strong>Problema:</strong> Sem índice, o banco varre <strong>linha por linha</strong> até achar o que quer — como procurar uma palavra num livro sem sumário.
+  </div>
+  <div class="alert alert-success" style="margin-top:10px">
+    <strong>Solução:</strong> Criar um <strong>Índice</strong> — como o sumário do livro. O banco vai direto ao resultado.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Índices (INDEX)</h1>
+  <p>Índices aceleram a busca por registros em tabelas. São úteis para colunas frequentemente filtradas em consultas. Melhoram a performance, mas aumentam o custo de inserção/atualização.</p>
+  <div class="code-block"><span class="sql-comment">-- Inserindo grande volume para teste</span>
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria)
+<span class="sql-keyword">SELECT</span> 'Curso ' || i, 720
+<span class="sql-keyword">FROM</span> <span class="sql-function">generate_series</span>(1, 100000) i;
+
+<span class="sql-comment">-- Criar índice na coluna nome</span>
+<span class="sql-keyword">CREATE INDEX</span> idx_curso <span class="sql-keyword">ON</span> curso(nome);
+
+<span class="sql-comment">-- Remover índice</span>
+<span class="sql-keyword">DROP INDEX</span> idx_curso;</div>
+  <div class="two-columns" style="margin-top:15px">
+    <div class="column">
+      <h3 style="color:var(--success)">Quando criar</h3>
+      <ul>
+        <li>Colunas usadas em WHERE frequentemente</li>
+        <li>Colunas de JOIN (Foreign Keys)</li>
+        <li>Colunas de ORDER BY</li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3 style="color:var(--danger)">Quando NÃO criar</h3>
+      <ul>
+        <li>Tabelas pequenas (< 1000 linhas)</li>
+        <li>Colunas raramente consultadas</li>
+        <li>Tabelas com muitos INSERTs</li>
+      </ul>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Teste de Performance (EXPLAIN ANALYZE)</h1>
+  <p>Mostra <strong>como</strong> o PostgreSQL executa a consulta e quanto tempo leva:</p>
+  <div class="code-block"><span class="sql-comment">-- Antes do índice: Seq Scan (varre tudo)</span>
+<span class="sql-keyword">EXPLAIN ANALYZE</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> nome = 'Curso 50000';
+
+<span class="sql-comment">-- Depois do CREATE INDEX: Index Scan (vai direto)</span>
+<span class="sql-keyword">EXPLAIN ANALYZE</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> nome = 'Curso 50000';</div>
+  <div class="two-columns" style="margin-top:15px">
+    <div class="column">
+      <div class="alert alert-danger">
+        <strong>Seq Scan</strong><br>
+        Varre todas as linhas. Lento para tabelas grandes.
+      </div>
+    </div>
+    <div class="column">
+      <div class="alert alert-success">
+        <strong>Index Scan</strong><br>
+        Usa o índice para ir direto nos registros. Muito mais rápido.
+      </div>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TRANSIÇÃO: Índices → Views -->
+<section class="slide">
+  <h1>Próximo Passo: Reutilizar Consultas</h1>
+  <p>Você percebeu que escreve o mesmo JOIN complicado várias vezes? Existe um jeito melhor.</p>
+  <div class="comparison">
+    <div class="comparison-before">
+      <h4>Sem View</h4>
+      <p style="font-size:0.85rem">Repetir a mesma query de 5 linhas em todos os relatórios</p>
+    </div>
+    <div class="comparison-after">
+      <h4>Com View</h4>
+      <p style="font-size:0.85rem">Salvar a query uma vez e usar como se fosse uma tabela simples</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    Uma <strong>View</strong> é uma consulta salva no banco. Para quem a usa, parece uma tabela normal.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Views</h1>
+  <p>Views são consultas armazenadas que funcionam como <strong>tabelas virtuais</strong>. Facilitam a reutilização de consultas complexas e ajudam na segurança ao restringir acesso a dados sensíveis.</p>
+  <div class="code-block"><span class="sql-comment">-- Criando uma View (exemplo da apostila)</span>
+<span class="sql-keyword">CREATE VIEW</span> view_discente_curso <span class="sql-keyword">AS</span>
+<span class="sql-keyword">SELECT</span>
+  aluno.nome <span class="sql-keyword">AS</span> estudante,
+  curso.nome    <span class="sql-keyword">AS</span> curso
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">INNER JOIN</span> curso <span class="sql-keyword">ON</span> aluno.curso_id = curso.id;
+
+<span class="sql-comment">-- Usando a view como se fosse uma tabela</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> view_discente_curso;
+
+<span class="sql-comment">-- Remover a view</span>
+<span class="sql-keyword">DROP VIEW</span> view_discente_curso;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Missão Prática: O Analista de Dados</h1>
+  <p>Vamos gerar relatórios agrupados e otimizar nosso banco de dados:</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Agrupamento e Filtro</h3>
+      <p>Use `GROUP BY` e `COUNT` para descobrir quantos alunos existem por curso. Depois use `HAVING` para mostrar só os cursos com mais de 2 alunos.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Painel Executivo</h3>
+      <p>Crie uma `VIEW` chamada <strong>view_resumo_carga</strong> que usa `CASE WHEN` para classificar os cursos como "Intensivo" (>3000h) ou "Regular".</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Teste de Stress</h3>
+      <p>Use `generate_series` para inserir 100.000 cursos falsos. Em seguida, crie um `INDEX` no nome e use `EXPLAIN ANALYZE` para ver a diferença de velocidade!</p>
+    </div>
+  </div>
+  <div class="alert alert-success" style="margin-top:10px">
+    Essas técnicas de agregação e índice vão fazer de você o "Salvador da Pátria" quando o banco de dados da empresa ficar lento!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE — Lista de Exercícios Dia 8 (para download) -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 8</div>
+  <h1>Lista de Exercícios</h1>
+  <h2>20 questões sobre Agregação, CASE e Views</h2>
+  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
+    <a href="../exercises/day08-exercicios.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
+      📄 Abrir Exercícios
+    </a>
+    <a href="../exercises/day08-gabarito.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
+      🔒 Abrir Gabarito
+    </a>
+  </div>
+</section>
+
+<!-- SLIDE 18 — Resumo -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Resumo do Dia 8</h1>
+  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
+    <ul>
+      <li><strong>COALESCE:</strong> Substitui `NULL` por um valor padrão.</li>
+      <li><strong>CASE WHEN:</strong> Cria colunas lógicas condicionais (IF/ELSE).</li>
+      <li><strong>Agregação:</strong> COUNT, SUM, AVG calculam sobre múltiplos registros.</li>
+      <li><strong>GROUP BY:</strong> Divide os resultados em grupos para agregação.</li>
+      <li><strong>HAVING:</strong> Filtra os <strong>grupos</strong> resultantes (ao contrário do WHERE, que filtra as linhas).</li>
+      <li><strong>Views:</strong> Salvam subconsultas complexas como tabelas virtuais.</li>
+    </ul>
+  </div>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Aprofundando no PostgreSQL (Dias 9 e 10 serão revisões e práticas)! 🚀</p>
+</section>

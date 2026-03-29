@@ -1,0 +1,161 @@
+<!-- DIA 10 - Apresentação do Projeto Final -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 10</div>
+  <h1>Projeto Final</h1>
+  <h2>Apresentação dos projetos e encerramento do curso</h2>
+</section>
+
+<section class="slide">
+  <h1>Critérios de Avaliação</h1>
+  <table class="table-visual">
+    <tr><th>Critério</th><th>Peso</th><th>Detalhes</th></tr>
+    <tr><td><strong>Modelagem</strong></td><td>25%</td><td>DER correto, normalização, relacionamentos bem definidos</td></tr>
+    <tr><td><strong>DDL</strong></td><td>25%</td><td>CREATE TABLE, tipos de dados, PK, FK, constraints</td></tr>
+    <tr><td><strong>DML</strong></td><td>15%</td><td>INSERT com dados realistas e consistentes</td></tr>
+    <tr><td><strong>Consultas</strong></td><td>25%</td><td>SELECT com JOIN, GROUP BY, HAVING, subconsultas</td></tr>
+    <tr><td><strong>Apresentação</strong></td><td>10%</td><td>Clareza, organização, domínio do conteúdo</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Roteiro da Apresentação</h1>
+  <ol>
+    <li><strong>Tema escolhido</strong> — qual problema o banco resolve?</li>
+    <li><strong>Diagrama ER</strong> — mostrar as entidades e relacionamentos</li>
+    <li><strong>Estrutura das tabelas</strong> — CREATE TABLE no pgAdmin</li>
+    <li><strong>Dados inseridos</strong> — mostrar registros populados</li>
+    <li><strong>Consultas</strong> — executar as 5+ consultas ao vivo</li>
+    <li><strong>Desafios</strong> — o que foi mais difícil?</li>
+  </ol>
+  <div class="alert alert-info" style="margin-top:15px">
+    Tempo por apresentação: <strong>5 a 10 minutos</strong>. Seja objetivo!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Exemplo de Estrutura</h1>
+  <p>Projeto: <strong>Sistema de Biblioteca</strong></p>
+  <div class="er-diagram" style="flex-direction:column; gap:20px;">
+    <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap; justify-content:center;">
+      <div class="er-entity">autores<br><span style="font-size:0.7rem">id, nome, pais</span></div>
+      <span class="er-arrow">(1,1) &#8594; (0,N)</span>
+      <div class="er-entity" style="border-color:var(--accent-secondary)">livros_autores<br><span style="font-size:0.7rem">livro_id, autor_id</span></div>
+      <span class="er-arrow">(0,N) &#8594; (1,1)</span>
+      <div class="er-entity">livros<br><span style="font-size:0.7rem">id, titulo, isbn, ano</span></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap; justify-content:center;">
+      <div class="er-entity">leitores<br><span style="font-size:0.7rem">id, nome, email</span></div>
+      <span class="er-arrow">(1,1) &#8594; (0,N)</span>
+      <div class="er-entity">emprestimos<br><span style="font-size:0.7rem">id, leitor_id, livro_id, data</span></div>
+      <span class="er-arrow">(0,N) &#8594; (1,1)</span>
+      <div class="er-entity">livros</div>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Exemplo de Consultas</h1>
+  <div class="code-block">-- 1. Livros com seus autores
+SELECT l.titulo, a.nome AS autor
+FROM livros l
+INNER JOIN livros_autores la ON l.id = la.livro_id
+INNER JOIN autores a ON la.autor_id = a.id;
+
+-- 2. Livros mais emprestados
+SELECT l.titulo, COUNT(e.id) AS total_emprestimos
+FROM livros l
+INNER JOIN emprestimos e ON l.id = e.livro_id
+GROUP BY l.titulo
+ORDER BY total_emprestimos DESC
+LIMIT 5;
+
+-- 3. Leitores com empréstimos em atraso
+SELECT le.nome, l.titulo, e.data_devolucao
+FROM emprestimos e
+INNER JOIN leitores le ON e.leitor_id = le.id
+INNER JOIN livros l ON e.livro_id = l.id
+WHERE e.devolvido = FALSE
+  AND e.data_devolucao < CURRENT_DATE;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Ordem das Apresentações</h1>
+  <div class="alert alert-info" style="font-size:1.2rem; text-align:center; padding:30px">
+    A ordem será definida no dia da apresentação<br>(sorteio ou voluntários primeiro).
+  </div>
+  <div class="concept-grid" style="margin-top:30px">
+    <div class="concept-card">
+      <div class="card-icon">💻</div>
+      <h3>Prepare-se</h3>
+      <p>Deixe o pgAdmin aberto com o banco conectado e as queries prontas</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🎯</div>
+      <h3>Seja Direto</h3>
+      <p>Foque no que funciona. Mostre o DER, tabelas e consultas rodando</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">❓</div>
+      <h3>Perguntas</h3>
+      <p>Esteja preparado para responder sobre suas decisões de modelagem</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>O que aprendemos no curso</h1>
+  <div class="flow-steps" style="flex-direction:column; align-items:stretch; max-width:600px; margin:0 auto;">
+    <div class="flow-step"><h4>Dia 1-2</h4><p>Conceitos, Normalização (1FN, 2FN, 3FN), Modelagem, PostgreSQL</p></div>
+    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
+    <div class="flow-step"><h4>Dia 3-4</h4><p>DDL: CREATE TABLE, ALTER TABLE, FK, Integridade Referencial, DER</p></div>
+    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
+    <div class="flow-step"><h4>Dia 5</h4><p>DML: INSERT INTO, UPDATE SET WHERE, DELETE FROM WHERE</p></div>
+    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
+    <div class="flow-step"><h4>Dia 6-7</h4><p>DQL: SELECT, WHERE, LIKE, JOINs (INNER, LEFT, RIGHT), Subconsultas</p></div>
+    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
+    <div class="flow-step"><h4>Dia 8</h4><p>Agregação (COUNT, SUM, AVG), GROUP BY, HAVING, Índices, Views</p></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Próximos Passos</h1>
+  <p>Para continuar aprendendo após o curso:</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">📚</div>
+      <h3>Pratique SQL</h3>
+      <p>Crie projetos pessoais, resolva exercícios online (SQLZoo, HackerRank)</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔧</div>
+      <h3>Aprenda mais</h3>
+      <p>Procedures, Triggers, Transactions, Window Functions</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🌐</div>
+      <h3>Integre com apps</h3>
+      <p>Conecte o banco a uma aplicação (Java, Python, Node.js)</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">☁️</div>
+      <h3>Explore NoSQL</h3>
+      <p>MongoDB, Redis, Firebase — entenda quando usar cada tipo</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Obrigado!</h1>
+  <h2>Parabéns por completar o curso de Banco de Dados!</h2>
+  <p style="margin-top:30px; color:var(--text-secondary)">Boas apresentações e sucesso na carreira!</p>
+</section>

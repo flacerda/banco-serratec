@@ -1,0 +1,721 @@
+<!-- DIA 1 - Introdução ao Banco de Dados -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 1</div>
+  <h1>Introdução ao Banco de Dados</h1>
+  <h2>Conceitos fundamentais, tipos de SGBD, entidades e relacionamentos</h2>
+</section>
+
+<!-- SLIDE 1.5 — Dinâmica da Aula Online -->
+<section class="slide">
+  <h1>Dinâmica da Aula Online</h1>
+  <p>Alguns combinados rápidos para nossa experiência ser a melhor possível:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card">
+      <div class="card-icon">🎙️</div>
+      <h3>Microfone</h3>
+      <p>Mantenha-o no mudo enquanto eu explico, para evitarmos retorno e ruídos externos.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🙋🏽‍♀️</div>
+      <h3>Participação</h3>
+      <p>Dúvidas? Mande no chat a qualquer hora ou "levante a mão" para falar no áudio.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">☕</div>
+      <h3>Intervalos</h3>
+      <p>Faremos pausas programadas durante a aula. Respire, você não vai perder nada importante.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">⏺️</div>
+      <h3>Gravação</h3>
+      <p>A aula é gravada e o link ficará disponível depois para que vocês possam revisar.</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    <strong>Dica do Professor:</strong> Se possível, deixem as <strong>câmeras abertas</strong>! Ver o rosto de vocês me ajuda a acelerar ou desacelerar o ritmo, além de deixar a aula muito mais humana.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 2 — Antes do Banco de Dados -->
+<section class="slide">
+  <h1>Antes do Banco de Dados...</h1>
+  <p>Imagine uma empresa que guarda tudo em <strong>planilhas e arquivos de texto</strong>:</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">📋</div>
+      <h3>Redundância</h3>
+      <p>O mesmo cliente cadastrado em 5 planilhas diferentes, cada uma com dados distintos</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">❌</div>
+      <h3>Inconsistência</h3>
+      <p>O telefone do cliente está atualizado em uma planilha, mas errado em outra</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔓</div>
+      <h3>Sem Segurança</h3>
+      <p>Qualquer pessoa pode abrir, editar ou apagar os arquivos</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🐌</div>
+      <h3>Lentidão</h3>
+      <p>Precisa buscar manualmente em centenas de arquivos para encontrar um dado</p>
+    </div>
+  </div>
+  <div class="alert alert-danger" style="margin-top:15px">
+    Bancos de dados existem para resolver <strong>todos</strong> esses problemas!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 3 — O que é um BD -->
+<section class="slide">
+  <h1>O que é um Banco de Dados?</h1>
+  <p>Um <strong>banco de dados</strong> é uma coleção organizada de dados estruturados, armazenados de forma a permitir acesso eficiente, seguro e confiável.</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card">
+      <div class="card-icon">📁</div>
+      <h3>Armazenamento</h3>
+      <p>Dados persistidos de forma organizada e segura</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔍</div>
+      <h3>Consulta</h3>
+      <p>Busca rápida e eficiente entre milhões de registros</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔒</div>
+      <h3>Segurança</h3>
+      <p>Controle de quem pode ver, editar ou apagar dados</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🔄</div>
+      <h3>Integridade</h3>
+      <p>Garantia de que os dados são consistentes e confiáveis</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 4 — O que é um SGBD -->
+<section class="slide">
+  <h1>O que é um SGBD?</h1>
+  <p><strong>SGBD</strong> (Sistema de Gerenciamento de Banco de Dados) é o <em>software</em> que gerencia o banco. Não confunda:</p>
+  <div class="flow-steps" style="margin-top:20px">
+    <div class="flow-step"><h4>Aplicação</h4><p>Seu programa (site, app, sistema)</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>SGBD</h4><p>PostgreSQL, MySQL, Oracle, MongoDB</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>Banco de Dados</h4><p>Os dados armazenados em disco</p></div>
+  </div>
+  <div class="two-columns" style="margin-top:25px">
+    <div class="column">
+      <h3>Banco de Dados</h3>
+      <ul>
+        <li>Os <strong>dados</strong> em si</li>
+        <li>Tabelas, registros, arquivos</li>
+        <li>Não "faz" nada sozinho</li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>SGBD</h3>
+      <ul>
+        <li>O <strong>software</strong> que gerencia</li>
+        <li>Recebe comandos SQL</li>
+        <li>Controla acesso, segurança, performance</li>
+      </ul>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 5 — BDs no seu dia a dia -->
+<section class="slide">
+  <h1>Bancos de Dados no seu Dia a Dia</h1>
+  <p>Você interage com bancos de dados <strong>o tempo todo</strong>, mesmo sem perceber:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card">
+      <div class="card-icon">📸</div>
+      <h3>Instagram</h3>
+      <p>Perfis, fotos, curtidas, comentários, seguidores — tudo em BD</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🍕</div>
+      <h3>iFood</h3>
+      <p>Restaurantes, cardápios, pedidos, endereços, avaliações</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🎵</div>
+      <h3>Spotify</h3>
+      <p>Músicas, artistas, playlists, histórico de reprodução</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">🏦</div>
+      <h3>Seu Banco</h3>
+      <p>Conta, saldo, transações, PIX — cada operação é registrada</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    Cada vez que você faz login, curte uma foto ou faz um pedido, um banco de dados é consultado ou atualizado.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 6 — Quiz: "Isso é um BD?" -->
+<section class="slide">
+  <h1>Quiz: Isso é um Banco de Dados?</h1>
+  <p>Para cada item: é ou não é um banco de dados? <strong>Justifique!</strong></p>
+  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Uma <strong>planilha Excel</strong> com lista de clientes
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#f1fa8c">→ Parcialmente</strong> <span style="color:var(--text-secondary)">— Armazena dados estruturados, mas não tem SGBD, segurança nem integridade</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> A <strong>agenda de contatos</strong> do celular
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ Sim!</strong> <span style="color:var(--text-secondary)">— Usa SQLite por baixo — um banco relacional leve e embutido</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Um <strong>caderno</strong> com anotações
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#ff5555">→ Não</strong> <span style="color:var(--text-secondary)">— Dados não estruturados, sem busca eficiente, sem integridade</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>4.</strong> O <strong>WhatsApp</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ Sim!</strong> <span style="color:var(--text-secondary)">— Mensagens e contatos ficam em SQLite local e em nuvem</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>5.</strong> Uma <strong>pasta com arquivos PDF</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#ff5555">→ Não</strong> <span style="color:var(--text-secondary)">— Armazena arquivos, não dados estruturados consultáveis</span>
+    </div>
+  </div>
+  <div class="alert alert-info fragment" style="margin-top:8px">
+    Curiosidade: até o <strong>navegador</strong> que você usa agora tem bancos embutidos (IndexedDB, LocalStorage)!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 7 — Comparativo de Tipos -->
+<section class="slide">
+  <h1>Tipos de Banco de Dados</h1>
+  <table class="table-visual">
+    <tr>
+      <th></th>
+      <th>Relacionais (SQL)</th>
+      <th>Não Relacionais (NoSQL)</th>
+      <th>Hierárquicos</th>
+    </tr>
+    <tr>
+      <td><strong>Estrutura</strong></td>
+      <td>Tabelas (linhas e colunas)</td>
+      <td>Documentos, grafos, chave-valor</td>
+      <td>Árvore (pai-filho)</td>
+    </tr>
+    <tr>
+      <td><strong>Quando usar</strong></td>
+      <td>Dados estruturados, integridade é crucial</td>
+      <td>Flexibilidade, alta escala, dados variáveis</td>
+      <td>Sistemas legados, permissões</td>
+    </tr>
+    <tr>
+      <td><strong>Exemplos reais</strong></td>
+      <td>Bancos, e-commerce, matrículas</td>
+      <td>Redes sociais, IoT, cache</td>
+      <td>Active Directory, XML</td>
+    </tr>
+    <tr>
+      <td><strong>SGBDs</strong></td>
+      <td>PostgreSQL, MySQL, Oracle, SQL Server</td>
+      <td>MongoDB, Redis, Cassandra, Firebase</td>
+      <td>IMS, Windows Registry</td>
+    </tr>
+  </table>
+  <div class="alert alert-info" style="margin-top:15px">
+    Neste curso, focaremos no modelo <strong>Relacional</strong> usando <strong>PostgreSQL</strong>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 8 — Por que PostgreSQL -->
+<section class="slide">
+  <h1>Por que PostgreSQL?</h1>
+  <div class="two-columns">
+    <div class="column">
+      <div class="concept-grid" style="grid-template-columns: 1fr">
+        <div class="concept-card">
+          <h3>Open Source e Gratuito</h3>
+          <p>Sem custos de licença, comunidade ativa mundial</p>
+        </div>
+        <div class="concept-card">
+          <h3>Robusto e Confiável</h3>
+          <p>Usado por empresas como Apple, Spotify, Instagram e o IBGE</p>
+        </div>
+        <div class="concept-card">
+          <h3>Padrão SQL Completo</h3>
+          <p>Segue o padrão ANSI SQL — o que você aprende aqui vale para outros SGBDs</p>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="concept-grid" style="grid-template-columns: 1fr">
+        <div class="concept-card">
+          <h3>Mercado de Trabalho</h3>
+          <p>Top 4 no ranking DB-Engines, muito requisitado em vagas</p>
+        </div>
+        <div class="concept-card">
+          <h3>Ferramenta Visual</h3>
+          <p>pgAdmin — interface gráfica para gerenciar o banco sem decorar comandos</p>
+        </div>
+        <div class="concept-card">
+          <h3>Funcionalidades Avançadas</h3>
+          <p>JSON, full-text search, extensões — cresce com você</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 9 — BD Relacional: Tabelas -->
+<section class="slide">
+  <h1>Banco de Dados Relacional</h1>
+  <p>No modelo relacional, os dados são organizados em <strong>tabelas</strong> (também chamadas de relações):</p>
+  <table class="table-visual" style="margin-top:15px">
+    <tr>
+      <th>id</th>
+      <th>nome</th>
+      <th>email</th>
+      <th>cidade</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Alice Silva</td>
+      <td>alice@email.com</td>
+      <td>Petrópolis</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Carlos Souza</td>
+      <td>carlos@email.com</td>
+      <td>Rio de Janeiro</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Maria Santos</td>
+      <td>maria@email.com</td>
+      <td>Teresópolis</td>
+    </tr>
+  </table>
+  <div class="concept-grid" style="margin-top:20px">
+    <div class="concept-card">
+      <h3>Tabela</h3>
+      <p>Conjunto de dados sobre um tema (ex: clientes, produtos)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Linha (Tupla)</h3>
+      <p>Um registro individual (ex: dados da Alice)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Coluna (Atributo)</h3>
+      <p>Uma propriedade (ex: nome, email)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Chave Primária (PK)</h3>
+      <p>Identificador único de cada linha (ex: id)</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 10 — Analogia: Armário de Fichários -->
+<section class="slide">
+  <h1>Analogia: Armário de Fichários</h1>
+  <p>Pense em um banco de dados como um <strong>armário organizado</strong>:</p>
+  <div class="flow-steps" style="margin-top:20px">
+    <div class="flow-step"><h4>Armário</h4><p>= Banco de Dados<br><em>Contém todas as gavetas</em></p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>Gaveta</h4><p>= Tabela<br><em>"Clientes", "Produtos"</em></p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>Ficha</h4><p>= Linha (registro)<br><em>Uma ficha por cliente</em></p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>Campo da Ficha</h4><p>= Coluna (atributo)<br><em>Nome, Telefone, Email</em></p></div>
+  </div>
+  <div class="alert alert-info" style="margin-top:25px">
+    Assim como no armário, cada gaveta tem fichas padronizadas — todas com os <strong>mesmos campos</strong>. Isso é o que torna o banco de dados <strong>estruturado</strong>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 11 — Entidade, Atributo, Relacionamento -->
+<section class="slide">
+  <h1>Entidade, Atributo e Relacionamento</h1>
+  <p>Três conceitos fundamentais para modelar um banco de dados:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card">
+      <h3>Entidade</h3>
+      <p>Algo do mundo real que queremos armazenar</p>
+      <p style="font-size:0.85rem; color: var(--text-secondary); margin-top:8px"><strong>Ex:</strong> Cliente, Produto, Pedido, Funcionário</p>
+    </div>
+    <div class="concept-card">
+      <h3>Atributo</h3>
+      <p>Características que descrevem a entidade</p>
+      <p style="font-size:0.85rem; color: var(--text-secondary); margin-top:8px"><strong>Ex:</strong> nome, email, preço, data_nascimento</p>
+    </div>
+    <div class="concept-card">
+      <h3>Relacionamento</h3>
+      <p>Como as entidades se conectam</p>
+      <p style="font-size:0.85rem; color: var(--text-secondary); margin-top:8px"><strong>Ex:</strong> Cliente <em>faz</em> Pedido, Pedido <em>contém</em> Produto</p>
+    </div>
+  </div>
+  <h3 style="margin-top:25px">Exemplo Visual</h3>
+  <div class="er-diagram">
+    <div class="er-entity">Cliente<br><span style="font-size:0.7rem">id, nome, email</span></div>
+    <span class="er-arrow">&#8594;</span>
+    <div class="er-relation"><span>faz</span></div>
+    <span class="er-arrow">&#8594;</span>
+    <div class="er-entity">Pedido<br><span style="font-size:0.7rem">id, data, valor</span></div>
+    <span class="er-arrow">&#8594;</span>
+    <div class="er-relation"><span>contém</span></div>
+    <span class="er-arrow">&#8594;</span>
+    <div class="er-entity">Produto<br><span style="font-size:0.7rem">id, nome, preço</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12 — Cardinalidade (MOVIDO para antes do exercício) -->
+<section class="slide">
+  <h1>Cardinalidade</h1>
+  <p>Define <strong>quantas instâncias</strong> de uma entidade se relacionam com outra:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card">
+      <h3><span class="cardinality">1:1</span></h3>
+      <p style="margin-top:5px"><span class="cardinality" style="font-size:0.75rem; background:var(--accent)">(1,1) : (1,1)</span></p>
+      <p style="margin-top:8px"><strong>Um para Um</strong></p>
+      <p style="font-size:0.85rem; color: var(--text-secondary)">Cada pessoa tem <strong>um</strong> CPF.<br>Cada CPF pertence a <strong>uma</strong> pessoa.</p>
+    </div>
+    <div class="concept-card">
+      <h3><span class="cardinality">1:N</span></h3>
+      <p style="margin-top:5px"><span class="cardinality" style="font-size:0.75rem; background:var(--accent)">(1,1) : (0,N)</span></p>
+      <p style="margin-top:8px"><strong>Um para Muitos</strong></p>
+      <p style="font-size:0.85rem; color: var(--text-secondary)">Um cliente faz <strong>vários</strong> pedidos.<br>Cada pedido pertence a <strong>um</strong> cliente.</p>
+    </div>
+    <div class="concept-card">
+      <h3><span class="cardinality">N:M</span></h3>
+      <p style="margin-top:5px"><span class="cardinality" style="font-size:0.75rem; background:var(--accent)">(0,N) : (0,N)</span></p>
+      <p style="margin-top:8px"><strong>Muitos para Muitos</strong></p>
+      <p style="font-size:0.85rem; color: var(--text-secondary)">Um aluno cursa <strong>várias</strong> disciplinas.<br>Uma disciplina tem <strong>vários</strong> alunos.</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:12px">
+    <strong>Notação (mín, máx):</strong> O primeiro número indica a participação <strong>mínima</strong> e o segundo a <strong>máxima</strong>. Ex: <code>(0,N)</code> = mínimo 0, máximo N. O <code>(1,1)</code> = exatamente 1 (obrigatório).
+  </div>
+  <h3 style="margin-top:15px">Exemplo: 1:N — Cliente e Pedido</h3>
+  <div class="er-diagram">
+    <div class="er-entity">Cliente</div>
+    <span class="er-arrow">(1,1) &#8594;</span>
+    <div class="er-relation"><span>faz</span></div>
+    <span class="er-arrow">&#8594; (0,N)</span>
+    <div class="er-entity">Pedido</div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 13 — N:M na prática -->
+<section class="slide">
+  <h1>N:M na Prática — Tabela Intermediária</h1>
+  <p>Bancos relacionais <strong>não suportam N:M diretamente</strong>. A solução é criar uma <strong>tabela intermediária</strong>:</p>
+  <div class="er-diagram" style="margin-top:20px">
+    <div class="er-entity">Aluno<br><span style="font-size:0.7rem">id, nome</span></div>
+    <span class="er-arrow">(1,1) &#8594; (0,N)</span>
+    <div class="er-entity" style="border-color:var(--accent-secondary)">aluno_disciplina<br><span style="font-size:0.7rem">aluno_id, disciplina_id</span></div>
+    <span class="er-arrow">(0,N) &#8594; (1,1)</span>
+    <div class="er-entity">Disciplina<br><span style="font-size:0.7rem">id, nome</span></div>
+  </div>
+  <div class="two-columns" style="margin-top:25px">
+    <div class="column">
+      <table class="table-visual">
+        <tr><th colspan="2">aluno</th></tr>
+        <tr><td>1</td><td>João</td></tr>
+        <tr><td>2</td><td>Maria</td></tr>
+      </table>
+    </div>
+    <div class="column">
+      <table class="table-visual">
+        <tr><th>aluno_id</th><th>disciplina_id</th></tr>
+        <tr><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>2</td></tr>
+        <tr><td>2</td><td>1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    A tabela intermediária transforma <strong>N:M</strong> em dois relacionamentos <strong>1:N</strong>. Veremos isso em detalhes nos próximos dias!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 14 — Exercício: Identificar Entidades (APÓS aprender cardinalidade) -->
+<section class="slide">
+  <h1>Exercício: Identificar Entidades</h1>
+  <div style="background:var(--bg-card); padding:15px 20px; border-radius:12px; border-left:4px solid var(--accent); margin-bottom:15px">
+    <p style="font-size:0.95rem; line-height:1.6">
+      <em>"Uma <strong>pizzaria</strong> precisa controlar seus pedidos. Possui um cardápio com diversas <strong>pizzas</strong> (nome, tamanho, preço). Os <strong>clientes</strong> fazem <strong>pedidos</strong> informando nome, endereço e telefone. Cada pedido pode conter várias pizzas, e a mesma pizza pode aparecer em vários pedidos."</em>
+    </p>
+  </div>
+  <p>Identifique as <strong>entidades</strong>, os <strong>atributos</strong> de cada uma e os <strong>relacionamentos</strong> entre elas:</p>
+  <div class="er-diagram fragment" style="margin:15px 0">
+    <div class="er-entity">Cliente<br><span style="font-size:0.7rem">id, nome, endereco, tel</span></div>
+    <div class="er-relation"><span>faz</span></div>
+    <div class="er-entity">Pedido<br><span style="font-size:0.7rem">id, data, total, status</span></div>
+    <div class="er-relation"><span>contém</span></div>
+    <div class="er-entity">Pizza<br><span style="font-size:0.7rem">id, nome, tamanho, preco</span></div>
+  </div>
+  <div class="fragment" style="margin-top:10px">
+    <table class="table-visual">
+      <tr><th>Relacionamento</th><th>Tipo</th><th>Explicação</th></tr>
+      <tr>
+        <td>Cliente → Pedido</td>
+        <td><strong>Um para Muitos</strong></td>
+        <td>Um cliente faz vários pedidos, cada pedido pertence a um cliente</td>
+      </tr>
+      <tr>
+        <td>Pedido → Pizza</td>
+        <td><strong>Muitos para Muitos</strong></td>
+        <td>Um pedido tem várias pizzas, uma pizza aparece em vários pedidos</td>
+      </tr>
+    </table>
+  </div>
+  <div class="alert alert-info fragment" style="margin-top:10px">
+    O relacionamento Muitos para Muitos precisará de uma <strong>tabela intermediária</strong>. Vamos ver como lidar com isso no próximo slide!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 15 — Exercício: Classificar Cardinalidade -->
+<section class="slide">
+  <h1>Exercício: Classificar Cardinalidade</h1>
+  <p>Classifique como <strong>1:1</strong>, <strong>1:N</strong> ou <strong>N:M</strong> e indique a notação <strong>(mín,máx)</strong>:</p>
+  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Um <strong>país</strong> e sua <strong>capital</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ 1:1 — (1,1):(1,1)</strong> <span style="color:var(--text-secondary)">— Cada país tem uma capital, cada capital pertence a um país</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> Um <strong>professor</strong> e suas <strong>turmas</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ 1:N — (1,1):(0,N)</strong> <span style="color:var(--text-secondary)">— Um professor dá aula para várias turmas</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Um <strong>ator</strong> e os <strong>filmes</strong> em que atuou
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ N:M — (0,N):(0,N)</strong> <span style="color:var(--text-secondary)">— Um ator atua em vários filmes, um filme tem vários atores</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>4.</strong> Uma <strong>mãe</strong> e seus <strong>filhos</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ 1:N — (1,1):(1,N)</strong> <span style="color:var(--text-secondary)">— Uma mãe pode ter vários filhos, cada filho tem uma mãe</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>5.</strong> Um <strong>carro</strong> e sua <strong>placa</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ 1:1 — (1,1):(1,1)</strong> <span style="color:var(--text-secondary)">— Cada carro tem uma placa, cada placa pertence a um carro</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>6.</strong> Um <strong>médico</strong> e seus <strong>pacientes</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ N:M — (0,N):(0,N)</strong> <span style="color:var(--text-secondary)">— Um médico atende vários pacientes, um paciente consulta vários médicos</span>
+    </div>
+  </div>
+  <div class="alert alert-info fragment" style="margin-top:8px">
+    A cardinalidade depende da <strong>regra de negócio</strong>. Se um paciente só pode ter 1 médico, seria 1:N!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 16 — Linguagem SQL -->
+<section class="slide">
+  <h1>Linguagem SQL</h1>
+  <p>SQL (Structured Query Language) é a linguagem padrão para se comunicar com bancos relacionais. Ela é dividida em <strong>sublinguagens</strong>:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card">
+      <h3>DDL</h3>
+      <p><strong>Data Definition</strong></p>
+      <p style="font-size:0.85rem">Estrutura do banco</p>
+      <p style="font-size:0.8rem; color:var(--accent)">CREATE, ALTER, DROP</p>
+    </div>
+    <div class="concept-card">
+      <h3>DML</h3>
+      <p><strong>Data Manipulation</strong></p>
+      <p style="font-size:0.85rem">Manipular dados</p>
+      <p style="font-size:0.8rem; color:var(--accent)">INSERT, UPDATE, DELETE</p>
+    </div>
+    <div class="concept-card">
+      <h3>DQL</h3>
+      <p><strong>Data Query</strong></p>
+      <p style="font-size:0.85rem">Consultar dados</p>
+      <p style="font-size:0.8rem; color:var(--accent)">SELECT</p>
+    </div>
+    <div class="concept-card">
+      <h3>DCL / TCL</h3>
+      <p><strong>Control / Transaction</strong></p>
+      <p style="font-size:0.85rem">Segurança e transações</p>
+      <p style="font-size:0.8rem; color:var(--accent)">GRANT, REVOKE, COMMIT</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    Neste curso, focaremos em <strong>DDL</strong> (dias 3-4), <strong>DML</strong> (dia 5) e <strong>DQL</strong> (dias 6-8). DCL e TCL são tópicos avançados.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 17 — Pare e Pense: Entidades e Relacionamentos -->
+<section class="slide">
+  <h1>Pare e Pense: Entidades e Relacionamentos</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Uma loja online precisa registrar seus clientes, produtos e compras. Identifique:</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Quais são as <strong>entidades</strong>?
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ Cliente, Produto, Compra</strong>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> Qual a <strong>cardinalidade</strong> entre Cliente e Compra?
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ 1:N (1,1):(0,N)</strong> <span style="color:var(--text-secondary)">— Um cliente faz várias compras, cada compra pertence a um cliente</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Qual a <strong>cardinalidade</strong> entre Compra e Produto?
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ N:M (0,N):(0,N)</strong> <span style="color:var(--text-secondary)">— Uma compra tem vários produtos, um produto aparece em várias compras</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>4.</strong> O N:M vai precisar de quê?
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ Tabela intermediária!</strong> <span style="color:var(--text-secondary)">— Ex: compra_produto (compra_id, produto_id, quantidade)</span>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 18 — Preparação: Instalar PostgreSQL -->
+<section class="slide">
+  <h1>Preparação para o Dia 2</h1>
+  <p>Para a próxima aula, vocês precisam ter instalado:</p>
+  <div class="two-columns" style="margin-top:15px">
+    <div class="column">
+      <div class="concept-card" style="text-align:center">
+        <div class="card-icon">🐘</div>
+        <h3>PostgreSQL 16+</h3>
+        <p>O SGBD que usaremos no curso</p>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:10px">
+          Baixe em:<br><strong>postgresql.org/download</strong>
+        </p>
+      </div>
+    </div>
+    <div class="column">
+      <div class="concept-card" style="text-align:center">
+        <div class="card-icon">🖥️</div>
+        <h3>pgAdmin 4</h3>
+        <p>Interface gráfica para gerenciar o banco</p>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:10px">
+          Geralmente já vem junto<br>com o instalador do PostgreSQL
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-danger" style="margin-top:20px">
+    <strong>Importante:</strong> Durante a instalação, anote a <strong>senha do usuário postgres</strong> que você definir! Você vai precisar dela para conectar no banco.
+  </div>
+  <div class="alert alert-info" style="margin-top:10px">
+    Se tiver dificuldade na instalação, não se preocupe — faremos juntos no início do Dia 2.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 19 — Resumo -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Resumo do Dia 1</h1>
+  <div style="text-align:left; max-width:700px; margin:20px auto">
+    <ul>
+      <li>Banco de dados resolve os problemas de redundância, inconsistência e segurança</li>
+      <li>SGBD = software que gerencia o banco (PostgreSQL, MySQL, etc.)</li>
+      <li>Tipos: Relacional (tabelas), NoSQL (documentos/grafos), Hierárquico (árvore)</li>
+      <li>Modelo Relacional: tabelas com linhas (registros) e colunas (atributos)</li>
+      <li>Entidade, Atributo, Relacionamento — os blocos de construção</li>
+      <li>Cardinalidade: 1:1, 1:N, N:M (N:M precisa de tabela intermediária)</li>
+      <li>SQL: DDL (estrutura), DML (dados), DQL (consultas), DCL/TCL (controle)</li>
+    </ul>
+  </div>
+  <p style="margin-top:20px; color:var(--text-secondary)">Próximo dia: Modelagem (DER → Modelo Lógico) e Normalização (1FN, 2FN, 3FN)</p>
+</section>
+
+<!-- SLIDE 20 — Lista de Exercícios (para download) -->
+<section class="slide">
+  <h1>Lista de Exercícios — Dia 1</h1>
+  <p style="color:var(--text-secondary); margin-bottom:20px">Pratique os conceitos vistos hoje. Baixe o PDF e resolva no seu tempo!</p>
+  <div class="concept-grid" style="margin-bottom:20px">
+    <div class="concept-card">
+      <h3>Q1</h3>
+      <p>Banco de Dados vs SGBD</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Múltipla Escolha</p>
+    </div>
+    <div class="concept-card">
+      <h3>Q2</h3>
+      <p>Tipos de Banco de Dados</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Classificação</p>
+    </div>
+    <div class="concept-card">
+      <h3>Q3</h3>
+      <p>Vocabulário do Modelo Relacional</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Associação</p>
+    </div>
+    <div class="concept-card">
+      <h3>Q4</h3>
+      <p>Cardinalidade de Relacionamentos</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Classificação</p>
+    </div>
+    <div class="concept-card">
+      <h3>Q5</h3>
+      <p>Entidades — Sistema de Biblioteca</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Dissertativa</p>
+    </div>
+    <div class="concept-card">
+      <h3>Q6</h3>
+      <p>Sublinguagens SQL</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Classificação</p>
+    </div>
+    <div class="concept-card">
+      <h3>Q7</h3>
+      <p>Relacionamento N:M na Prática</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px">Dissertativa</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="font-size:0.9rem">
+    📥 <strong>PDF disponível para download</strong> — arquivo <code>day01-exercicios.pdf</code> compartilhado pelo professor
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>

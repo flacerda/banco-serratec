@@ -1,0 +1,276 @@
+<!-- DIA 6 - DQL: Consultas e Junção de Tabelas -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 6</div>
+  <h1>DQL: Consultas e Funções</h1>
+  <h2>SELECT, WHERE, LIKE, ORDER BY, LIMIT, Funções (Texto, Data, Números)</h2>
+</section>
+
+<!-- SLIDE 2 — Ponte com o Dia 5 -->
+<section class="slide">
+  <h1>Inserimos os Dados. Agora Vamos Consultá-los.</h1>
+  <p>No Dia 5 populamos o banco com INSERT, UPDATE e DELETE. Agora vamos <strong>recuperar</strong> esses dados de formas diferentes:</p>
+  <div class="flow-steps" style="flex-wrap:wrap">
+    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
+      <h4>DDL ✓</h4>
+      <p>Estrutura criada</p>
+    </div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
+      <h4>DML ✓</h4>
+      <p>Dados inseridos</p>
+    </div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step" style="border-color:var(--accent)">
+      <h4>DQL ← Hoje</h4>
+      <p>SELECT com filtros, ordenação e buscas</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    Hoje aprendemos a <strong>filtrar</strong>, <strong>ordenar</strong> e <strong>paginar</strong> resultados dentro de uma única tabela. No Dia 7, combinamos múltiplas tabelas com JOINs.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Comando DQL: SELECT</h1>
+  <p>O comando DQL é usado para <strong>consultar dados</strong> em um banco de dados. Ele permite recuperar informações específicas de uma ou várias tabelas.</p>
+  <div class="code-block"><span class="sql-comment">-- Selecionar TODAS as colunas de uma tabela</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Selecionar colunas específicas</span>
+<span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso;</div>
+  <div class="alert alert-info" style="margin-top:15px">
+    <strong>SELECT *</strong> traz todas as colunas. Na prática, prefira listar as colunas que precisa — é mais eficiente!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Apelidos (Alias) com AS</h1>
+  <p>Podemos renomear as colunas no resultado da consulta usando a palavra-chave <strong>AS</strong>. Isso não altera a tabela no banco, apenas a forma como o dado é exibido no relatório.</p>
+  <div class="code-block"><span class="sql-comment">-- Renomeando a coluna 'nome' para 'nome_do_curso'</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">AS</span> nome_do_curso <span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Podemos omitir o AS, mas usá-lo é uma boa prática</span>
+<span class="sql-keyword">SELECT</span> carga_horaria horas <span class="sql-keyword">FROM</span> curso;
+
+<span class="sql-comment">-- Se o alias tiver espaços, use aspas duplas</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">AS</span> "Nome Completo" <span class="sql-keyword">FROM</span> aluno;</div>
+  <div class="alert alert-success" style="margin-top:15px">
+    O <strong>Alias</strong> é muito útil quando usamos funções matemáticas ou de texto, para dar um nome legível à coluna gerada!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Filtros e Ordenação</h1>
+  <div class="code-block"><span class="sql-comment">-- Filtrar alunos de um curso específico</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> curso_id = 1;
+
+<span class="sql-comment">-- Ordenar docentes por nome</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">ASC</span>;
+
+<span class="sql-comment">-- Cursos com carga horária acima de 3000</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> carga_horaria > 3000;</div>
+  <h3 style="margin-top:20px">Operadores de Comparação</h3>
+  <table class="table-visual">
+    <tr><th>Operador</th><th>Significado</th><th>Exemplo</th></tr>
+    <tr><td>=</td><td>Igual</td><td>WHERE curso_id = 1</td></tr>
+    <tr><td>!= ou &lt;&gt;</td><td>Diferente</td><td>WHERE titulacao != 'Mestre'</td></tr>
+    <tr><td>&gt; , &lt;</td><td>Maior / Menor</td><td>WHERE carga_horaria > 3000</td></tr>
+    <tr><td>&gt;= , &lt;=</td><td>Maior ou igual / Menor ou igual</td><td>WHERE carga_horaria >= 3600</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>AND, OR, NOT, IS NULL</h1>
+  <div class="code-block"><span class="sql-comment">-- AND: ambas condições verdadeiras</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">WHERE</span> carga_horaria > 3000 <span class="sql-keyword">AND</span> docente_id <span class="sql-keyword">IS NOT NULL</span>;
+
+<span class="sql-comment">-- OR: pelo menos uma condição verdadeira</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id = 1 <span class="sql-keyword">OR</span> curso_id = 2;
+
+<span class="sql-comment">-- NOT: inverte a condição</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE NOT</span> titulacao = 'Mestre';
+
+<span class="sql-comment">-- IS NULL: verifica valores nulos</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NULL</span>;
+
+<span class="sql-comment">-- IS NOT NULL: verifica valores preenchidos</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NOT NULL</span>;</div>
+  <div class="alert alert-danger" style="margin-top:10px">
+    <strong>ERRADO:</strong> WHERE docente_id = NULL<br>
+    <strong>CERTO:</strong> WHERE docente_id IS NULL
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Pare e Pense: Filtros -->
+<section class="slide">
+  <h1>Pare e Pense: Filtros</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Escreva o WHERE para cada consulta:</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Alunos do curso 1 <strong>ou</strong> curso 2
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→</strong> <code style="color:var(--accent)">WHERE curso_id = 1 OR curso_id = 2</code>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> Cursos com carga > 3000 <strong>e</strong> que tenham docente
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→</strong> <code style="color:var(--accent)">WHERE carga_horaria > 3000 AND docente_id IS NOT NULL</code>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Docentes que <strong>não</strong> são mestres
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→</strong> <code style="color:var(--accent)">WHERE titulacao != 'Mestre'</code> <span style="color:var(--text-secondary)">ou <code>NOT titulacao = 'Mestre'</code></span>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>LIKE - Busca por Padrão</h1>
+  <div class="code-block"><span class="sql-comment">-- Nome começa com 'A'</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> 'A%';
+
+<span class="sql-comment">-- Nome contém 'Silva' em qualquer posição</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> '%Silva%';
+
+<span class="sql-comment">-- ILIKE = LIKE sem diferenciar maiúsculas/minúsculas</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">ILIKE</span> '%maria%';</div>
+  <table class="table-visual" style="margin-top:15px">
+    <tr><th>Curinga</th><th>Significado</th><th>Exemplo</th></tr>
+    <tr><td><strong>%</strong></td><td>Zero ou mais caracteres</td><td>'%Silva' = qualquer coisa + Silva</td></tr>
+    <tr><td><strong>_</strong></td><td>Exatamente um caractere</td><td>'_lice' = Alice, olice</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>ORDER BY, LIMIT, DISTINCT</h1>
+  <div class="code-block"><span class="sql-comment">-- Ordenar por nome crescente (padrão)</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">ASC</span>;
+
+<span class="sql-comment">-- Ordenar por carga horária decrescente</span>
+<span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">ORDER BY</span> carga_horaria <span class="sql-keyword">DESC</span>;
+
+<span class="sql-comment">-- Primeiros 3 resultados</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">LIMIT</span> 3;
+
+<span class="sql-comment">-- Paginação: pular 3, pegar os próximos 3</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">LIMIT</span> 3 <span class="sql-keyword">OFFSET</span> 3;
+
+<span class="sql-comment">-- Valores únicos (sem duplicatas)</span>
+<span class="sql-keyword">SELECT DISTINCT</span> curso_id <span class="sql-keyword">FROM</span> aluno;
+<span class="sql-keyword">SELECT DISTINCT</span> titulacao <span class="sql-keyword">FROM</span> docente;</div>
+  <div class="alert alert-info" style="margin-top:10px">
+    <strong>LIMIT</strong> é essencial para <strong>paginação</strong> em aplicações web!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>BETWEEN e IN</h1>
+  <div class="code-block"><span class="sql-comment">-- Cursos com carga horária entre 3000 e 4000</span>
+<span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">WHERE</span> carga_horaria <span class="sql-keyword">BETWEEN</span> 3000 <span class="sql-keyword">AND</span> 4000;
+
+<span class="sql-comment">-- Alunos de cursos específicos</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">IN</span> (1, 3);
+
+<span class="sql-comment">-- NOT IN: exclusão</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">NOT IN</span> (2);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Pare e Pense: SELECT -->
+<section class="slide">
+  <h1>Pare e Pense: SELECT</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Escreva uma query que retorne os 5 primeiros alunos cujo nome contém "Silva", ordenados por nome.</strong>
+  </div>
+  <p>Use: <code>ILIKE</code>, <code>ORDER BY</code> e <code>LIMIT</code></p>
+  <div class="fragment" style="margin-top:15px">
+    <div class="code-block"><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">ILIKE</span> '%Silva%'
+<span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">ASC</span>
+<span class="sql-keyword">LIMIT</span> 5;</div>
+    <div class="alert alert-info" style="margin-top:10px">
+      <strong>ILIKE</strong> faz busca sem diferenciar maiúsculas/minúsculas. O <strong>%</strong> representa qualquer sequência de caracteres.
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Missão Prática: Detetive de Dados</h1>
+  <p>Com o banco populado, sua missão é extrair informações estratégicas da universidade:</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Busca Direcionada</h3>
+      <p>Liste os <strong>3 cursos com maior carga horária</strong> e todos os <strong>docentes com titulação 'Doutor'</strong>.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Filtros de Texto</h3>
+      <p>Encontre os alunos cujo nome contém "Silva" (usando <code>ILIKE</code>), ordenando os resultados de A a Z.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Dados Formatados</h3>
+      <p>Liste o nome dos alunos todo em CAIXA ALTA (<code>UPPER</code>) renomeando a coluna devolvida para "Nome_do_Aluno" (<code>AS</code>).</p>
+    </div>
+  </div>
+  <div class="alert alert-success" style="margin-top:10px">
+    Essas buscas são a base do dia a dia de relatórios e painéis administrativos!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE — Lista de Exercícios Dia 6 (para download) -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 6</div>
+  <h1>Lista de Exercícios</h1>
+  <h2>30 questões práticas sobre consultas em tabelas únicas com DQL</h2>
+  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
+    <a href="../exercises/day06-exercicios.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
+      📄 Abrir Exercícios
+    </a>
+    <a href="../exercises/day06-gabarito.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
+      🔒 Abrir Gabarito
+    </a>
+  </div>
+</section>
+
+<!-- SLIDE 16 — Resumo -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Resumo do Dia 6</h1>
+  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
+    <ul>
+      <li><strong>SELECT / WHERE:</strong> Traz colunas específicas e filtra as linhas desejadas.</li>
+      <li><strong>LIKE / ILIKE:</strong> Busca por padrões de texto (com `%`).</li>
+      <li><strong>ORDER BY / LIMIT:</strong> Classifica os resultados e implementa paginação.</li>
+      <li><strong>IS NULL / DISTINCT:</strong> Lida com valores vazios e remove valores repetidos do resultado.</li>
+      <li><strong>Funções:</strong> Transformam os dados retornados (Texto, Data, Numéricas) diretamente no SQL, e <strong>AS</strong> renomeia a saída.</li>
+    </ul>
+  </div>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Juntando os pedaços com JOINs e Subconsultas! 🧩</p>
+</section>
