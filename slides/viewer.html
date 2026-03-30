@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco de Dados — Serratec</title>
+  <style>
+/* ============================================
+   VARIÁVEIS E RESET
+   ============================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-code: #0d1117;
+  --text-primary: #e6e6e6;
+  --text-secondary: #a8a8b3;
+  --accent: #00d4ff;
+  --accent-secondary: #7b68ee;
+  --success: #50fa7b;
+  --warning: #f1fa8c;
+  --danger: #ff5555;
+  --orange: #ffb86c;
+  --pink: #ff79c6;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 52px;
+  background: rgba(0,0,0,0.25);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.back-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(0,212,255,0.06);
+}
+
+.topbar-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slide-counter {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-bar-wrap {
+  height: 3px;
+  background: rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  transition: width 0.4s ease;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================
+   SLIDE VIEWPORT
+   ============================================ */
+.slide-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 80px 80px;
+  overflow: hidden;
+  position: relative;
+}
+
+.slide-container {
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  position: relative;
+}
+
+/* ============================================
+   SLIDES
+   ============================================ */
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px 60px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.4s ease;
+  pointer-events: none;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.slide.exit-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.slide.slide-title {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.slide.slide-title .slide-logo {
+  width: 220px;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.slide.slide-title h1 {
+  font-size: 2.8rem;
+  color: var(--accent);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.slide.slide-title h2 {
+  font-size: 1.6rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.slide .slide-footer-logo {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  width: 140px;
+  opacity: 0.4;
+}
+
+.slide.slide-title .day-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg-primary);
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.slide h1 {
+  font-size: 2.2rem;
+  color: var(--accent);
+  margin-bottom: 25px;
+  border-bottom: 2px solid rgba(0,212,255,0.2);
+  padding-bottom: 10px;
+}
+
+.slide h2 {
+  font-size: 1.6rem;
+  color: var(--accent-secondary);
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+.slide h3 {
+  font-size: 1.3rem;
+  color: var(--pink);
+  margin-bottom: 12px;
+  margin-top: 8px;
+}
+
+.slide p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+}
+
+.slide ul, .slide ol {
+  margin-left: 25px;
+  margin-bottom: 15px;
+}
+
+.slide li {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.slide li::marker { color: var(--accent); }
+.slide strong { color: var(--accent); font-weight: 600; }
+.slide em { color: var(--warning); font-style: normal; }
+
+/* ============================================
+   SQL SYNTAX HIGHLIGHTING
+   ============================================ */
+.code-block {
+  background: var(--bg-code);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 20px 25px;
+  margin: 15px 0;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  position: relative;
+  white-space: pre;
+}
+
+.code-block .code-label {
+  position: absolute;
+  top: 8px; right: 12px;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.sql-keyword  { color: var(--pink);     font-weight: 600; }
+.sql-function { color: var(--accent); }
+.sql-string   { color: var(--success); }
+.sql-number   { color: var(--orange); }
+.sql-comment  { color: #6272a4; font-style: italic; }
+.sql-type     { color: var(--warning); }
+
+/* ============================================
+   TABELAS
+   ============================================ */
+.table-visual {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 1.05rem;
+}
+.table-visual th {
+  background: var(--accent);
+  color: var(--bg-primary);
+  padding: 10px 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.table-visual td {
+  padding: 10px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.table-visual tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.table-visual tr:hover td { background: rgba(0,212,255,0.05); }
+
+/* ============================================
+   COMPONENTES DE LAYOUT
+   ============================================ */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.concept-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.concept-card:hover { border-color: var(--accent); background: rgba(0,212,255,0.05); }
+.concept-card .card-icon { font-size: 2rem; margin-bottom: 10px; }
+.concept-card h3 { font-size: 1.1rem; color: var(--accent); margin-bottom: 8px; }
+.concept-card p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+
+.alert {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  border-left: 4px solid;
+}
+.alert-info    { background: rgba(0,212,255,0.08);  border-left-color: var(--accent);   color: var(--accent); }
+.alert-warning { background: rgba(241,250,140,0.08); border-left-color: var(--warning);  color: var(--warning); }
+.alert-danger  { background: rgba(255,85,85,0.08);   border-left-color: var(--danger);   color: var(--danger); }
+.alert-success { background: rgba(80,250,123,0.08);  border-left-color: var(--success);  color: var(--success); }
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 15px 0;
+}
+.column { min-width: 0; }
+
+.er-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.er-entity {
+  background: rgba(0,212,255,0.1);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 15px 25px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 120px;
+}
+.er-relation {
+  background: rgba(123,104,238,0.1);
+  border: 2px solid var(--accent-secondary);
+  padding: 10px 20px;
+  transform: rotate(45deg);
+  font-size: 0.8rem;
+  color: var(--accent-secondary);
+  font-weight: 600;
+  width: 90px; height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.er-relation span { transform: rotate(-45deg); }
+.er-arrow { color: var(--text-secondary); font-size: 1.5rem; }
+
+.cardinality {
+  display: inline-block;
+  background: var(--accent-secondary);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.flow-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.flow-step {
+  background: rgba(0,212,255,0.1);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 15px 20px;
+  text-align: center;
+  min-width: 150px;
+}
+.flow-step h4 { color: var(--accent); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 5px; }
+.flow-step p { font-size: 0.95rem; color: var(--text-secondary); margin: 0; }
+.flow-arrow { color: var(--accent); font-size: 1.5rem; }
+
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 15px 0;
+}
+.comparison-before { border: 2px solid var(--danger);  border-radius: 8px; padding: 15px; }
+.comparison-after  { border: 2px solid var(--success); border-radius: 8px; padding: 15px; }
+.comparison-before h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: var(--danger); }
+.comparison-after  h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: var(--success); }
+
+.join-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 20px 0;
+}
+.join-circle {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  position: relative;
+}
+.join-circle.left  { border-color: var(--accent); color: var(--accent); margin-right: -40px; z-index: 1; }
+.join-circle.right { border-color: var(--accent-secondary); color: var(--accent-secondary); margin-left: -40px; }
+.join-circle.left.highlight  { background: rgba(0,212,255,0.15); }
+.join-circle.right.highlight { background: rgba(123,104,238,0.15); }
+.join-label { text-align: center; margin-top: 10px; font-size: 0.9rem; color: var(--text-secondary); }
+
+/* ============================================
+   FRAGMENTS
+   ============================================ */
+.fragment {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.fragment.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ============================================
+   NAVEGAÇÃO — BOTTOM CENTER
+   ============================================ */
+.viewer-nav {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 50;
+}
+
+.nav-btn {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-primary);
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1.2rem;
+}
+.nav-btn:hover:not(:disabled) {
+  background: rgba(0,212,255,0.18);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* ============================================
+   TELA DE LOADING
+   ============================================ */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 999;
+  transition: opacity 0.4s;
+}
+.loading-screen.hidden { opacity: 0; pointer-events: none; }
+.loading-spinner {
+  width: 36px; height: 36px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-screen p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .slide-viewport { padding: 20px 20px 80px; }
+  .slide { padding: 20px 25px; }
+  .slide h1 { font-size: 1.4rem; }
+  .slide p, .slide li { font-size: 0.95rem; }
+  .code-block { font-size: 0.85rem; padding: 15px; }
+  .concept-grid, .two-columns, .comparison { grid-template-columns: 1fr; }
+  .topbar-title { font-size: 0.8rem; }
+}
+  </style>
+</head>
+<body>
+
+<div class="loading-screen" id="loading">
+  <div class="loading-spinner"></div>
+  <p>Carregando conteúdo...</p>
+</div>
+
+<div class="viewer">
+  <div class="topbar">
+    <a class="back-btn" href="../index.html">&#8592; Início</a>
+    <span class="topbar-title" id="day-title"></span>
+    <span class="slide-counter" id="slide-counter">1 / 1</span>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+  </div>
+
+  <div class="slide-viewport">
+    <div class="slide-container" id="slide-container"></div>
+    <div class="viewer-nav">
+      <button class="nav-btn" id="prev-btn" title="Anterior (←)">&#8592;</button>
+      <button class="nav-btn" id="next-btn" title="Próximo (→)">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const dayInfo = [
+    { num: 1, title: 'Introdução ao Banco de Dados' },
+    { num: 2, title: 'Modelagem e Normalização' },
+    { num: 3, title: 'DDL: Criando o Banco de Dados' },
+    { num: 4, title: 'Integridade Referencial e Chaves Estrangeiras' },
+    { num: 5, title: 'DML: Manipulação de Dados' },
+    { num: 6, title: 'DQL: Consultas e Funções' },
+    { num: 7, title: 'JOINs e Subconsultas' },
+    { num: 8, title: 'Agregação, CASE e Views' },
+  ];
+
+  const state = { currentSlide: 0, totalSlides: 0, slides: [], dayNum: 1 };
+
+  const slideContainer = document.getElementById('slide-container');
+  const progressBar    = document.getElementById('progress-bar');
+  const slideCounter   = document.getElementById('slide-counter');
+  const dayTitle       = document.getElementById('day-title');
+  const prevBtn        = document.getElementById('prev-btn');
+  const nextBtn        = document.getElementById('next-btn');
+  const loading        = document.getElementById('loading');
+
+  // ── PARSE HASH ──────────────────────────────
+  function parseHash() {
+    const match = window.location.hash.match(/^#day(\d+)(?:s(\d+))?$/);
+    if (match) return { day: parseInt(match[1]), slide: match[2] ? parseInt(match[2]) : 0 };
+    return { day: 1, slide: 0 };
+  }
+
+  // ── LOAD DAY ────────────────────────────────
+  async function loadDay(dayNum, startSlide) {
+    const info = dayInfo.find(d => d.num === dayNum);
+    if (!info) return;
+
+    state.dayNum = dayNum;
+    const padded = String(dayNum).padStart(2, '0');
+
+    try {
+      const res = await fetch('days/day' + padded + '.html');
+      if (!res.ok) throw new Error('not found');
+      const html = await res.text();
+      slideContainer.innerHTML = html;
+    } catch {
+      slideContainer.innerHTML = '<section class="slide active slide-title"><h1>Conteúdo não disponível</h1></section>';
+    }
+
+    state.slides = Array.from(slideContainer.querySelectorAll('.slide'));
+    state.totalSlides = state.slides.length;
+
+    dayTitle.textContent = 'Dia ' + info.num + ' — ' + info.title;
+    document.title = 'Dia ' + info.num + ' — Banco de Dados · Serratec';
+
+    highlightAllSQL();
+    showSlide(Math.min(startSlide, state.totalSlides - 1));
+    loading.classList.add('hidden');
+  }
+
+  // ── SLIDE NAVIGATION ────────────────────────
+  function showSlide(index) {
+    if (index < 0 || index >= state.totalSlides) return;
+    state.slides.forEach((s, i) => {
+      s.classList.remove('active', 'exit-left');
+      if (i < index) s.classList.add('exit-left');
+    });
+    state.slides[index].classList.add('active');
+    state.currentSlide = index;
+    state.slides[index].querySelectorAll('.fragment').forEach(f => f.classList.remove('visible'));
+    updateUI();
+    updateHash();
+  }
+
+  function getNextFragment() {
+    const slide = state.slides[state.currentSlide];
+    return slide ? slide.querySelector('.fragment:not(.visible)') : null;
+  }
+  function getLastVisibleFragment() {
+    const slide = state.slides[state.currentSlide];
+    if (!slide) return null;
+    const visible = slide.querySelectorAll('.fragment.visible');
+    return visible.length ? visible[visible.length - 1] : null;
+  }
+
+  function nextSlide() {
+    const frag = getNextFragment();
+    if (frag) { frag.classList.add('visible'); updateHash(); return; }
+    if (state.currentSlide < state.totalSlides - 1) showSlide(state.currentSlide + 1);
+  }
+  function prevSlide() {
+    const frag = getLastVisibleFragment();
+    if (frag) { frag.classList.remove('visible'); updateHash(); return; }
+    if (state.currentSlide > 0) showSlide(state.currentSlide - 1);
+  }
+
+  // ── UI ──────────────────────────────────────
+  function updateUI() {
+    const pct = state.totalSlides > 1 ? (state.currentSlide / (state.totalSlides - 1)) * 100 : 100;
+    progressBar.style.width = pct + '%';
+    slideCounter.textContent = (state.currentSlide + 1) + ' / ' + state.totalSlides;
+    prevBtn.disabled = state.currentSlide === 0;
+    nextBtn.disabled = state.currentSlide === state.totalSlides - 1;
+  }
+  function updateHash() {
+    history.replaceState(null, '', '#day' + state.dayNum + 's' + state.currentSlide);
+  }
+
+  // ── KEYBOARD ────────────────────────────────
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': e.preventDefault(); nextSlide(); break;
+      case 'ArrowLeft':  case 'PageUp':  e.preventDefault(); prevSlide(); break;
+      case 'Home': e.preventDefault(); showSlide(0); break;
+      case 'End':  e.preventDefault(); showSlide(state.totalSlides - 1); break;
+    }
+  });
+
+  // ── TOUCH ───────────────────────────────────
+  let touchStartX = 0;
+  const vp = document.querySelector('.slide-viewport');
+  vp.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  vp.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+  }, { passive: true });
+
+  // ── BUTTONS ─────────────────────────────────
+  prevBtn.addEventListener('click', prevSlide);
+  nextBtn.addEventListener('click', nextSlide);
+
+  // ── SQL HIGHLIGHT ───────────────────────────
+  function highlightAllSQL() {
+    slideContainer.querySelectorAll('.code-block').forEach((block) => {
+      if (block.dataset.highlighted === 'true') return;
+      block.innerHTML = highlightSQL(block.textContent);
+      block.dataset.highlighted = 'true';
+    });
+  }
+
+  function highlightSQL(code) {
+    code = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    code = code.replace(/(--[^\n]*)/g, '<span class="sql-comment">$1</span>');
+    code = code.replace(/('(?:[^'\\]|\\.)*')/g, '<span class="sql-string">$1</span>');
+    code = code.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="sql-number">$1</span>');
+    const kw = ['SELECT','FROM','WHERE','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','ALTER','DROP','TABLE','DATABASE','INDEX','VIEW','AS','ON','AND','OR','NOT','IN','EXISTS','BETWEEN','LIKE','ILIKE','IS','NULL','JOIN','INNER','LEFT','RIGHT','FULL','OUTER','CROSS','GROUP','BY','ORDER','ASC','DESC','HAVING','LIMIT','OFFSET','UNION','ALL','DISTINCT','CASE','WHEN','THEN','ELSE','END','PRIMARY','KEY','FOREIGN','REFERENCES','CONSTRAINT','ADD','COLUMN','CASCADE','RESTRICT','DEFAULT','CHECK','UNIQUE','IF','REPLACE','EXPLAIN','ANALYZE','WITH','RECURSIVE','RETURNING','GRANT','REVOKE','BEGIN','COMMIT','ROLLBACK','RENAME','TO','TRUNCATE','USING','NATURAL'];
+    code = code.replace(new RegExp('\\b(' + kw.join('|') + ')\\b', 'gi'), (m) => '<span class="sql-keyword">' + m.toUpperCase() + '</span>');
+    const tp = ['INT','INTEGER','BIGINT','SMALLINT','SERIAL','BIGSERIAL','VARCHAR','CHAR','TEXT','BOOLEAN','BOOL','DATE','TIMESTAMP','TIME','DECIMAL','NUMERIC','REAL','FLOAT','DOUBLE','JSON','JSONB','UUID','BYTEA','MONEY'];
+    code = code.replace(new RegExp('\\b(' + tp.join('|') + ')\\b', 'gi'), (m) => '<span class="sql-type">' + m.toUpperCase() + '</span>');
+    const fn = ['COUNT','SUM','AVG','MIN','MAX','COALESCE','NULLIF','CAST','UPPER','LOWER','LENGTH','TRIM','SUBSTRING','CONCAT','NOW','CURRENT_DATE','CURRENT_TIME','CURRENT_TIMESTAMP','DATE_PART','AGE','TO_CHAR','GENERATE_SERIES','ROW_NUMBER','RANK','DENSE_RANK','OVER','PARTITION','STRING_AGG','ARRAY_AGG','EXTRACT'];
+    code = code.replace(new RegExp('\\b(' + fn.join('|') + ')\\b', 'gi'), (m) => '<span class="sql-function">' + m.toUpperCase() + '</span>');
+    return code;
+  }
+
+  // ── INIT ────────────────────────────────────
+  const { day, slide } = parseHash();
+  loadDay(day, slide);
+
+})();
+</script>
+</body>
+</html>
