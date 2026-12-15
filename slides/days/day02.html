@@ -1,578 +1,985 @@
 <!-- DIA 2 - Modelagem e Normalização -->
-
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 2</div>
   <h1>Modelagem e Normalização</h1>
-  <h2>Do DER ao Modelo Lógico — e como garantir que ele é bem feito</h2>
+  <h2>Do DER ao Modelo Lógico, e como garantir que ele é bem feito</h2>
 </section>
 
-<!-- REVISÃO — Cardinalidade (inserido no início do Dia 2) -->
-<section class="slide">
-  <h1>Revisão — Cardinalidade</h1>
-  <p>Ontem vimos que toda relação entre entidades tem uma <strong>cardinalidade</strong> — mas muita gente ficou com dúvida na <strong>notação (mín, máx)</strong>. Vamos entender de vez!</p>
-  <div class="alert alert-info" style="margin-top:18px; font-size:1rem">
-    <strong>Cardinalidade</strong> responde a pergunta: <em>"Quantos de um lado se relacionam com quantos do outro lado?"</em>
-  </div>
-  <div class="concept-grid" style="margin-top:20px">
-    <div class="concept-card" style="border-left:3px solid var(--accent)">
-      <h3>1:1</h3>
-      <p style="font-size:0.9rem">Um para Um</p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)">Pessoa ↔ CPF</p>
-    </div>
-    <div class="concept-card" style="border-left:3px solid var(--accent)">
-      <h3>1:N</h3>
-      <p style="font-size:0.9rem">Um para Muitos</p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)">Cliente → Pedidos</p>
-    </div>
-    <div class="concept-card" style="border-left:3px solid var(--accent)">
-      <h3>N:M</h3>
-      <p style="font-size:0.9rem">Muitos para Muitos</p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)">Aluno ↔ Disciplinas</p>
-    </div>
-  </div>
-  <div class="alert alert-warning" style="margin-top:18px">
-    Mas como aparecem no diagrama? Com a notação <strong>(mín, máx)</strong>. É isso que vamos revisar agora!
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- REVISÃO — O que significa (mín, máx) -->
-<section class="slide">
-  <h1>O que Significa (mín, máx)?</h1>
-  <p>A notação <strong>(mín, máx)</strong> aparece dos dois lados de um relacionamento. Cada par de números descreve a participação de <strong>uma entidade</strong>:</p>
-
-  <div style="margin:22px auto; max-width:680px; background:var(--bg-card); border-radius:10px; padding:20px 28px; border:1px solid var(--border)">
-    <div style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:1.05rem; flex-wrap:wrap">
-      <span style="color:var(--accent); font-weight:700; font-size:1.3rem">(</span>
-      <div style="text-align:center">
-        <div style="font-size:1.5rem; font-weight:700; color:#50fa7b">mín</div>
-        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px">Participação<br><strong>mínima</strong><br>obrigatório?</div>
-      </div>
-      <span style="color:var(--accent); font-weight:700; font-size:1.3rem">,</span>
-      <div style="text-align:center">
-        <div style="font-size:1.5rem; font-weight:700; color:#ff79c6">máx</div>
-        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px">Participação<br><strong>máxima</strong><br>limite?</div>
-      </div>
-      <span style="color:var(--accent); font-weight:700; font-size:1.3rem">)</span>
-    </div>
-  </div>
-
-  <div class="concept-grid" style="margin-top:15px">
-    <div class="concept-card" style="border-left:3px solid #50fa7b">
-      <h3 style="color:#50fa7b">mín = 0</h3>
-      <p style="font-size:0.88rem"><strong>Opcional</strong><br>Pode existir sem se relacionar</p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)"><em>Um pedido pode existir sem produto ainda?</em></p>
-    </div>
-    <div class="concept-card" style="border-left:3px solid #50fa7b">
-      <h3 style="color:#50fa7b">mín = 1</h3>
-      <p style="font-size:0.88rem"><strong>Obrigatório</strong><br>Sempre precisa se relacionar</p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)"><em>Um pedido SEMPRE tem um cliente</em></p>
-    </div>
-    <div class="concept-card" style="border-left:3px solid #ff79c6">
-      <h3 style="color:#ff79c6">máx = 1</h3>
-      <p style="font-size:0.88rem"><strong>No máximo um</strong></p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)"><em>Cada pedido pertence a só 1 cliente</em></p>
-    </div>
-    <div class="concept-card" style="border-left:3px solid #ff79c6">
-      <h3 style="color:#ff79c6">máx = N</h3>
-      <p style="font-size:0.88rem"><strong>Vários (sem limite)</strong></p>
-      <p style="font-size:0.82rem; color:var(--text-secondary)"><em>Um cliente pode ter N pedidos</em></p>
-    </div>
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- REVISÃO — Como ler no diagrama (passo a passo) -->
-<section class="slide">
-  <h1>Como Ler no Diagrama — Passo a Passo</h1>
-  <p>Veja o diagrama abaixo. Vamos ler juntos, dos dois lados:</p>
-
-  <div class="er-diagram" style="margin:18px 0">
-    <div class="er-entity">Cliente</div>
-    <span class="er-arrow" style="font-size:0.95rem">&nbsp;(1,1) →</span>
-    <div class="er-relation"><span>faz</span></div>
-    <span class="er-arrow" style="font-size:0.95rem">→ (0,N)&nbsp;</span>
-    <div class="er-entity">Pedido</div>
-  </div>
-
-  <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px; max-width:680px; margin-left:auto; margin-right:auto">
-    <div style="background:var(--bg-card); border-radius:8px; padding:12px 18px; border-left:4px solid var(--accent)">
-      <p style="font-size:0.95rem; margin:0"><strong>Lendo o lado do Cliente — <code>(1,1)</code>:</strong></p>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin:6px 0 0 0">
-        Mínimo <strong>1</strong> → Um cliente <strong>obrigatoriamente</strong> faz pelo menos um pedido?<br>
-        Máximo <strong>1</strong> → Cada cliente faz no máximo um pedido?<br>
-        <span style="color:#ff5555">⚠ Espera... isso parece estranho!</span> Na prática, isso indica a leitura do lado oposto (como o Pedido enxerga o Cliente): cada pedido pertence a <strong>exatamente 1</strong> cliente.
-      </p>
-    </div>
-    <div style="background:var(--bg-card); border-radius:8px; padding:12px 18px; border-left:4px solid var(--accent-secondary)">
-      <p style="font-size:0.95rem; margin:0"><strong>Lendo o lado do Pedido — <code>(0,N)</code>:</strong></p>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin:6px 0 0 0">
-        Mínimo <strong>0</strong> → Um cliente pode existir sem fazer nenhum pedido (opcional).<br>
-        Máximo <strong>N</strong> → Um cliente pode fazer <strong>vários</strong> pedidos (sem limite).
-      </p>
-    </div>
-  </div>
-  <div class="alert alert-info" style="margin-top:14px">
-    <strong>Dica de leitura:</strong> O par <code>(mín,máx)</code> que fica perto de uma entidade descreve <em>como a outra entidade a enxerga</em>. Leia sempre da entidade oposta para a entidade próxima ao número.
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- REVISÃO — Os 4 pares mais comuns -->
-<section class="slide">
-  <h1>Os 4 Pares Mais Comuns</h1>
-  <p>Na prática, você vai encontrar quase sempre esses quatro pares:</p>
-
-  <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px">
-    <div style="display:grid; grid-template-columns:120px 1fr; gap:0; background:var(--bg-card); border-radius:8px; overflow:hidden; border:1px solid var(--border)">
-      <div style="background:#282a36; display:flex; align-items:center; justify-content:center; padding:14px">
-        <span style="font-size:1.4rem; font-weight:700; color:#50fa7b; font-family:monospace">(1,1)</span>
-      </div>
-      <div style="padding:12px 16px">
-        <strong>Exatamente um — Obrigatório e único</strong>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin:4px 0 0">Sempre existe, e só um. Ex: cada pedido pertence a <strong>exatamente 1</strong> cliente.</p>
-      </div>
-    </div>
-    <div style="display:grid; grid-template-columns:120px 1fr; gap:0; background:var(--bg-card); border-radius:8px; overflow:hidden; border:1px solid var(--border)">
-      <div style="background:#282a36; display:flex; align-items:center; justify-content:center; padding:14px">
-        <span style="font-size:1.4rem; font-weight:700; color:#50fa7b; font-family:monospace">(0,1)</span>
-      </div>
-      <div style="padding:12px 16px">
-        <strong>Opcional e único</strong>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin:4px 0 0">Pode não existir, mas se existir é só um. Ex: uma pessoa pode ter ou não ter CNH — se tiver, tem só uma.</p>
-      </div>
-    </div>
-    <div style="display:grid; grid-template-columns:120px 1fr; gap:0; background:var(--bg-card); border-radius:8px; overflow:hidden; border:1px solid var(--border)">
-      <div style="background:#282a36; display:flex; align-items:center; justify-content:center; padding:14px">
-        <span style="font-size:1.4rem; font-weight:700; color:#ff79c6; font-family:monospace">(1,N)</span>
-      </div>
-      <div style="padding:12px 16px">
-        <strong>Obrigatório e múltiplo</strong>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin:4px 0 0">Deve existir pelo menos um e pode ter vários. Ex: uma turma tem <strong>no mínimo 1</strong> aluno.</p>
-      </div>
-    </div>
-    <div style="display:grid; grid-template-columns:120px 1fr; gap:0; background:var(--bg-card); border-radius:8px; overflow:hidden; border:1px solid var(--border)">
-      <div style="background:#282a36; display:flex; align-items:center; justify-content:center; padding:14px">
-        <span style="font-size:1.4rem; font-weight:700; color:#ff79c6; font-family:monospace">(0,N)</span>
-      </div>
-      <div style="padding:12px 16px">
-        <strong>Opcional e múltiplo</strong>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin:4px 0 0">Pode não ter nenhum ou ter vários. Ex: um cliente pode ter <strong>zero ou muitos</strong> pedidos.</p>
-      </div>
-    </div>
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- REVISÃO — Exercício relâmpago de cardinalidade -->
-<section class="slide">
-  <h1>Revisão — Exercício Relâmpago</h1>
-  <p>Leia cada diagrama e diga em voz alta o que ele significa:</p>
-
-  <div style="display:flex; flex-direction:column; gap:14px; margin-top:16px">
-
-    <div style="background:var(--bg-card); border-radius:8px; padding:14px 18px; border-left:4px solid var(--accent)">
-      <div class="er-diagram" style="margin:0 0 8px; justify-content:flex-start; gap:10px">
-        <div class="er-entity" style="padding:6px 14px; font-size:0.9rem">Funcionário</div>
-        <span style="font-size:0.85rem">&nbsp;(1,1) →</span>
-        <div class="er-relation" style="padding:4px 10px; font-size:0.8rem"><span>pertence</span></div>
-        <span style="font-size:0.85rem">→ (1,N)&nbsp;</span>
-        <div class="er-entity" style="padding:6px 14px; font-size:0.9rem">Departamento</div>
-      </div>
-      <div class="fragment" style="font-size:0.88rem; color:#50fa7b; margin-top:4px">
-        → Um funcionário pertence a <strong>exatamente 1</strong> departamento. Um departamento tem <strong>pelo menos 1</strong> funcionário (pode ter vários).
-      </div>
-    </div>
-
-    <div style="background:var(--bg-card); border-radius:8px; padding:14px 18px; border-left:4px solid var(--accent)">
-      <div class="er-diagram" style="margin:0 0 8px; justify-content:flex-start; gap:10px">
-        <div class="er-entity" style="padding:6px 14px; font-size:0.9rem">Autor</div>
-        <span style="font-size:0.85rem">&nbsp;(0,N) →</span>
-        <div class="er-relation" style="padding:4px 10px; font-size:0.8rem"><span>escreve</span></div>
-        <span style="font-size:0.85rem">→ (0,N)&nbsp;</span>
-        <div class="er-entity" style="padding:6px 14px; font-size:0.9rem">Livro</div>
-      </div>
-      <div class="fragment" style="font-size:0.88rem; color:#50fa7b; margin-top:4px">
-        → Um autor pode escrever <strong>nenhum ou vários</strong> livros. Um livro pode ter <strong>nenhum ou vários</strong> autores. (N:M — vai precisar de tabela intermediária!)
-      </div>
-    </div>
-
-    <div style="background:var(--bg-card); border-radius:8px; padding:14px 18px; border-left:4px solid var(--accent)">
-      <div class="er-diagram" style="margin:0 0 8px; justify-content:flex-start; gap:10px">
-        <div class="er-entity" style="padding:6px 14px; font-size:0.9rem">Pessoa</div>
-        <span style="font-size:0.85rem">&nbsp;(0,1) →</span>
-        <div class="er-relation" style="padding:4px 10px; font-size:0.8rem"><span>possui</span></div>
-        <span style="font-size:0.85rem">→ (1,1)&nbsp;</span>
-        <div class="er-entity" style="padding:6px 14px; font-size:0.9rem">Passaporte</div>
-      </div>
-      <div class="fragment" style="font-size:0.88rem; color:#50fa7b; margin-top:4px">
-        → Uma pessoa pode ter <strong>nenhum ou 1</strong> passaporte. Cada passaporte pertence a <strong>exatamente 1</strong> pessoa. (1:1 opcional)
-      </div>
-    </div>
-
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 2 — Ponte com o Dia 1 -->
-<section class="slide">
-  <h1>Onde Paramos Ontem...</h1>
-  <p>No Dia 1 aprendemos os <strong>blocos de construção</strong> de um banco de dados:</p>
-  <div class="flow-steps" style="margin-top:20px; flex-wrap:wrap">
-    <div class="flow-step" style="border-color:var(--accent)">
-      <h4>Entidade</h4>
-      <p>Algo do mundo real a armazenar<br><em>Cliente, Produto, Pedido</em></p>
-    </div>
-    <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color:var(--accent)">
-      <h4>Atributo</h4>
-      <p>Características da entidade<br><em>nome, email, preço</em></p>
-    </div>
-    <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color:var(--accent)">
-      <h4>Relacionamento</h4>
-      <p>Como elas se conectam<br><em>1:1, 1:N, N:M</em></p>
-    </div>
-  </div>
-  <div class="alert alert-info" style="margin-top:20px">
-    Hoje vamos <strong>usar</strong> esses blocos para projetar bancos de dados reais — e depois aprender a garantir que o projeto é sólido.
-  </div>
-  <div class="concept-grid" style="margin-top:15px">
-    <div class="concept-card" style="border-left:3px solid var(--accent)">
-      <h3>Bloco 1</h3>
-      <p>Modelagem de Dados<br><em>(DER → Modelo Lógico)</em></p>
-    </div>
-    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
-      <h3>Bloco 2</h3>
-      <p>Normalização<br><em>(1FN, 2FN, 3FN)</em></p>
-    </div>
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 3 — Instalação PostgreSQL + pgAdmin -->
-<section class="slide">
-  <h1>Antes de Começar — Ambiente Instalado?</h1>
+<!-- Roteiro da aula -->
+<section class="slide compact">
+  <h1>Roteiro de Hoje</h1>
+  <p>Ontem aprendemos os blocos de construção. Hoje vamos <strong>usá-los</strong> para projetar bancos de dados:</p>
   <div class="two-columns">
     <div class="column">
-      <h3>Passo a Passo</h3>
       <ol>
-        <li>Acessar <strong>postgresql.org/download</strong></li>
-        <li>Baixar o instalador para Windows</li>
-        <li>Executar o instalador</li>
-        <li>Definir a <strong>senha do usuário postgres</strong> (anotar!)</li>
+        <li>Revisão: <strong>cardinalidade</strong> e a notação (mín,máx)</li>
+        <li>Modelagem de dados: níveis <strong>conceitual, lógico e físico</strong></li>
+        <li>Modelo conceitual: o <strong>DER</strong> e sua simbologia</li>
+        <li>Modelo lógico: do DER às <strong>tabelas</strong></li>
+        <li>Ferramentas para desenhar modelos</li>
+      </ol>
+    </div>
+    <div class="column">
+      <ol start="6">
+        <li>Por que normalizar? As <strong>anomalias</strong></li>
+        <li><strong>1FN</strong>: valores atômicos</li>
+        <li><strong>2FN</strong>: dependência total da chave</li>
+        <li><strong>3FN</strong>: sem dependência transitiva</li>
+        <li>Prática a cada bloco (<strong>Sua vez</strong>) e fechamento com a clínica veterinária</li>
+      </ol>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Dois blocos conectados: primeiro <strong>desenhamos</strong> o banco (modelagem), depois <strong>conferimos</strong> se o desenho é sólido (normalização). Ao fim de cada bloco há um <strong>Sua vez</strong>: a prática vem logo depois da teoria.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Antes de começar: ambiente -->
+<section class="slide compact">
+  <h1>Antes de Começar: Ambiente Instalado?</h1>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Instalação (resumo do Dia 1)</h3>
+      <ol>
+        <li>Acessar <strong>postgresql.org/download</strong> e baixar o instalador para Windows</li>
+        <li>Manter marcados o <strong>PostgreSQL Server</strong> e o <strong>pgAdmin 4</strong></li>
+        <li>Definir a <strong>senha do usuário <code>postgres</code></strong> (anotar!)</li>
         <li>Manter a porta padrão <strong>5432</strong></li>
-        <li>Incluir o <strong>pgAdmin</strong> na instalação</li>
-        <li>Finalizar e abrir o pgAdmin</li>
       </ol>
     </div>
     <div class="column">
       <h3>Primeiro acesso ao pgAdmin</h3>
       <ol>
-        <li>Abrir o pgAdmin</li>
-        <li>Criar uma senha master</li>
-        <li>Expandir <strong>Servers > PostgreSQL</strong></li>
+        <li>Abrir o pgAdmin (ele pode pedir uma <strong>senha mestra</strong>, própria dele)</li>
+        <li>Expandir <strong>Servers</strong> e o servidor PostgreSQL</li>
         <li>Digitar a senha definida na instalação</li>
-        <li>Clicar com botão direito em <strong>Databases > Create</strong></li>
-        <li>Criar o banco <strong>"universidade"</strong></li>
+        <li>Botão direito em <strong>Databases &gt; Create &gt; Database</strong> e criar o banco <strong>universidade</strong></li>
       </ol>
-      <div class="alert alert-warning" style="margin-top:15px">
-        Guarde sua senha! Você vai precisar dela todos os dias.
+    </div>
+  </div>
+  <div class="alert alert-warning">
+    Guardem a senha do <code>postgres</code>: vamos precisar dela todos os dias.
+  </div>
+  <div class="alert alert-info">
+    Quem ainda não instalou pode fazer agora, enquanto começamos a teoria. Teve problema? Levante a mão ou mande no chat!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Revisão -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔁</div>
+  <span class="sec-kicker">Revisão</span>
+  <h1>Cardinalidade e (mín,máx)</h1>
+  <p>Tirando as dúvidas do Dia 1 antes de avançar</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- REVISÃO: Cardinalidade -->
+<section class="slide compact">
+  <h1>Revisão: Cardinalidade</h1>
+  <p>Toda relação entre entidades tem uma <strong>cardinalidade</strong>. Ela responde: <em>"quantos de um lado se relacionam com quantos do outro lado?"</em></p>
+  <div class="concept-grid cols-3">
+    <div class="concept-card">
+      <h3>1:1</h3>
+      <p><strong>Um para Um</strong></p>
+      <p>Pessoa e CPF: cada pessoa tem um CPF, cada CPF é de uma pessoa</p>
+    </div>
+    <div class="concept-card">
+      <h3>1:N</h3>
+      <p><strong>Um para Muitos</strong></p>
+      <p>Cliente e Pedidos: um cliente faz vários pedidos, cada pedido é de um cliente</p>
+    </div>
+    <div class="concept-card">
+      <h3>N:M</h3>
+      <p><strong>Muitos para Muitos</strong></p>
+      <p>Aluno e Disciplinas: um aluno cursa várias disciplinas e uma disciplina tem vários alunos</p>
+    </div>
+  </div>
+  <div class="alert alert-warning">
+    Mas como isso aparece no diagrama? Com a notação <strong>(mín,máx)</strong>. É ela que vamos revisar agora.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- REVISÃO: O que significa (mín,máx) -->
+<section class="slide compact">
+  <h1>O que Significa (mín,máx)?</h1>
+  <p>Cada par de números descreve a participação de <strong>uma entidade</strong> no relacionamento: o primeiro é o <strong>mínimo</strong>, o segundo é o <strong>máximo</strong>.</p>
+  <div class="concept-grid cols-4">
+    <div class="concept-card" style="border-left:3px solid #50fa7b">
+      <h3 style="color:#50fa7b">mín = 0</h3>
+      <p><strong>Opcional</strong>: pode não se relacionar com ninguém</p>
+      <p class="muted">Um cliente recém-cadastrado ainda não fez nenhum pedido</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid #50fa7b">
+      <h3 style="color:#50fa7b">mín = 1</h3>
+      <p><strong>Obrigatório</strong>: precisa se relacionar com pelo menos um</p>
+      <p class="muted">Todo pedido tem um cliente</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid #ff79c6">
+      <h3 style="color:#ff79c6">máx = 1</h3>
+      <p><strong>No máximo um</strong></p>
+      <p class="muted">Cada pedido pertence a um único cliente</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid #ff79c6">
+      <h3 style="color:#ff79c6">máx = N</h3>
+      <p><strong>Vários</strong>, sem limite fixo</p>
+      <p class="muted">Um cliente pode ter muitos pedidos</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    <strong>Combinando:</strong> <code>(0,N)</code> = "nenhum ou vários" · <code>(1,1)</code> = "exatamente um" · <code>(1,N)</code> = "pelo menos um" · <code>(0,1)</code> = "no máximo um".
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- REVISÃO: Como ler no diagrama -->
+<section class="slide compact">
+  <h1>Como Ler no Diagrama: Passo a Passo</h1>
+  <div class="er-diagram">
+    <div class="er-entity">Cliente</div>
+    <span class="er-arrow">(1,1) &#8594;</span>
+    <div class="er-relation"><span>faz</span></div>
+    <span class="er-arrow">&#8594; (0,N)</span>
+    <div class="er-entity">Pedido</div>
+  </div>
+  <div class="two-columns">
+    <div class="column">
+      <div class="concept-card" style="border-left:4px solid var(--accent)">
+        <h3>Par ao lado de Cliente: <code>(1,1)</code></h3>
+        <p>Pergunta: <em>"um pedido tem quantos clientes?"</em></p>
+        <p>Mínimo 1, máximo 1: <strong>exatamente um</strong>.</p>
+      </div>
+    </div>
+    <div class="column">
+      <div class="concept-card" style="border-left:4px solid var(--accent-secondary)">
+        <h3>Par ao lado de Pedido: <code>(0,N)</code></h3>
+        <p>Pergunta: <em>"um cliente tem quantos pedidos?"</em></p>
+        <p>Mínimo 0, máximo N: <strong>nenhum ou vários</strong>.</p>
       </div>
     </div>
   </div>
-  <div class="alert alert-info" style="margin-top:10px">
-    Quem ainda não instalou: faz agora enquanto começamos a teoria. Quem tiver problema, levanta a mão!
+  <div class="alert alert-info">
+    <strong>Regra de leitura:</strong> o par escrito <strong>ao lado de uma entidade</strong> diz quantas instâncias <strong>dela</strong> se ligam a <strong>uma</strong> instância da entidade do outro lado. Os máximos (1 e N) dão o tipo: <strong>1:N</strong>.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 4 — Modelagem de Dados -->
-<section class="slide">
-  <h1>Modelagem de Dados</h1>
-  <p>O processo de projetar um banco de dados passa por <strong>três níveis</strong>:</p>
+<!-- REVISÃO: Os 4 pares mais comuns -->
+<section class="slide compact">
+  <h1>Os 4 Pares Mais Comuns</h1>
+  <table class="table-visual">
+    <tr><th>Par</th><th>Significa</th><th>Pergunta e exemplo</th></tr>
+    <tr>
+      <td><code>(1,1)</code></td><td><strong>Exatamente um</strong> (obrigatório e único)</td>
+      <td>"Um pedido tem quantos clientes?" Exatamente 1.</td>
+    </tr>
+    <tr>
+      <td><code>(0,1)</code></td><td><strong>Opcional e único</strong></td>
+      <td>"Uma pessoa tem quantas CNHs?" Nenhuma ou uma.</td>
+    </tr>
+    <tr>
+      <td><code>(1,N)</code></td><td><strong>Obrigatório e múltiplo</strong></td>
+      <td>"Uma turma tem quantos alunos?" Pelo menos um, podendo ter vários.</td>
+    </tr>
+    <tr>
+      <td><code>(0,N)</code></td><td><strong>Opcional e múltiplo</strong></td>
+      <td>"Um cliente tem quantos pedidos?" Nenhum ou vários.</td>
+    </tr>
+  </table>
+  <div class="alert alert-warning">
+    O primeiro número fala de <strong>obrigatoriedade</strong> (0 ou 1) e o segundo de <strong>quantidade</strong> (1 ou N). Decorem essa divisão: ela resolve quase toda leitura.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ: Exercício relâmpago (cardinalidade) -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag">Sua vez</span></div>
+  <h1>Exercício Relâmpago: Leia o Diagrama</h1>
+  <div class="sv-task">Leiam cada diagrama e digam em voz alta o que ele significa. A resposta aparece ao avançar.</div>
+  <div class="sv-dica"><b class="lbl">Por onde começar</b><span>leia o par <strong>ao lado de cada entidade</strong> e pergunte: "quantos <em>desta</em> se ligam a <strong>uma</strong> da outra?"</span></div>
+  <div class="sv-card">
+    <div class="er-diagram sv-mini">
+      <div class="er-entity">Funcionário</div>
+      <span class="er-arrow">(1,N) &#8594;</span>
+      <div class="er-relation"><span>pertence</span></div>
+      <span class="er-arrow">&#8594; (1,1)</span>
+      <div class="er-entity">Departamento</div>
+    </div>
+    <div class="fragment sv-frag">Um funcionário pertence a <strong>exatamente 1</strong> departamento. Um departamento tem <strong>pelo menos 1</strong> funcionário (e pode ter vários). Tipo: <strong>1:N</strong>.</div>
+  </div>
+  <div class="sv-card">
+    <div class="er-diagram sv-mini">
+      <div class="er-entity">Autor</div>
+      <span class="er-arrow">(0,N) &#8594;</span>
+      <div class="er-relation"><span>escreve</span></div>
+      <span class="er-arrow">&#8594; (0,N)</span>
+      <div class="er-entity">Livro</div>
+    </div>
+    <div class="fragment sv-frag">Um autor pode escrever <strong>nenhum ou vários</strong> livros; um livro pode ter <strong>nenhum ou vários</strong> autores. Tipo: <strong>N:M</strong>, vai precisar de tabela intermediária.</div>
+  </div>
+  <div class="sv-card">
+    <div class="er-diagram sv-mini">
+      <div class="er-entity">Pessoa</div>
+      <span class="er-arrow">(1,1) &#8594;</span>
+      <div class="er-relation"><span>possui</span></div>
+      <span class="er-arrow">&#8594; (0,1)</span>
+      <div class="er-entity">Passaporte</div>
+    </div>
+    <div class="fragment sv-frag">Uma pessoa tem <strong>nenhum ou 1</strong> passaporte; cada passaporte pertence a <strong>exatamente 1</strong> pessoa. Tipo: <strong>1:1</strong> com participação opcional de um lado.</div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Modelagem de dados -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">📐</div>
+  <span class="sec-kicker">Modelagem</span>
+  <h1>Modelagem de dados</h1>
+  <p>Planejar o banco antes de criá-lo</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Onde paramos ontem -->
+<section class="slide compact">
+  <h1>Onde Paramos Ontem...</h1>
+  <p>No Dia 1 aprendemos os <strong>blocos de construção</strong> de um banco de dados:</p>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <h4>Entidade</h4>
+      <p>Algo do mundo real a armazenar<br><em>Cliente, Produto, Pedido</em></p>
+    </div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step">
+      <h4>Atributo</h4>
+      <p>Características da entidade<br><em>nome, email, preço</em></p>
+    </div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step">
+      <h4>Relacionamento</h4>
+      <p>Como as entidades se conectam<br><em>1:1, 1:N, N:M</em></p>
+    </div>
+  </div>
+  <div class="concept-grid cols-2">
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>Bloco 1: Modelagem</h3>
+      <p>Usar os blocos para <strong>desenhar</strong> o banco: do DER ao modelo lógico (tabelas, colunas, chaves).</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>Bloco 2: Normalização</h3>
+      <p>Usar regras (1FN, 2FN, 3FN) para <strong>conferir</strong> se as tabelas estão bem projetadas.</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Modelagem: três níveis -->
+<section class="slide compact">
+  <h1>Modelagem de Dados: Três Níveis</h1>
+  <p>Projetar um banco de dados passa por <strong>três níveis</strong>, do mais abstrato ao mais concreto:</p>
   <div class="flow-steps">
     <div class="flow-step" style="border-color: var(--accent)">
       <h4>Conceitual</h4>
-      <p>O QUE armazenar?<br>Entidades e relacionamentos</p>
+      <p>O QUE armazenar?<br>Entidades, atributos e relacionamentos</p>
     </div>
     <span class="flow-arrow">&#8594;</span>
     <div class="flow-step" style="border-color: var(--accent)">
-      <h4>Lógica</h4>
-      <p>COMO organizar?<br>Tabelas, colunas, tipos, chaves</p>
+      <h4>Lógico</h4>
+      <p>COMO organizar?<br>Tabelas, colunas, tipos de dados, chaves</p>
     </div>
     <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color: var(--text-secondary); opacity:0.5">
-      <h4>Física</h4>
-      <p>ONDE implementar?<br>SQL real no SGBD</p>
+    <div class="flow-step" style="border-color: var(--text-secondary); opacity:0.6">
+      <h4>Físico</h4>
+      <p>ONDE implementar?<br>SQL real no SGBD escolhido</p>
     </div>
   </div>
-  <div class="alert alert-info" style="margin-top:15px">
-    Hoje vamos focar na <strong>Conceitual</strong> e <strong>Lógica</strong>. A modelagem <strong>Física</strong> (SQL) começa no Dia 3!
+  <ul>
+    <li><strong>Conceitual</strong>: conversa com o cliente, sem pensar em tecnologia. O resultado é o <strong>DER</strong>.</li>
+    <li><strong>Lógico</strong>: traduz o DER para o modelo relacional (tabelas e chaves) e aplica a normalização.</li>
+    <li><strong>Físico</strong>: cria de fato as tabelas no PostgreSQL com comandos SQL.</li>
+  </ul>
+  <div class="alert alert-info">
+    Hoje trabalhamos o <strong>conceitual</strong> e o <strong>lógico</strong>. O nível <strong>físico</strong> (SQL) começa no Dia 3.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 5 — Modelagem Conceitual: o DER -->
-<section class="slide">
-  <h1>Modelagem Conceitual: o DER</h1>
-  <p>No modelo conceitual, criamos o <strong>DER</strong> (Diagrama Entidade-Relacionamento):</p>
-  <div class="flow-steps" style="flex-direction:column; align-items:stretch; max-width:500px; margin:15px auto;">
-    <div class="flow-step"><h4>1</h4><p>Identificar as <strong>entidades</strong> (coisas que queremos armazenar)</p></div>
-    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
-    <div class="flow-step"><h4>2</h4><p>Definir os <strong>atributos</strong> de cada entidade</p></div>
-    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
-    <div class="flow-step"><h4>3</h4><p>Definir os <strong>relacionamentos</strong> e a <strong>cardinalidade</strong> (1:1, 1:N, N:M) com notação <strong>(mín,máx)</strong></p></div>
+<!-- Mesma entidade nos três níveis -->
+<section class="slide compact">
+  <h1>A Mesma Entidade nos Três Níveis</h1>
+  <p>Acompanhem a entidade <strong>Aluno</strong> mudando de forma a cada nível:</p>
+  <div class="concept-grid cols-3" style="align-items:start">
+    <div class="concept-card">
+      <h3>Conceitual</h3>
+      <div class="er-diagram" style="margin:8px 0">
+        <div class="er-entity" style="min-width:0; padding:10px 16px">Aluno<br><span style="font-size:0.75rem">nome, email, data_nascimento</span></div>
+      </div>
+      <p class="muted">Só nomes e ideias. Sem tipos de dados.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Lógico</h3>
+      <table class="table-visual" style="font-size:0.85rem">
+        <tr><th colspan="2">aluno</th></tr>
+        <tr><td>id</td><td>INT, PK</td></tr>
+        <tr><td>nome</td><td>VARCHAR(100)</td></tr>
+        <tr><td>email</td><td>VARCHAR(100)</td></tr>
+        <tr><td>data_nascimento</td><td>DATE</td></tr>
+      </table>
+      <p class="muted">Tabela, colunas, tipos e chave primária.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Físico (prévia do Dia 3)</h3>
+      <pre style="background:var(--bg-code); padding:10px; border-radius:6px; font-size:0.78rem; line-height:1.4; overflow:hidden; margin:8px 0; text-align:left"><code>CREATE TABLE aluno (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(100),
+  data_nascimento DATE
+);</code></pre>
+      <p class="muted">O comando SQL que cria a tabela no PostgreSQL.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Cada nível acrescenta <strong>detalhe</strong>: primeiro decidimos o que existe, depois como organizar, por fim como implementar.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 6 — Simbologia do DER -->
-<section class="slide">
+<!-- SUA VEZ + RESPOSTA: Questão 1 - níveis de modelagem -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 1 da lista</span></div>
+  <h1>Os Três Níveis de Modelagem</h1>
+  <div class="sv-task">Associe cada <strong>nível de modelagem</strong> à sua descrição.</div>
+  <div class="sv-opts" style="--n:3"><div class="sv-item"><b class="sv-key">A</b>ONDE implementar: SQL real no SGBD escolhido</div><div class="sv-item"><b class="sv-key">B</b>O QUE armazenar: entidades e relacionamentos do mundo real</div><div class="sv-item"><b class="sv-key">C</b>COMO organizar: tabelas, colunas, tipos de dados e chaves</div></div>
+  <table class="table-visual sv-ans">
+    <tr><th>Nível</th><th>Sua associação</th></tr>
+    <tr><td class="sv-c1"><b class="sv-key">1</b> <strong>Conceitual</strong></td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">1 &#8594; B</span> <strong>O QUE armazenar</strong>. É a conversa com o cliente, sem pensar em tecnologia: entidades, atributos e relacionamentos. O resultado é o <strong>DER</strong>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><b class="sv-key">2</b> <strong>Lógico</strong></td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">2 &#8594; C</span> <strong>COMO organizar</strong>. Traduz o DER em <strong>tabelas, colunas, tipos de dados, PKs e FKs</strong>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><b class="sv-key">3</b> <strong>Físico</strong></td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">3 &#8594; A</span> <strong>ONDE implementar</strong>. Cria as tabelas de verdade com <strong>SQL</strong> no SGBD (o PostgreSQL). Começa no Dia 3.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>cada nível acrescenta detalhe ao anterior: primeiro decidimos <strong>o que existe</strong>, depois <strong>como organizar</strong>, por fim <strong>onde implementar</strong>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>procure a <strong>palavra-chave</strong> de cada descrição (O QUE, COMO, ONDE) e lembre a ordem: do mais abstrato ao mais concreto.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- TÍTULO: Modelo conceitual (DER) -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🧩</div>
+  <span class="sec-kicker">Modelo conceitual</span>
+  <h1>O DER</h1>
+  <p>Diagrama Entidade-Relacionamento: o desenho do banco</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- DER em 3 passos -->
+<section class="slide compact">
+  <h1>Construindo um DER em 3 Passos</h1>
+  <p>No modelo conceitual criamos o <strong>DER</strong> (Diagrama Entidade-Relacionamento):</p>
+  <div class="concept-grid cols-3">
+    <div class="concept-card">
+      <h3>1. Entidades</h3>
+      <p>Identificar as <strong>coisas</strong> que queremos armazenar.</p>
+      <p class="muted">Dica: sublinhem os substantivos do texto do problema.</p>
+    </div>
+    <div class="concept-card">
+      <h3>2. Atributos</h3>
+      <p>Definir as <strong>características</strong> de cada entidade.</p>
+      <p class="muted">Dica: o que precisamos saber sobre cada uma?</p>
+    </div>
+    <div class="concept-card">
+      <h3>3. Relacionamentos</h3>
+      <p>Ligar as entidades e definir a <strong>cardinalidade</strong> (1:1, 1:N, N:M) com (mín,máx).</p>
+      <p class="muted">Dica: os verbos do texto viram relacionamentos.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    <strong>Exemplo:</strong> "Uma biblioteca empresta livros a sócios." Entidades: <em>Livro</em> e <em>Sócio</em>. Atributos: título, autor, nome, telefone. Relacionamento: <em>empresta</em> (um sócio pode pegar vários livros ao longo do tempo, e um livro passa por vários sócios: N:M).
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Simbologia do DER -->
+<section class="slide compact">
   <h1>Simbologia do DER</h1>
   <p>Cada elemento do diagrama tem uma representação visual padronizada:</p>
-  <table class="table-visual" style="margin-bottom:15px">
+  <table class="table-visual">
     <tr><th>Símbolo</th><th>Elemento</th><th>Exemplo</th></tr>
     <tr>
-      <td><div style="border:2px solid var(--accent); padding:6px 14px; border-radius:4px; display:inline-block; font-size:0.85rem; background:rgba(139,92,246,0.1)">Retângulo</div></td>
+      <td><div style="border:2px solid var(--accent); padding:4px 14px; border-radius:4px; display:inline-block; font-size:0.85rem; background:rgba(0,212,255,0.1)">Retângulo</div></td>
       <td><strong>Entidade</strong></td>
       <td>Aluno, Curso, Professor</td>
     </tr>
     <tr>
-      <td><div style="border:2px solid var(--accent-secondary); padding:6px 14px; border-radius:50%; display:inline-block; font-size:0.85rem; background:rgba(80,250,123,0.1)">Elipse</div></td>
+      <td><div style="border:2px solid var(--accent-secondary); padding:4px 14px; border-radius:50px; display:inline-block; font-size:0.85rem; background:rgba(123,104,238,0.1)">Elipse</div></td>
       <td><strong>Atributo</strong></td>
       <td>nome, email, data_nascimento</td>
     </tr>
     <tr>
-      <td><div style="display:inline-block; width:40px; height:40px; border:2px solid var(--warning); transform:rotate(45deg); background:rgba(241,250,140,0.1)"></div></td>
+      <td><div style="display:inline-block; width:26px; height:26px; border:2px solid var(--warning); transform:rotate(45deg); background:rgba(241,250,140,0.1); margin:6px 8px"></div> <span style="font-size:0.85rem">Losango</span></td>
       <td><strong>Relacionamento</strong></td>
       <td>cursa, leciona, pertence</td>
     </tr>
     <tr>
-      <td><span style="font-size:1.1rem; letter-spacing:2px">── (1,1) ─── (0,N) ──</span></td>
+      <td><span style="font-size:1rem">&#9472;&#9472; (1,1) &#9472;&#9472;&#9472; (0,N) &#9472;&#9472;</span></td>
       <td><strong>Cardinalidade</strong></td>
-      <td>1:1 = (1,1):(1,1) | 1:N = (1,1):(0,N) | N:M = (0,N):(0,N)</td>
+      <td>1:1 = (1,1):(1,1) · 1:N = (1,1):(0,N) · N:M = (0,N):(0,N)</td>
     </tr>
   </table>
   <div class="alert alert-info">
-    <strong>Como ler a cardinalidade:</strong> Leia a partir de cada entidade. "Um docente leciona <strong>N</strong> cursos" e "Um curso é lecionado por <strong>1</strong> docente" = <strong>1:N</strong> → <strong>(1,1):(0,N)</strong>. O par <code>(mín,máx)</code> indica a participação mínima e máxima de cada lado.
+    <strong>Como ler a cardinalidade:</strong> "um docente leciona vários cursos" e "um curso é lecionado por um único docente" = <strong>1:N</strong> = <strong>(1,1):(0,N)</strong>. O par <code>(mín,máx)</code> indica a participação mínima e máxima de cada lado.
+  </div>
+  <div class="alert alert-warning">
+    Existem outras notações de DER (como o "pé de galinha"). Nesta aula usamos a notação (mín,máx), a mesma da apostila.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 7 — Exemplo: DER do Sistema Universidade -->
-<section class="slide">
+<!-- Exemplo: DER da Universidade -->
+<section class="slide compact">
   <h1>Exemplo: DER do Sistema Universidade</h1>
-  <div class="er-diagram" style="flex-direction:column; gap:20px;">
-    <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap; justify-content:center;">
-      <div class="er-entity">Docente<br><span style="font-size:0.7rem">id, nome, titulação</span></div>
-      <span class="er-arrow">(1,1) &#8594; (0,N)</span>
-      <div class="er-entity" style="border-color:var(--accent-secondary)">Curso<br><span style="font-size:0.7rem">id, nome, carga_horaria</span></div>
-      <span class="er-arrow">(1,1) &#8594; (0,N)</span>
-      <div class="er-entity">Aluno<br><span style="font-size:0.7rem">id, nome, matrícula</span></div>
-    </div>
-    <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap; justify-content:center;">
-      <div class="er-entity">Aluno<br><span style="font-size:0.7rem">id, nome</span></div>
-      <span class="er-arrow">(0,N) &#8594;</span>
-      <div class="er-entity" style="border-color:var(--warning)">Matrícula<br><span style="font-size:0.7rem">aluno_id, disciplina_id, nota</span></div>
-      <span class="er-arrow">&#8592; (0,N)</span>
-      <div class="er-entity">Disciplina<br><span style="font-size:0.7rem">id, nome, carga_horaria</span></div>
-    </div>
+  <div class="er-diagram" style="gap:10px; margin:22px 0">
+    <div class="er-entity" style="min-width:0">Docente<br><span style="font-size:0.7rem">id, nome, titulação</span></div>
+    <span class="er-arrow" style="font-size:1rem">(1,1) &#8594;</span>
+    <div class="er-relation" style="width:76px; height:76px"><span>leciona</span></div>
+    <span class="er-arrow" style="font-size:1rem">&#8594; (0,N)</span>
+    <div class="er-entity" style="min-width:0; border-color:var(--accent-secondary)">Curso<br><span style="font-size:0.7rem">id, nome, carga_horaria</span></div>
   </div>
-  <div class="alert alert-info" style="margin-top:15px">
-    Observe: Aluno ↔ Disciplina é <strong>N:M</strong>, então precisa da tabela intermediária <strong>Matrícula</strong>.
+  <div class="er-diagram" style="gap:10px; margin:22px 0">
+    <div class="er-entity" style="min-width:0; border-color:var(--accent-secondary)">Curso</div>
+    <span class="er-arrow" style="font-size:1rem">(1,1) &#8594;</span>
+    <div class="er-relation" style="width:76px; height:76px"><span>possui</span></div>
+    <span class="er-arrow" style="font-size:1rem">&#8594; (0,N)</span>
+    <div class="er-entity" style="min-width:0">Aluno<br><span style="font-size:0.7rem">id, nome, matrícula</span></div>
   </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 8 — Exercício: Monte um DER -->
-<section class="slide">
-  <h1>Exercício: Monte um DER</h1>
-  <p>Cenário: Uma <strong>clínica veterinária</strong> precisa de um banco de dados.</p>
-  <div style="display:flex; flex-direction:column; gap:6px;">
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>1.</strong> Quais são as <strong>entidades</strong>? (O que a clínica precisa guardar?)
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→</strong> <span style="color:var(--text-secondary)">Dono, Animal, Veterinário, Consulta</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>2.</strong> Quais são os <strong>atributos</strong> de cada entidade?
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→</strong> <span style="color:var(--text-secondary)">Dono(id, nome, tel) | Animal(id, nome, espécie, raça) | Veterinário(id, nome, CRMV) | Consulta(id, data, diagnóstico)</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>3.</strong> Quais são os <strong>relacionamentos</strong> e cardinalidades?
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→</strong> <span style="color:var(--text-secondary)">Dono (1,1):(0,N) Animal | Animal (1,1):(0,N) Consulta | Veterinário (1,1):(0,N) Consulta</span>
-    </div>
+  <div class="er-diagram" style="gap:10px; margin:22px 0">
+    <div class="er-entity" style="min-width:0">Aluno</div>
+    <span class="er-arrow" style="font-size:1rem">(0,N) &#8594;</span>
+    <div class="er-relation" style="width:76px; height:76px; border-color:var(--warning); color:var(--warning)"><span>cursa</span></div>
+    <span class="er-arrow" style="font-size:1rem">&#8594; (0,N)</span>
+    <div class="er-entity" style="min-width:0">Disciplina<br><span style="font-size:0.7rem">id, nome, carga_horaria</span></div>
+  </div>
+  <div class="alert alert-info">
+    <strong>Leitura:</strong> um docente leciona vários cursos (1:N); um curso tem vários alunos (1:N); alunos e disciplinas são <strong>N:M</strong>, então vão precisar de uma <strong>tabela intermediária</strong> (a <em>matrícula</em>) no modelo lógico.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 9 — Transição para a Modelagem Lógica -->
-<section class="slide">
-  <h1>Transição para a Modelagem Lógica</h1>
-  <p>Na modelagem lógica, transformamos o DER em <strong>definições de tabelas</strong>:</p>
-  <div class="concept-grid">
-    <div class="concept-card">
-      <h3>Entidades → Tabelas</h3>
-      <p>Cada entidade vira uma tabela no banco</p>
-    </div>
-    <div class="concept-card">
-      <h3>Atributos → Colunas</h3>
-      <p>Cada atributo vira uma coluna com tipo de dado</p>
-    </div>
-    <div class="concept-card">
-      <h3>Chaves PK e FK</h3>
-      <p>Definição de chaves primárias e estrangeiras</p>
-    </div>
-    <div class="concept-card">
-      <h3>Aplicação das 3FN</h3>
-      <p>Normalização das tabelas para eliminar redundância</p>
-    </div>
+<!-- SUA VEZ + RESPOSTA: Questão 2 - simbologia do DER -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 2 da lista</span></div>
+  <h1>Simbologia do DER</h1>
+  <div class="sv-task">Associe cada <strong>símbolo</strong> do DER ao elemento que ele representa.</div>
+  <div class="sv-opts" style="--n:4"><div class="sv-item"><b class="sv-key">A</b>Relacionamento</div><div class="sv-item"><b class="sv-key">B</b>Cardinalidade</div><div class="sv-item"><b class="sv-key">C</b>Entidade</div><div class="sv-item"><b class="sv-key">D</b>Atributo</div></div>
+  <table class="table-visual sv-ans">
+    <tr><th>Símbolo</th><th>Sua associação</th></tr>
+    <tr><td class="sv-c1"><b class="sv-key">1</b> <span class="sv-sym" style="border:2px solid var(--accent); border-radius:4px; background:rgba(0,212,255,0.1)"></span> Retângulo</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">1 &#8594; C</span> <strong>Entidade</strong>. Aluno, Curso, Professor: coisas do mundo real que queremos armazenar</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><b class="sv-key">2</b> <span class="sv-sym" style="border:2px solid var(--accent-secondary); border-radius:50px; background:rgba(123,104,238,0.1)"></span> Elipse</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">2 &#8594; D</span> <strong>Atributo</strong>. nome, email, data_nascimento: características da entidade</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><b class="sv-key">3</b> <span class="sv-sym sv-losango" style="border:2px solid var(--warning); background:rgba(241,250,140,0.1)"></span> Losango</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">3 &#8594; A</span> <strong>Relacionamento</strong>. cursa, leciona, pertence: como as entidades se conectam</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><b class="sv-key">4</b> <span class="sv-sym sv-linha">(1,1) &#9472;&#9472; (0,N)</span> Linha com notação (mín,máx)</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-chip">4 &#8594; B</span> <strong>Cardinalidade</strong>. (1,1):(0,N) = um para muitos (1:N) · (0,N):(0,N) = muitos para muitos (N:M)</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>a forma diz o <strong>papel</strong> no desenho. Só a cardinalidade é escrita <strong>sobre a linha</strong>, com o par (mín,máx) de cada lado.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>volte ao DER da universidade: o que está dentro do <strong>retângulo</strong>? O que liga as entidades? O que está escrito nas <strong>linhas</strong>?</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 10 — Exemplo: Do DER ao Modelo Lógico -->
-<section class="slide">
-  <h1>Exemplo: Do DER ao Modelo Lógico</h1>
-  <p>O DER da universidade vira estas definições de tabelas:</p>
-  <div class="two-columns">
-    <div class="column">
-      <div style="background:var(--bg-card); padding:12px; border-radius:6px; border-left:3px solid var(--accent); margin-bottom:10px">
-        <strong>docente</strong><br>
-        <span style="font-size:0.85rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | titulacao VARCHAR</span>
-      </div>
-      <div style="background:var(--bg-card); padding:12px; border-radius:6px; border-left:3px solid var(--accent-secondary); margin-bottom:10px">
-        <strong>curso</strong><br>
-        <span style="font-size:0.85rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | carga_horaria INT | docente_id (FK)</span>
-      </div>
-      <div style="background:var(--bg-card); padding:12px; border-radius:6px; border-left:3px solid var(--accent)">
-        <strong>aluno</strong><br>
-        <span style="font-size:0.85rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | curso_id (FK)</span>
-      </div>
-    </div>
-    <div class="column">
-      <div style="background:var(--bg-card); padding:12px; border-radius:6px; border-left:3px solid var(--accent); margin-bottom:10px">
-        <strong>disciplina</strong><br>
-        <span style="font-size:0.85rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | carga_horaria INT</span>
-      </div>
-      <div style="background:var(--bg-card); padding:12px; border-radius:6px; border-left:3px solid var(--warning)">
-        <strong>matricula</strong> <span style="font-size:0.75rem; color:var(--warning)">(tabela intermediária N:M)</span><br>
-        <span style="font-size:0.85rem; color:var(--text-secondary)">id (PK) | discente_id (FK) | disciplina_id (FK) | nota DECIMAL</span>
-      </div>
-    </div>
+<!-- SUA VEZ + RESPOSTA: Questão 7 (parte a) - entidades e atributos -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 7 da lista · parte a</span></div>
+  <h1>Monte o DER: Entidades e Atributos</h1>
+  <div class="sv-scenario sv-wait">&ldquo;Uma clínica veterinária precisa registrar seus atendimentos. Cada <span class="sv-hl-e">animal</span> pertence a um <span class="sv-hl-e">dono</span> e é atendido por <span class="sv-hl-e">veterinários</span> em <span class="sv-hl-e">consultas</span>, que possuem <span class="sv-hl-a">data</span> e <span class="sv-hl-a">diagnóstico</span>.&rdquo;</div>
+  <div class="sv-task"><strong>a)</strong> Liste as <strong>entidades</strong> da clínica e pelo menos <strong>3 atributos</strong> para cada uma. (Os relacionamentos ficam para o fim da aula.)</div>
+  <div class="concept-grid cols-4 sv-ents">
+    <div class="sv-slot"><div class="fragment sv-fill concept-card" style="border-top:3px solid var(--accent)"><h3>Dono</h3><p>id<br>nome<br>telefone<br>email</p></div><div class="sv-ph">?</div></div>
+    <div class="sv-slot"><div class="fragment sv-fill concept-card" style="border-top:3px solid var(--accent)"><h3>Animal</h3><p>id<br>nome<br>espécie<br>raça<br>data_nascimento</p></div><div class="sv-ph">?</div></div>
+    <div class="sv-slot"><div class="fragment sv-fill concept-card" style="border-top:3px solid var(--accent)"><h3>Veterinário</h3><p>id<br>nome<br>CRMV<br>especialidade</p></div><div class="sv-ph">?</div></div>
+    <div class="sv-slot"><div class="fragment sv-fill concept-card" style="border-top:3px solid var(--accent-secondary)"><h3>Consulta</h3><p>id<br>data<br>diagnóstico<br><span class="sv-fk">animal_id (FK)<br>veterinario_id (FK)</span></p></div><div class="sv-ph">?</div></div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>os <strong>substantivos</strong> viram entidades (animal, dono, veterinário, consulta) e o enunciado já entrega os atributos da consulta (<strong>data</strong> e <strong>diagnóstico</strong>). Os demais são plausíveis: outros atributos sensatos também valem. As FKs em cinza só entram no <strong>modelo lógico</strong>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>sublinhe os <strong>substantivos</strong> do texto: eles são as entidades. Depois pergunte, para cada uma: <em>"o que a clínica precisa saber sobre isso?"</em></span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 11 — Pare e Pense: Modelo Lógico -->
-<section class="slide">
-  <h1>Pare e Pense: Modelo Lógico</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Transforme esta entidade do DER em uma definição de tabela lógica:</strong>
-  </div>
-  <div class="er-diagram" style="margin:15px 0">
-    <div class="er-entity">Produto<br><span style="font-size:0.7rem">id, nome, preco, categoria</span></div>
-  </div>
-  <p>Defina: nome da tabela, colunas, tipos de dados e chave primária.</p>
-  <div class="fragment" style="margin-top:15px; padding:15px; background:var(--bg-card); border-radius:8px; border-left:3px solid var(--success)">
-    <strong style="color:var(--success)">Resposta:</strong><br>
-    <div style="background:var(--bg-code); padding:12px; border-radius:6px; margin-top:8px; font-family:monospace; font-size:0.85rem">
-      <strong>produto</strong><br>
-      id (PK) SERIAL | nome VARCHAR(100) NOT NULL | preco DECIMAL(10,2) NOT NULL | categoria VARCHAR(50)
-    </div>
-  </div>
+<!-- TÍTULO: Mão na massa (draw.io) -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🖱️</div>
+  <span class="sec-kicker">Demonstração ao vivo</span>
+  <h1>Mão na massa: modelando no draw.io</h1>
+  <p>Do papel para o programa: montando o DER passo a passo</p>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 12 — Ferramentas para Modelagem -->
-<section class="slide">
+<!-- Ferramentas -->
+<section class="slide compact">
   <h1>Ferramentas para Modelagem</h1>
-  <p>Softwares para criar seus diagramas ER de forma visual:</p>
-  <div class="concept-grid">
+  <p>Programas para criar diagramas de forma visual. Hoje vamos usar o <strong>draw.io</strong>:</p>
+  <div class="concept-grid cols-4">
     <div class="concept-card">
       <div class="card-icon">🌐</div>
-      <h3>draw.io / diagrams.net</h3>
-      <p>Gratuito, online, templates de DER prontos. Exporta PNG, PDF, SVG</p>
-      <p style="font-size:0.75rem; color:var(--accent)">app.diagrams.net</p>
+      <h3>draw.io</h3>
+      <p>Também chamado diagrams.net. Gratuito, funciona no navegador e tem formas prontas para DER. Exporta imagem e PDF.</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">📊</div>
       <h3>dbdiagram.io</h3>
-      <p>Específico para bancos. Escreva o modelo em texto e ele gera o diagrama</p>
-      <p style="font-size:0.75rem; color:var(--accent)">dbdiagram.io</p>
+      <p>Específico para bancos de dados. Você descreve as tabelas em texto e ele desenha o diagrama.</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">🇧🇷</div>
       <h3>brModelo</h3>
-      <p>Brasileiro! Focado em ensino. Modelo conceitual e lógico. Gratuito</p>
-      <p style="font-size:0.75rem; color:var(--accent)">sourceforge.net/projects/brmodelo</p>
+      <p>Criado no Brasil e voltado ao ensino. Faz modelo conceitual e lógico, em português.</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">🐘</div>
       <h3>pgModeler</h3>
-      <p>Específico para PostgreSQL. Gera SQL direto do diagrama</p>
-      <p style="font-size:0.75rem; color:var(--accent)">pgmodeler.io</p>
+      <p>Específico para PostgreSQL. Gera o SQL a partir do diagrama.</p>
+    </div>
+  </div>
+  <div class="alert alert-success">
+    Para o curso, recomendamos o <strong>draw.io</strong> (o mais simples). O <strong>brModelo</strong> também é uma boa opção, por ser em português e voltado ao ensino.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- DRAWIO passo 1 -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Demonstração ao vivo</span><span class="sv-q">draw.io</span></div>
+  <h1>Passo 1: Abrir e Criar o Diagrama</h1>
+  <div class="two-columns">
+    <div class="column">
+      <ol class="sv-steps">
+        <li>Abrir o navegador em <strong>app.diagrams.net</strong> (o draw.io online, gratuito).</li>
+        <li>Na pergunta <em>onde salvar</em> (<strong>Save diagrams to</strong>), escolher <strong>Device</strong> (Dispositivo): o arquivo fica no seu computador.</li>
+        <li>Clicar em <strong>Create New Diagram</strong> (Criar novo diagrama).</li>
+        <li>Escolher <strong>Blank Diagram</strong> (em branco), dar um nome (ex.: <code>clinica-veterinaria</code>) e clicar em <strong>Create</strong>.</li>
+      </ol>
+    </div>
+    <div class="column">
+      <div class="sv-mock">
+        <div class="sv-mock-title">Save diagrams to:</div>
+        <div class="sv-mock-row"><span class="sv-mock-btn on">Device</span><span class="sv-mock-btn">Google Drive</span><span class="sv-mock-btn">OneDrive</span></div>
+        <div class="sv-mock-title" style="margin-top:12px">Em seguida:</div>
+        <div class="sv-mock-row"><span class="sv-mock-btn on">Create New Diagram</span><span class="sv-mock-btn">Open Existing Diagram</span></div>
+        <div class="sv-mock-row" style="margin-top:12px"><span class="sv-mock-btn on">Blank Diagram</span><span class="sv-mock-btn on">Create</span></div>
+      </div>
+    </div>
+  </div>
+<div class="sv-extra"><b class="lbl">Atenção</b><span>o texto dos menus pode variar conforme a versão e o idioma do navegador. Se não achar o nome exato, procure pela ideia (dispositivo, novo diagrama, em branco).</span></div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- DRAWIO passo 2 -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Demonstração ao vivo</span><span class="sv-q">draw.io</span></div>
+  <h1>Passo 2: Montar o DER (Formas)</h1>
+  <div class="two-columns">
+    <div class="column">
+      <ol class="sv-steps">
+        <li><strong>Entidade</strong>: na barra de formas à esquerda (grupo <strong>General</strong>), arrastar um <strong>retângulo</strong> e dar duplo clique para digitar o nome (<em>Dono</em>).</li>
+        <li><strong>Atributos</strong>: arrastar <strong>elipses</strong> (<em>Ellipse</em>) e ligar à entidade, ou escrever um atributo por linha dentro de uma segunda caixa de texto. Marcar a <u>PK</u>.</li>
+        <li><strong>Relacionamento</strong>: arrastar um <strong>losango</strong> (<em>Diamond</em>) e escrever o verbo (<em>possui</em>).</li>
+        <li>Atalho: duplicar uma forma com <strong>Ctrl+D</strong> ou arrastando com <strong>Ctrl</strong> pressionado.</li>
+      </ol>
+      <p class="sv-small muted">Biblioteca pronta: no canto inferior esquerdo da barra de formas, clicar em <strong>+ More Shapes</strong> e marcar <strong>Entity Relation</strong>. Se o nome do menu for outro na sua versão, procure pelo nome da biblioteca.</p>
+    </div>
+    <div class="column">
+      <div class="sv-mock sv-shapes">
+        <div class="sv-shape-row"><div class="sv-s-rect">Dono</div><span>retângulo = entidade</span></div>
+        <div class="sv-shape-row"><div class="sv-s-ell">nome</div><span>elipse = atributo</span></div>
+        <div class="sv-shape-row"><div class="sv-s-dia"><i>possui</i></div><span>losango = relacionamento</span></div>
+      </div>
     </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 13 — Comparando as Ferramentas -->
-<section class="slide">
-  <h1>Comparando as Ferramentas</h1>
-  <table class="table-visual">
-    <tr><th>Ferramenta</th><th>Tipo</th><th>Preço</th><th>Melhor para</th></tr>
-    <tr><td><strong>draw.io</strong></td><td>Online / Desktop</td><td>Gratuito</td><td>Diagramas gerais, rápido e fácil</td></tr>
-    <tr><td><strong>dbdiagram.io</strong></td><td>Online</td><td>Free / Pro</td><td>Modelagem rápida por código</td></tr>
-    <tr><td><strong>brModelo</strong></td><td>Desktop (Java)</td><td>Gratuito</td><td>Aprendizado acadêmico, em português</td></tr>
-    <tr><td><strong>pgModeler</strong></td><td>Desktop</td><td>Pago*</td><td>Projetos reais com PostgreSQL</td></tr>
-    <tr><td><strong>Lucidchart</strong></td><td>Online</td><td>Free / Pro</td><td>Equipes, colaboração em tempo real</td></tr>
-  </table>
-  <div class="alert alert-success" style="margin-top:15px">
-    Para o curso, recomendamos o <strong>draw.io</strong> (mais simples) ou <strong>brModelo</strong> (mais acadêmico e em português).
+<!-- DRAWIO passo 3 -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Demonstração ao vivo</span><span class="sv-q">draw.io</span></div>
+  <h1>Passo 3: Conectar e Escrever as Cardinalidades</h1>
+  <div class="two-columns">
+    <div class="column">
+      <ol class="sv-steps">
+        <li>Passar o mouse sobre a entidade: aparecem <strong>setas azuis</strong>. Arrastar uma delas até a outra forma para criar o <strong>conector</strong>.</li>
+        <li><strong>Duplo clique na linha</strong> escreve um rótulo no meio: use para o verbo (<em>possui</em>), se não usar o losango.</li>
+        <li>Para o <code>(mín,máx)</code> de cada lado: arrastar uma caixa de <strong>Text</strong> (grupo <em>General</em>) para perto de <strong>cada ponta</strong> da linha.</li>
+        <li>Conferir a leitura: o par ao lado de uma entidade diz quantas dela se ligam a <strong>uma</strong> da outra.</li>
+      </ol>
+    </div>
+    <div class="column">
+      <div class="sv-mock">
+        <div class="er-diagram sv-der" style="margin:6px 0">
+          <div class="er-entity">Dono</div>
+          <span class="er-arrow">(1,1) &#8594;</span>
+          <div class="er-relation"><span>possui</span></div>
+          <span class="er-arrow">&#8594; (0,N)</span>
+          <div class="er-entity">Animal</div>
+        </div>
+        <p class="sv-small muted" style="text-align:center">Resultado esperado: dois retângulos, um losango e um par (mín,máx) em cada ponta.</p>
+      </div>
+    </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 14 — Provocação: Nosso modelo está bom? -->
-<section class="slide">
+<!-- DRAWIO passo 4 -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Demonstração ao vivo</span><span class="sv-q">draw.io</span></div>
+  <h1>Passo 4: Notação Pé de Galinha</h1>
+  <div class="two-columns">
+    <div class="column">
+      <table class="table-visual">
+        <tr><th>Símbolo na ponta da linha</th><th>O que significa</th><th>(mín,máx)</th></tr>
+        <tr><td><svg viewBox="0 0 190 60" width="190" height="60" aria-hidden="true"><line x1="6" y1="30" x2="150" y2="30" stroke="#e6e6e6" stroke-width="2"/><rect x="150" y="12" width="36" height="36" rx="4" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="2"/><line x1="128" y1="19" x2="128" y2="41" stroke="#e6e6e6" stroke-width="2"/><line x1="136" y1="19" x2="136" y2="41" stroke="#e6e6e6" stroke-width="2"/></svg></td><td><strong>Um e somente um</strong><br><span class="sv-small muted">obrigatório, no máximo um</span></td><td><code>(1,1)</code></td></tr>
+        <tr><td><svg viewBox="0 0 190 60" width="190" height="60" aria-hidden="true"><line x1="6" y1="30" x2="150" y2="30" stroke="#e6e6e6" stroke-width="2"/><rect x="150" y="12" width="36" height="36" rx="4" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="2"/><circle cx="122" cy="30" r="5" fill="#1a1a2e" stroke="#e6e6e6" stroke-width="2"/><line x1="136" y1="19" x2="136" y2="41" stroke="#e6e6e6" stroke-width="2"/></svg></td><td><strong>Zero ou um</strong><br><span class="sv-small muted">opcional, no máximo um</span></td><td><code>(0,1)</code></td></tr>
+        <tr><td><svg viewBox="0 0 190 60" width="190" height="60" aria-hidden="true"><line x1="6" y1="30" x2="150" y2="30" stroke="#e6e6e6" stroke-width="2"/><rect x="150" y="12" width="36" height="36" rx="4" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="2"/><line x1="114" y1="19" x2="114" y2="41" stroke="#e6e6e6" stroke-width="2"/><line x1="130" y1="30" x2="150" y2="17" stroke="#e6e6e6" stroke-width="2"/><line x1="130" y1="30" x2="150" y2="43" stroke="#e6e6e6" stroke-width="2"/></svg></td><td><strong>Um ou muitos</strong><br><span class="sv-small muted">obrigatório, sem limite</span></td><td><code>(1,N)</code></td></tr>
+        <tr><td><svg viewBox="0 0 190 60" width="190" height="60" aria-hidden="true"><line x1="6" y1="30" x2="150" y2="30" stroke="#e6e6e6" stroke-width="2"/><rect x="150" y="12" width="36" height="36" rx="4" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="2"/><circle cx="114" cy="30" r="5" fill="#1a1a2e" stroke="#e6e6e6" stroke-width="2"/><line x1="130" y1="30" x2="150" y2="17" stroke="#e6e6e6" stroke-width="2"/><line x1="130" y1="30" x2="150" y2="43" stroke="#e6e6e6" stroke-width="2"/></svg></td><td><strong>Zero ou muitos</strong><br><span class="sv-small muted">opcional, sem limite</span></td><td><code>(0,N)</code></td></tr>
+      </table>
+    </div>
+    <div class="column">
+      <ul>
+        <li>A <strong>barra</strong> quer dizer <strong>um</strong>; o <strong>pé de galinha</strong> (os três dentes) quer dizer <strong>muitos</strong>.</li>
+        <li>A <strong>bolinha</strong> quer dizer <strong>zero</strong>: a ligação é <strong>opcional</strong>. Sem bolinha, é <strong>obrigatória</strong>.</li>
+        <li>O símbolo fica <strong>encostado na entidade</strong> e diz <strong>quantas daquela entidade</strong> se ligam a <strong>uma</strong> da outra.</li>
+      </ul>
+      <div class="sv-mock" style="text-align:center"><svg viewBox="0 0 360 60" width="100%" style="max-width:380px" aria-label="Dono e Animal com notação pé de galinha">
+  <rect x="2" y="12" width="90" height="36" rx="4" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="2"/><text x="47" y="36" fill="#00d4ff" font-size="14" text-anchor="middle" font-family="sans-serif">Dono</text>
+  <rect x="268" y="12" width="90" height="36" rx="4" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="2"/><text x="313" y="36" fill="#00d4ff" font-size="14" text-anchor="middle" font-family="sans-serif">Animal</text>
+  <line x1="92" y1="30" x2="268" y2="30" stroke="#e6e6e6" stroke-width="2"/>
+  <line x1="106" y1="20" x2="106" y2="40" stroke="#e6e6e6" stroke-width="2"/><line x1="113" y1="20" x2="113" y2="40" stroke="#e6e6e6" stroke-width="2"/>
+  <circle cx="218" cy="30" r="5" fill="#1a1a2e" stroke="#e6e6e6" stroke-width="2"/>
+  <line x1="238" y1="30" x2="268" y2="17" stroke="#e6e6e6" stroke-width="2"/><line x1="238" y1="30" x2="268" y2="43" stroke="#e6e6e6" stroke-width="2"/>
+</svg><div class="sv-small muted">Dono (1,1) &#8212; (0,N) Animal: um dono tem de zero a muitos animais (1:N)</div></div>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- DRAWIO passo 5 -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Demonstração ao vivo</span><span class="sv-q">draw.io</span></div>
+  <h1>Passo 5: Salvar e Exportar</h1>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Salvar o projeto</h3>
+      <ol class="sv-steps">
+        <li>Pressionar <strong>Ctrl+S</strong>.</li>
+        <li>Escolher o nome e a pasta. O arquivo <code>.drawio</code> é o <strong>editável</strong>: guardem para continuar depois.</li>
+      </ol>
+    </div>
+    <div class="column">
+      <h3>Exportar para entregar</h3>
+      <ol class="sv-steps">
+        <li>Menu <strong>File</strong> &#8594; <strong>Export as</strong> &#8594; <strong>PNG</strong> (imagem) ou <strong>PDF</strong>.</li>
+        <li>Clicar em <strong>Export</strong> e depois em <strong>Download</strong>/<strong>Save</strong>.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="concept-grid cols-3">
+    <div class="concept-card"><h3>.drawio</h3><p>Arquivo de trabalho: dá para abrir e editar de novo.</p></div>
+    <div class="concept-card"><h3>PNG</h3><p>Imagem do diagrama, boa para colar em documentos.</p></div>
+    <div class="concept-card"><h3>PDF</h3><p>Boa para imprimir ou enviar para o professor.</p></div>
+  </div>
+<div class="sv-extra"><b class="lbl">Atenção</b><span>para reabrir um diagrama: <strong>File &#8594; Open from &#8594; Device</strong> e escolher o arquivo <code>.drawio</code>.</span></div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- DRAWIO roteiro da demonstração -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Atividade em aula</span><span class="sv-q">draw.io</span></div>
+  <h1>Montem no draw.io: Clínica Veterinária</h1>
+  <div class="two-columns">
+    <div class="column">
+      <p class="sv-small">&#8220;Uma clínica veterinária precisa registrar seus atendimentos. Cada animal pertence a um dono e é atendido por veterinários em consultas, que possuem data e diagnóstico.&#8221;</p>
+      <table class="table-visual">
+        <tr><th>Entidade</th><th>Atributos</th></tr>
+        <tr><td><strong>Dono</strong></td><td>id, nome, telefone, email</td></tr>
+        <tr><td><strong>Animal</strong></td><td>id, nome, espécie, raça, data_nascimento</td></tr>
+        <tr><td><strong>Veterinário</strong></td><td>id, nome, CRMV, especialidade</td></tr>
+        <tr><td><strong>Consulta</strong></td><td>id, data, diagnóstico</td></tr>
+      </table>
+    </div>
+    <div class="column">
+      <ol class="sv-steps sv-tight">
+        <li>Abrir <strong>app.diagrams.net</strong> &#8594; <strong>Device</strong> &#8594; diagrama em branco.</li>
+        <li>Criar os 4 retângulos com os atributos e os 3 losangos: <strong>possui, participa, realiza</strong>.</li>
+        <li>Ligar com conectores e escrever o <strong>(mín,máx)</strong> de cada lado, como na tabela.</li>
+        <li><strong>Ctrl+S</strong> e exportar em PNG.</li>
+      </ol>
+      <table class="table-visual">
+        <tr><th>Lado A</th><th>Relacionamento</th><th>Lado B</th></tr>
+        <tr><td>Dono <strong>(1,1)</strong></td><td>possui</td><td><strong>(0,N)</strong> Animal</td></tr>
+        <tr><td>Animal <strong>(1,1)</strong></td><td>participa</td><td><strong>(0,N)</strong> Consulta</td></tr>
+        <tr><td>Veterinário <strong>(1,1)</strong></td><td>realiza</td><td><strong>(0,N)</strong> Consulta</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="sv-extra"><b class="lbl">Ao terminar</b><span>Comparem com o resultado que o professor vai mostrar. As chaves estrangeiras (<code>animal_id</code>, <code>veterinario_id</code>) ainda não entram: elas aparecem no modelo lógico.</span></div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- TÍTULO: Modelo lógico -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🗂️</div>
+  <span class="sec-kicker">Modelo lógico</span>
+  <h1>Do DER às tabelas</h1>
+  <p>Transformando o desenho em estrutura de banco</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Transição para o modelo lógico -->
+<section class="slide compact">
+  <h1>Transição para a Modelagem Lógica</h1>
+  <p>Na modelagem lógica, transformamos o DER em <strong>definições de tabelas</strong>:</p>
+  <div class="concept-grid cols-4">
+    <div class="concept-card">
+      <h3>Entidade &#8594; Tabela</h3>
+      <p>Cada entidade vira uma tabela. Ex.: <em>Aluno</em> vira <code>aluno</code>.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Atributo &#8594; Coluna</h3>
+      <p>Cada atributo vira uma coluna, com um <strong>tipo de dado</strong>.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Chaves PK e FK</h3>
+      <p>Definimos a <strong>chave primária</strong> de cada tabela e as <strong>chaves estrangeiras</strong> dos relacionamentos.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Normalização</h3>
+      <p>Aplicamos as formas normais (até a 3FN) para eliminar redundância.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    A chave primária (PK) identifica cada linha; a chave estrangeira (FK) guarda o valor da PK de <strong>outra</strong> tabela e é assim que as tabelas se ligam.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Regras de conversão dos relacionamentos -->
+<section class="slide compact">
+  <h1>Como Cada Relacionamento Vira Tabela</h1>
+  <table class="table-visual">
+    <tr><th>Tipo</th><th>O que fazer no modelo lógico</th><th>Exemplo</th></tr>
+    <tr>
+      <td><strong>1:N</strong></td>
+      <td>A tabela do lado <strong>N</strong> ganha uma <strong>FK</strong> apontando para a tabela do lado 1</td>
+      <td><code>pedido</code> recebe <code>cliente_id</code> (um cliente, vários pedidos)</td>
+    </tr>
+    <tr>
+      <td><strong>N:M</strong></td>
+      <td>Cria-se uma <strong>tabela intermediária</strong> com duas FKs, uma para cada lado</td>
+      <td><code>matricula</code> com <code>aluno_id</code> e <code>disciplina_id</code></td>
+    </tr>
+    <tr>
+      <td><strong>1:1</strong></td>
+      <td>Uma das tabelas recebe uma <strong>FK</strong> para a outra (com <code>UNIQUE</code>, para garantir que seja só uma)</td>
+      <td><code>passaporte</code> recebe <code>pessoa_id</code></td>
+    </tr>
+  </table>
+  <div class="alert alert-warning">
+    O lado <strong>N</strong> é o lado "muitos": a FK sempre fica nele. Não dá para guardar "vários" valores numa única coluna (isso violaria a 1FN, que veremos já já).
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Exemplo: Do DER ao modelo lógico -->
+<section class="slide compact">
+  <h1>Exemplo: Do DER ao Modelo Lógico</h1>
+  <p>O DER da universidade vira estas definições de tabelas:</p>
+  <div class="two-columns">
+    <div class="column">
+      <div style="background:var(--bg-card); padding:10px 14px; border-radius:6px; border-left:3px solid var(--accent); margin-bottom:8px">
+        <strong>docente</strong><br>
+        <span style="font-size:0.9rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | titulacao VARCHAR</span>
+      </div>
+      <div style="background:var(--bg-card); padding:10px 14px; border-radius:6px; border-left:3px solid var(--accent-secondary); margin-bottom:8px">
+        <strong>curso</strong><br>
+        <span style="font-size:0.9rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | carga_horaria INT | docente_id (FK)</span>
+      </div>
+      <div style="background:var(--bg-card); padding:10px 14px; border-radius:6px; border-left:3px solid var(--accent)">
+        <strong>aluno</strong><br>
+        <span style="font-size:0.9rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | matricula VARCHAR | curso_id (FK)</span>
+      </div>
+    </div>
+    <div class="column">
+      <div style="background:var(--bg-card); padding:10px 14px; border-radius:6px; border-left:3px solid var(--accent); margin-bottom:8px">
+        <strong>disciplina</strong><br>
+        <span style="font-size:0.9rem; color:var(--text-secondary)">id (PK) | nome VARCHAR | carga_horaria INT</span>
+      </div>
+      <div style="background:var(--bg-card); padding:10px 14px; border-radius:6px; border-left:3px solid var(--warning)">
+        <strong>matricula</strong> <span style="font-size:0.8rem; color:var(--warning)">(tabela intermediária do N:M)</span><br>
+        <span style="font-size:0.9rem; color:var(--text-secondary)">aluno_id (FK) | disciplina_id (FK) | nota DECIMAL<br>PK composta: (aluno_id, disciplina_id)</span>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    As FKs <code>docente_id</code> e <code>curso_id</code> ficaram do lado <strong>N</strong> dos relacionamentos 1:N. A <strong>nota</strong> não é do aluno nem da disciplina: é da <strong>matrícula</strong>, por isso mora na tabela intermediária.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Tipos de dados e restrições -->
+<section class="slide compact">
+  <h1>Tipos de Dados e Restrições</h1>
+  <p>No modelo lógico cada coluna ganha um <strong>tipo de dado</strong> (os mais usados no PostgreSQL):</p>
+  <div class="two-columns">
+    <div class="column">
+      <table class="table-visual">
+        <tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr>
+        <tr><td><code>SERIAL</code></td><td>Inteiro que o banco numera sozinho</td><td>id (1, 2, 3...)</td></tr>
+        <tr><td><code>INT</code></td><td>Número inteiro</td><td>carga_horaria</td></tr>
+        <tr><td><code>VARCHAR(n)</code></td><td>Texto de até <em>n</em> caracteres</td><td>nome VARCHAR(100)</td></tr>
+        <tr><td><code>CHAR(n)</code></td><td>Texto de tamanho fixo</td><td>estado CHAR(2)</td></tr>
+        <tr><td><code>DECIMAL(p,s)</code></td><td>Número com casas decimais exatas</td><td>preco DECIMAL(10,2)</td></tr>
+        <tr><td><code>DATE</code></td><td>Data (dia, mês, ano)</td><td>data_nascimento</td></tr>
+      </table>
+    </div>
+    <div class="column">
+      <table class="table-visual">
+        <tr><th>Restrição</th><th>Significa</th></tr>
+        <tr><td><code>PRIMARY KEY</code></td><td>Identifica cada linha: único e nunca vazio</td></tr>
+        <tr><td><code>NOT NULL</code></td><td>A coluna é obrigatória</td></tr>
+        <tr><td><code>UNIQUE</code></td><td>Não pode repetir valor na coluna</td></tr>
+        <tr><td><code>FOREIGN KEY</code></td><td>O valor tem que existir na tabela referenciada</td></tr>
+      </table>
+      <p class="muted">Em <code>DECIMAL(10,2)</code>: até 10 dígitos no total, 2 deles depois da vírgula.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Por enquanto basta <strong>escolher o tipo</strong> de cada coluna no papel. No Dia 3 vamos escrever esses tipos em SQL de verdade.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Questão 3 - do DER ao modelo lógico -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 3 da lista</span></div>
+  <h1>Do DER ao Modelo Lógico</h1>
+  <div class="sv-task">Transforme a entidade abaixo em uma <strong>tabela do modelo lógico</strong>. Indique: nome da tabela, colunas, tipo de dado de cada coluna e a <strong>chave primária (PK)</strong>.</div>
+  <div class="sv-2col">
+    <div>
+      <div class="er-diagram" style="margin:6px 0 12px"><div class="er-entity">Animal<br><span class="sv-attrs">id, nome, espécie, raça, data_nascimento</span></div></div>
+          </div>
+    <table class="table-visual sv-ans">
+      <tr><th>Atributo do DER</th><th>Coluna, tipo e observação</th></tr>
+      <tr><td class="sv-c1"><code>Tabela (nome)</code></td><td><div class="sv-slot"><div class="fragment sv-fill"><code>animal</code>: a entidade <strong>Animal</strong> vira a tabela <code>animal</code></div><div class="sv-ph">?</div></div></td></tr>
+      <tr><td class="sv-c1"><code>id</code></td><td><div class="sv-slot"><div class="fragment sv-fill"><code>id</code> <span class="sv-chip">PK</span> SERIAL: chave primária, gerada automaticamente</div><div class="sv-ph">?</div></div></td></tr>
+      <tr><td class="sv-c1"><code>nome</code></td><td><div class="sv-slot"><div class="fragment sv-fill"><code>nome</code> VARCHAR(100) <code>NOT NULL</code>: todo animal tem nome</div><div class="sv-ph">?</div></div></td></tr>
+      <tr><td class="sv-c1"><code>espécie</code></td><td><div class="sv-slot"><div class="fragment sv-fill"><code>especie</code> VARCHAR(50): ex.: cachorro, gato</div><div class="sv-ph">?</div></div></td></tr>
+      <tr><td class="sv-c1"><code>raça</code></td><td><div class="sv-slot"><div class="fragment sv-fill"><code>raca</code> VARCHAR(50): pode ser nulo</div><div class="sv-ph">?</div></div></td></tr>
+      <tr><td class="sv-c1"><code>data_nascimento</code></td><td><div class="sv-slot"><div class="fragment sv-fill"><code>data_nascimento</code> DATE: pode ser nulo</div><div class="sv-ph">?</div></div></td></tr>
+    </table>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>a PK é <code>id</code>: identifica unicamente cada animal. No modelo lógico os nomes ficam sem acento (espécie vira <code>especie</code>). Tipos equivalentes, como <code>INT</code> ou <code>INTEGER</code> para o id, também valem.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>cada <strong>atributo vira uma coluna</strong>. Para cada uma, escolha um tipo (texto, número ou data) e diga quais podem ficar vazias. A PK é a coluna que identifica cada animal.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- TÍTULO: Por que normalizar? -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">⚠️</div>
+  <span class="sec-kicker">Normalização</span>
+  <h1>Por que normalizar?</h1>
+  <p>O que dá errado quando tudo fica numa tabela só</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Nosso modelo está bom? -->
+<section class="slide compact">
   <h1>Nosso Modelo Está Bom?</h1>
-  <p>Imagine que alguém modelou um sistema de pedidos assim — <strong>tudo em uma única tabela</strong>:</p>
-  <table class="table-visual" style="font-size:0.8rem; margin:15px 0">
+  <p>Imaginem que alguém modelou um sistema de pedidos com <strong>tudo em uma única tabela</strong>:</p>
+  <table class="table-visual">
     <tr><th>pedido</th><th>cliente</th><th>telefone</th><th>produto</th><th>preco</th><th>cidade</th><th>estado</th></tr>
     <tr><td>1</td><td>Alice</td><td>9999-1111</td><td>Notebook</td><td>3500</td><td>Petrópolis</td><td>RJ</td></tr>
     <tr><td>1</td><td>Alice</td><td>9999-1111</td><td>Mouse</td><td>80</td><td>Petrópolis</td><td>RJ</td></tr>
-    <tr><td>2</td><td>Alice</td><td>9999-2222</td><td>Teclado</td><td>150</td><td>Petrópolis</td><td>RJ</td></tr>
+    <tr><td>2</td><td>Alice</td><td style="color:var(--danger)">9999-2222</td><td>Teclado</td><td>150</td><td>Petrópolis</td><td>RJ</td></tr>
   </table>
-  <div class="concept-grid">
+  <div class="concept-grid cols-3">
     <div class="concept-card" style="border-left:3px solid var(--danger)">
       <h3>Problema 1</h3>
-      <p>"Alice" e "Petrópolis" repetidos em toda linha — <strong>dado duplicado</strong></p>
+      <p>"Alice", "Petrópolis" e "RJ" repetidos em toda linha: <strong>dado duplicado</strong> (redundância)</p>
     </div>
     <div class="concept-card" style="border-left:3px solid var(--danger)">
       <h3>Problema 2</h3>
-      <p>Qual telefone da Alice é o correto — 1111 ou 2222? <strong>Inconsistência</strong></p>
+      <p>Qual é o telefone da Alice, 1111 ou 2222? <strong>Inconsistência</strong></p>
     </div>
     <div class="concept-card" style="border-left:3px solid var(--danger)">
       <h3>Problema 3</h3>
-      <p>Se deletar o pedido 2, perdemos o telefone 2222 — <strong>anomalia de exclusão</strong></p>
+      <p>Se apagarmos o pedido 2, perdemos o telefone 2222: <strong>anomalia de exclusão</strong></p>
     </div>
   </div>
-  <div class="alert alert-warning" style="margin-top:12px">
-    O DER ficou bonito, mas as <strong>tabelas geradas têm problemas sérios</strong>. Como resolver isso de forma sistemática?
+  <div class="alert alert-warning">
+    O DER pode até estar bonito, mas as <strong>tabelas geradas têm problemas sérios</strong>. Como resolver de forma sistemática?
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 15 — O que é Normalização? -->
-<section class="slide">
+<!-- As três anomalias -->
+<section class="slide compact">
+  <h1>As Três Anomalias</h1>
+  <p>Quando os dados se repetem, as operações do dia a dia começam a dar problema. Usando a tabela do slide anterior:</p>
+  <div class="concept-grid cols-3">
+    <div class="concept-card" style="border-left:3px solid var(--danger)">
+      <h3>Inserção</h3>
+      <p>Não conseguimos cadastrar algo <strong>sem inserir outro dado junto</strong>.</p>
+      <p class="muted">Ex.: para cadastrar uma nova cliente, a tabela exige um pedido e um produto, mesmo que ela ainda não tenha comprado nada.</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--danger)">
+      <h3>Atualização</h3>
+      <p>Mudar um dado exige alterar <strong>várias linhas</strong>. Se esquecermos uma, surge inconsistência.</p>
+      <p class="muted">Ex.: a Alice mudou de telefone, mas só uma das linhas foi corrigida. Agora existem dois telefones "dela".</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--danger)">
+      <h3>Exclusão</h3>
+      <p>Apagar uma linha <strong>faz perder outro dado</strong> que não era para sumir.</p>
+      <p class="muted">Ex.: ao apagar o pedido 2, perdemos o telefone 9999-2222 da Alice junto.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Todas têm a mesma raiz: <strong>assuntos diferentes (cliente, produto, pedido) misturados na mesma tabela</strong>. A solução é separá-los, e a normalização ensina como fazer isso com método.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Questão 4 - anomalias -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 4 da lista</span></div>
+  <h1>Anomalias em Tabela Desnormalizada</h1>
+  <div class="sv-task">Observe a tabela única de pedidos e responda às três perguntas.</div>
+  <table class="table-visual sv-wide sv-latent">
+    <tr><th>pedido</th><th>cliente</th><th>telefone</th><th>produto</th><th>preco</th><th>cidade</th><th>estado</th></tr>
+    <tr><td>1</td><td class="sv-dup">Alice</td><td class="sv-dup">9999-1111</td><td>Notebook</td><td>3500</td><td class="sv-dup">Petrópolis</td><td class="sv-dup">RJ</td></tr>
+    <tr><td>1</td><td class="sv-dup">Alice</td><td class="sv-dup">9999-1111</td><td>Mouse</td><td>80</td><td class="sv-dup">Petrópolis</td><td class="sv-dup">RJ</td></tr>
+    <tr><td>2</td><td class="sv-dup">Alice</td><td class="sv-bad">9999-2222</td><td>Teclado</td><td>150</td><td class="sv-dup">Petrópolis</td><td class="sv-dup">RJ</td></tr>
+  </table>
+  <div class="concept-grid cols-3">
+    <div class="concept-card sv-qcard"><h3>a)</h3><p>Qual dado aparece <strong>duplicado</strong> nessa tabela?</p><div class="sv-slot"><div class="fragment sv-fill k1"><p class="sv-small"><strong>Redundância:</strong> nome &ldquo;Alice&rdquo;, cidade &ldquo;Petrópolis&rdquo;, estado &ldquo;RJ&rdquo; e telefone se repetem em várias linhas.</p></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card sv-qcard"><h3>b)</h3><p>Qual <strong>inconsistência</strong> existe no campo telefone da cliente Alice?</p><div class="sv-slot"><div class="fragment sv-fill k2"><p class="sv-small"><strong>Inconsistência:</strong> Alice tem 9999-1111 no pedido 1 e 9999-2222 no pedido 2: não dá para saber qual é o correto.</p></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card sv-qcard"><h3>c)</h3><p>Se o <strong>pedido 2</strong> fosse deletado, qual informação seria perdida junto? Que anomalia é essa?</p><div class="sv-slot"><div class="fragment sv-fill k3"><p class="sv-small"><strong>Anomalia de exclusão:</strong> apagar o pedido 2 faz perder o telefone 9999-2222 da Alice: ao remover um pedido, some dado do cliente junto.</p></div><div class="sv-ph">?</div></div></div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>tudo nasce da mesma raiz: <strong>cliente, produto e pedido misturados</strong> numa única tabela. Separar os assuntos é o que a normalização faz.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>compare as linhas: o que se repete sem necessidade? O que da <em>mesma cliente</em> muda de uma linha para outra? Em c), o que só existe naquela linha?</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- O que é normalização -->
+<section class="slide compact">
   <h1>O que é Normalização?</h1>
   <p>Normalização é o processo de organizar as tabelas de um banco de dados para:</p>
   <ul>
@@ -580,280 +987,560 @@
     <li><strong>Evitar anomalias</strong> de inserção, atualização e exclusão</li>
     <li><strong>Garantir integridade</strong> e consistência dos dados</li>
   </ul>
-  <div class="alert alert-info" style="margin-top:20px">
-    A normalização é aplicada em etapas chamadas <strong>Formas Normais</strong> (1FN, 2FN, 3FN...).
+  <div class="alert alert-info">
+    A normalização é aplicada em etapas chamadas <strong>Formas Normais</strong> (1FN, 2FN, 3FN). Cada forma <strong>inclui</strong> as anteriores: para estar na 3FN, a tabela precisa já estar na 2FN e na 1FN.
   </div>
-  <div class="flow-steps" style="margin-top:20px">
+  <div class="flow-steps">
     <div class="flow-step" style="border-color:var(--danger)">
       <h4>Tabela ruim</h4>
       <p>Dados duplicados, inconsistências, anomalias</p>
     </div>
     <span class="flow-arrow">&#8594;</span>
     <div class="flow-step" style="border-color:var(--accent)">
-      <h4>Aplicar 1FN</h4>
+      <h4>1FN</h4>
       <p>Valores atômicos</p>
     </div>
     <span class="flow-arrow">&#8594;</span>
     <div class="flow-step" style="border-color:var(--accent)">
-      <h4>Aplicar 2FN</h4>
+      <h4>2FN</h4>
       <p>Dependência total da PK</p>
     </div>
     <span class="flow-arrow">&#8594;</span>
     <div class="flow-step" style="border-color:var(--accent-secondary)">
-      <h4>Aplicar 3FN</h4>
-      <p>Sem transitivas</p>
+      <h4>3FN</h4>
+      <p>Sem dependências transitivas</p>
     </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 16 — Primeira Forma Normal (1FN) -->
-<section class="slide">
+<!-- Dependência -->
+<section class="slide compact">
+  <h1>Antes das Regras: o que é "Depender"?</h1>
+  <p>As formas normais falam de <strong>dependência</strong>. Dizemos que a coluna <strong>B depende de A</strong> quando, sabendo o valor de A, sabemos qual é o valor de B.</p>
+  <table class="table-visual">
+    <tr><th>Dependência</th><th>Em palavras</th></tr>
+    <tr><td><code>cliente_id &#8594; nome</code></td><td>Sabendo o id do cliente, sabemos o nome dele</td></tr>
+    <tr><td><code>(aluno_id, disciplina_id) &#8594; nota</code></td><td>A nota só fica definida sabendo o aluno <strong>e</strong> a disciplina</td></tr>
+    <tr><td><code>dept_id &#8594; dept_nome</code></td><td>Sabendo o id do departamento, sabemos o nome dele</td></tr>
+  </table>
+  <div class="concept-grid cols-3">
+    <div class="concept-card">
+      <h3>Dependência total</h3>
+      <p>A coluna depende da chave <strong>inteira</strong>. É o que queremos.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Dependência parcial</h3>
+      <p>Com chave composta, a coluna depende de apenas <strong>parte</strong> da chave. Quebra a <strong>2FN</strong>.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Dependência transitiva</h3>
+      <p>A coluna depende de outra coluna <strong>que não é chave</strong>. Quebra a <strong>3FN</strong>.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    <strong>Chave composta</strong> é uma chave primária formada por <strong>duas ou mais colunas</strong> juntas, como (aluno_id, disciplina_id) na matrícula.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: 1FN -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">1️⃣</div>
+  <span class="sec-kicker">Normalização</span>
   <h1>Primeira Forma Normal (1FN)</h1>
-  <p><strong>Regra:</strong> Uma entidade está na 1ª Forma Normal quando <strong>não possui atributos multivalorados ou grupos repetitivos</strong>. Cada atributo deve conter um <strong>único valor</strong> e um <strong>único tipo de dado</strong>.</p>
+  <p>Um único valor por célula</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- 1FN: regra e exemplo -->
+<section class="slide compact">
+  <h1>1FN: Valores Atômicos</h1>
+  <p><strong>Regra:</strong> uma tabela está na 1FN quando <strong>não possui atributos multivalorados ou grupos repetitivos</strong>. Cada atributo deve conter um <strong>único valor</strong> e um <strong>único tipo de dado</strong>.</p>
   <div class="comparison">
     <div class="comparison-before">
-      <h4>Antes (viola 1FN)</h4>
+      <h4>Antes (viola a 1FN)</h4>
       <table class="table-visual">
         <tr><th>id</th><th>nome</th><th>telefones</th></tr>
-        <tr><td>1</td><td>Alice</td><td>2222-1111, 9999-8888</td></tr>
+        <tr><td>1</td><td>Alice</td><td style="color:var(--danger)">2222-1111, 9999-8888</td></tr>
         <tr><td>2</td><td>Carlos</td><td>3333-4444</td></tr>
       </table>
+      <p style="font-size:0.9rem; color:var(--danger)">Dois telefones na mesma célula.</p>
     </div>
     <div class="comparison-after">
-      <h4>Depois (1FN)</h4>
+      <h4>Depois (1FN): tabela própria</h4>
       <table class="table-visual">
-        <tr><th>id</th><th>nome</th><th>telefone</th></tr>
-        <tr><td>1</td><td>Alice</td><td>2222-1111</td></tr>
-        <tr><td>1</td><td>Alice</td><td>9999-8888</td></tr>
-        <tr><td>2</td><td>Carlos</td><td>3333-4444</td></tr>
-      </table>
-    </div>
-  </div>
-  <div class="alert alert-warning" style="margin-top:10px">
-    Ou melhor: criar uma tabela separada <strong>telefones</strong> com FK para a tabela principal.
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 17 — Pare e Pense: 1FN -->
-<section class="slide">
-  <h1>Pare e Pense: 1FN</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Quais dessas colunas violam a 1FN? Por que?</strong>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> Coluna <strong>telefones</strong>: "9999-1111, 8888-2222"
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#ff5555">Viola 1FN!</strong> <span style="color:var(--text-secondary)">— Dois valores em uma célula. Separar em linhas ou tabela própria.</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> Coluna <strong>nome</strong>: "Alice Silva"
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">OK!</strong> <span style="color:var(--text-secondary)">— Um único valor atômico por célula.</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> Coluna <strong>endereco</strong>: "Rua X, 123, Centro, Petrópolis, RJ"
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#ff5555">Viola 1FN!</strong> <span style="color:var(--text-secondary)">— Múltiplos dados em um campo. Separar em rua, numero, bairro, cidade, estado.</span>
-    </div>
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 18 — Segunda Forma Normal (2FN) -->
-<section class="slide">
-  <h1>Segunda Forma Normal (2FN)</h1>
-  <p><strong>Regra:</strong> Já está na 1FN e <strong>todos os atributos não chave dependem completamente da chave primária</strong>.</p>
-  <div class="comparison">
-    <div class="comparison-before">
-      <h4>Antes (viola 2FN)</h4>
-      <table class="table-visual">
-        <tr><th>aluno_id</th><th>disciplina_id</th><th>nome_aluno</th><th>nota</th></tr>
-        <tr><td>1</td><td>101</td><td style="color:var(--danger)">Alice</td><td>8.5</td></tr>
-        <tr><td>2</td><td>101</td><td style="color:var(--danger)">Carlos</td><td>7.0</td></tr>
-      </table>
-      <p style="font-size:0.85rem; color: var(--danger); margin-top:8px">PK composta = (aluno_id + disciplina_id)<br>Mas <strong>nome_aluno</strong> depende <strong>só</strong> de aluno_id!</p>
-    </div>
-    <div class="comparison-after">
-      <h4>Depois (2FN)</h4>
-      <table class="table-visual">
-        <tr><th colspan="2" style="background:var(--accent); color:#fff">Tabela Alunos</th></tr>
+        <tr><th colspan="2">cliente</th></tr>
         <tr><th>id</th><th>nome</th></tr>
         <tr><td>1</td><td>Alice</td></tr>
         <tr><td>2</td><td>Carlos</td></tr>
       </table>
-      <table class="table-visual" style="margin-top:8px">
-        <tr><th colspan="3" style="background:var(--accent-secondary); color:#fff">Tabela Matrículas</th></tr>
-        <tr><th>aluno_id</th><th>disciplina_id</th><th>nota</th></tr>
-        <tr><td>1</td><td>101</td><td>8.5</td></tr>
-        <tr><td>2</td><td>101</td><td>7.0</td></tr>
+      <table class="table-visual">
+        <tr><th colspan="3">telefone</th></tr>
+        <tr><th>id</th><th>cliente_id (FK)</th><th>numero</th></tr>
+        <tr><td>1</td><td>1</td><td>2222-1111</td></tr>
+        <tr><td>2</td><td>1</td><td>9999-8888</td></tr>
+        <tr><td>3</td><td>2</td><td>3333-4444</td></tr>
       </table>
     </div>
   </div>
-  <div class="alert alert-success" style="margin-top:10px">
-    <strong>O que mudou?</strong> Tiramos <strong>nome_aluno</strong> da tabela de matrículas e criamos uma tabela <strong>Alunos</strong> separada. Agora, para saber o nome, basta consultar pelo aluno_id. Cada coluna depende da chave inteira da sua tabela.
+  <div class="alert alert-warning">
+    Alternativa: manter uma tabela só, com <strong>uma linha por telefone</strong>. Funciona, mas repete o nome da Alice. A tabela própria (com FK) é a melhor solução: é exatamente a regra do <strong>1:N</strong>.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 19 — Terceira Forma Normal (3FN) -->
-<section class="slide">
-  <h1>Terceira Forma Normal (3FN)</h1>
-  <p><strong>Regra:</strong> Já está na 2FN e <strong>não possui dependências transitivas</strong> — nenhum atributo não chave depende de outro atributo não chave.</p>
+<!-- 1FN: outros casos -->
+<section class="slide compact">
+  <h1>1FN: Outros Casos Comuns</h1>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Campo com várias informações</h3>
+      <table class="table-visual">
+        <tr><th>id</th><th>endereco</th></tr>
+        <tr><td>1</td><td style="color:var(--danger)">Rua X, 123, Centro, Petrópolis, RJ</td></tr>
+      </table>
+      <p style="text-align:center">&#8595; separar em colunas &#8595;</p>
+      <table class="table-visual">
+        <tr><th>id</th><th>rua</th><th>numero</th><th>bairro</th><th>cidade</th><th>estado</th></tr>
+        <tr><td>1</td><td>Rua X</td><td>123</td><td>Centro</td><td>Petrópolis</td><td>RJ</td></tr>
+      </table>
+      <p class="muted">Assim dá para buscar todos os clientes de uma cidade ou de um bairro.</p>
+    </div>
+    <div class="column">
+      <h3>Grupo repetitivo de colunas</h3>
+      <table class="table-visual">
+        <tr><th>id</th><th>nome</th><th>telefone1</th><th>telefone2</th><th>telefone3</th></tr>
+        <tr><td>1</td><td>Alice</td><td>2222-1111</td><td>9999-8888</td><td style="color:var(--danger)">(vazio)</td></tr>
+      </table>
+      <p style="text-align:center">&#8595; tabela <code>telefone</code> com FK &#8595;</p>
+      <ul>
+        <li>E se a Alice tiver um <strong>4º telefone</strong>? Teríamos que alterar a tabela.</li>
+        <li>A maioria das linhas fica com colunas <strong>vazias</strong>.</li>
+        <li>Buscar um número exige olhar <strong>3 colunas</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Resumo: se você precisa de <strong>separador (vírgula)</strong> numa célula, ou de colunas numeradas (<code>x1</code>, <code>x2</code>, <code>x3</code>), provavelmente a 1FN está sendo violada.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Questão 5 - 1FN -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 5 da lista</span></div>
+  <h1>Primeira Forma Normal (1FN)</h1>
+  <div class="sv-task">Para cada coluna abaixo, diga se <strong>viola ou não viola</strong> a 1FN e justifique.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Coluna</th><th>Valor de exemplo</th><th>Viola a 1FN?</th></tr>
+    <tr><td class="sv-c1"><code>telefones</code></td><td>&ldquo;9999-1111, 8888-2222&rdquo;</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-yes">Sim.</span> Dois valores numa só célula (atributo multivalorado). Separar em linhas ou em <strong>tabela própria</strong>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><code>nome</code></td><td>&ldquo;Alice Silva&rdquo;</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-no">Não.</span> Um único valor atômico por célula: está correto.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><code>endereco</code></td><td>&ldquo;Rua X, 123, Centro, Petrópolis, RJ&rdquo;</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-yes">Sim.</span> Vários dados num campo só. Separar em <code>rua</code>, <code>numero</code>, <code>bairro</code>, <code>cidade</code> e <code>estado</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td class="sv-c1"><code>email</code></td><td>&ldquo;alice@email.com&rdquo;</td><td><div class="sv-slot"><div class="fragment sv-fill"><span class="sv-no">Não.</span> Um único valor atômico: está correto.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>nome e e-mail são <strong>um dado só</strong>. Já telefones e endereço <strong>empacotam vários dados</strong> numa célula, o que impede buscar por cidade ou por número isolado.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>a 1FN exige <strong>um único valor atômico</strong> por célula. Pergunte: <em>"esta célula guarda mais de uma informação que poderia ser separada?"</em></span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- TÍTULO: 2FN -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">2️⃣</div>
+  <span class="sec-kicker">Normalização</span>
+  <h1>Segunda Forma Normal (2FN)</h1>
+  <p>Cada coluna depende da chave inteira</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- 2FN: o problema -->
+<section class="slide compact">
+  <h1>2FN: Dependência Total da Chave</h1>
+  <p><strong>Regra:</strong> a tabela já está na 1FN e <strong>todos os atributos não chave dependem completamente da chave primária</strong>.</p>
   <div class="comparison">
     <div class="comparison-before">
-      <h4>Antes (viola 3FN)</h4>
+      <h4>Antes (viola a 2FN)</h4>
       <table class="table-visual">
+        <tr><th colspan="4">matricula</th></tr>
+        <tr><th>aluno_id</th><th>disciplina_id</th><th>nome_aluno</th><th>nota</th></tr>
+        <tr><td>1</td><td>101</td><td style="color:var(--danger)">Alice</td><td>8.5</td></tr>
+        <tr><td>1</td><td>102</td><td style="color:var(--danger)">Alice</td><td>9.0</td></tr>
+        <tr><td>2</td><td>101</td><td>Carlos</td><td>7.0</td></tr>
+      </table>
+      <p style="font-size:0.9rem">PK composta: <strong>(aluno_id, disciplina_id)</strong>.</p>
+    </div>
+    <div class="comparison-after">
+      <h4>O que está errado?</h4>
+      <ul>
+        <li><code>nota</code> depende da chave <strong>inteira</strong>: depende do aluno <strong>e</strong> da disciplina. Correto.</li>
+        <li><code>nome_aluno</code> depende <strong>só</strong> de <code>aluno_id</code>: dependência <strong>parcial</strong>.</li>
+      </ul>
+      <p style="font-size:0.9rem; color:var(--danger)">Consequência: o nome "Alice" se repete em cada disciplina que ela cursa. Se ela mudar de nome, é preciso alterar várias linhas.</p>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Se a PK tem <strong>uma coluna só</strong>, a dependência parcial não tem como acontecer: uma tabela na 1FN com chave simples já está na 2FN.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- 2FN: a correção -->
+<section class="slide compact">
+  <h1>2FN: Corrigindo Passo a Passo</h1>
+  <div class="comparison">
+    <div class="comparison-before">
+      <h4>Antes</h4>
+      <table class="table-visual">
+        <tr><th colspan="4">matricula</th></tr>
+        <tr><th>aluno_id</th><th>disciplina_id</th><th>nome_aluno</th><th>nota</th></tr>
+        <tr><td>1</td><td>101</td><td style="color:var(--danger)">Alice</td><td>8.5</td></tr>
+        <tr><td>1</td><td>102</td><td style="color:var(--danger)">Alice</td><td>9.0</td></tr>
+        <tr><td>2</td><td>101</td><td>Carlos</td><td>7.0</td></tr>
+      </table>
+    </div>
+    <div class="comparison-after">
+      <h4>Depois (2FN)</h4>
+      <table class="table-visual">
+        <tr><th colspan="2" style="background:var(--accent); color:#fff">aluno</th></tr>
+        <tr><th>id</th><th>nome</th></tr>
+        <tr><td>1</td><td>Alice</td></tr>
+        <tr><td>2</td><td>Carlos</td></tr>
+      </table>
+      <table class="table-visual">
+        <tr><th colspan="3" style="background:var(--accent-secondary); color:#fff">matricula</th></tr>
+        <tr><th>aluno_id</th><th>disciplina_id</th><th>nota</th></tr>
+        <tr><td>1</td><td>101</td><td>8.5</td></tr>
+        <tr><td>1</td><td>102</td><td>9.0</td></tr>
+        <tr><td>2</td><td>101</td><td>7.0</td></tr>
+      </table>
+    </div>
+  </div>
+  <ol>
+    <li>Ache a <strong>chave composta</strong>: (aluno_id, disciplina_id).</li>
+    <li>Para cada coluna, pergunte: <em>"depende da chave inteira ou só de uma parte?"</em></li>
+    <li>O que depende só de uma parte vai para <strong>uma tabela própria</strong>, ligada pela FK.</li>
+  </ol>
+  <div class="alert alert-success">
+    Agora o nome da Alice existe <strong>uma única vez</strong>. Para saber o nome numa matrícula, basta consultar a tabela <code>aluno</code> pelo <code>aluno_id</code>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: 3FN -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">3️⃣</div>
+  <span class="sec-kicker">Normalização</span>
+  <h1>Terceira Forma Normal (3FN)</h1>
+  <p>Nada de dependência transitiva</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- 3FN: problema e correção -->
+<section class="slide compact">
+  <h1>3FN: Sem Dependência Transitiva</h1>
+  <p><strong>Regra:</strong> a tabela já está na 2FN e <strong>não possui dependências transitivas</strong>: nenhum atributo não chave depende de outro atributo não chave.</p>
+  <div class="comparison">
+    <div class="comparison-before">
+      <h4>Antes (viola a 3FN)</h4>
+      <table class="table-visual">
+        <tr><th colspan="4">funcionario</th></tr>
         <tr><th>id</th><th>nome</th><th>dept_id</th><th>dept_nome</th></tr>
         <tr><td>1</td><td>Alice</td><td>10</td><td style="color:var(--danger)">TI</td></tr>
         <tr><td>2</td><td>Carlos</td><td>20</td><td style="color:var(--danger)">RH</td></tr>
+        <tr><td>3</td><td>Bia</td><td>10</td><td style="color:var(--danger)">TI</td></tr>
       </table>
-      <p style="font-size:0.85rem; color: var(--danger); margin-top:8px"><strong>dept_nome</strong> não depende da PK (id).<br>Depende de <strong>dept_id</strong>, que é outro campo!<br>id → dept_id → dept_nome <strong>(caminho indireto = transitiva)</strong></p>
+      <p style="font-size:0.9rem; color:var(--danger)"><code>dept_nome</code> não depende do <code>id</code> do funcionário: depende de <code>dept_id</code>, que não é chave.<br><strong>id &#8594; dept_id &#8594; dept_nome</strong> (caminho indireto = transitiva)</p>
     </div>
     <div class="comparison-after">
       <h4>Depois (3FN)</h4>
       <table class="table-visual">
-        <tr><th colspan="3" style="background:var(--accent); color:#fff">Tabela Funcionários</th></tr>
-        <tr><th>id</th><th>nome</th><th>dept_id</th></tr>
+        <tr><th colspan="3" style="background:var(--accent); color:#fff">funcionario</th></tr>
+        <tr><th>id</th><th>nome</th><th>dept_id (FK)</th></tr>
         <tr><td>1</td><td>Alice</td><td>10</td></tr>
         <tr><td>2</td><td>Carlos</td><td>20</td></tr>
+        <tr><td>3</td><td>Bia</td><td>10</td></tr>
       </table>
-      <table class="table-visual" style="margin-top:8px">
-        <tr><th colspan="2" style="background:var(--accent-secondary); color:#fff">Tabela Departamentos</th></tr>
+      <table class="table-visual">
+        <tr><th colspan="2" style="background:var(--accent-secondary); color:#fff">departamento</th></tr>
         <tr><th>id</th><th>nome</th></tr>
         <tr><td>10</td><td>TI</td></tr>
         <tr><td>20</td><td>RH</td></tr>
       </table>
     </div>
   </div>
-  <div class="alert alert-success" style="margin-top:10px">
-    <strong>O que mudou?</strong> Tiramos <strong>dept_nome</strong> da tabela de funcionários e criamos uma tabela <strong>Departamentos</strong>. Antes, se o departamento "TI" mudasse de nome, teria que atualizar em <strong>todas</strong> as linhas de funcionários. Agora atualiza em <strong>um só lugar</strong>.
+  <div class="alert alert-success">
+    Antes, se o departamento "TI" mudasse de nome, seria preciso atualizar <strong>todas</strong> as linhas de funcionários dele (Alice e Bia). Agora a mudança é feita em <strong>um só lugar</strong>.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 20 — Pare e Pense: Normalização -->
-<section class="slide">
-  <h1>Pare e Pense: Normalização</h1>
-  <div class="alert alert-warning" style="padding:15px; margin-bottom:12px">
-    🔍 <strong>Detetive do banco!</strong> Cada situação abaixo tem um problema. Qual regra está sendo quebrada?
-  </div>
-  <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px">
-    <div class="fragment" style="padding:10px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      🛒 Tabela <strong>pedido</strong>: coluna "itens" tem o valor <em>"Mouse, Teclado, Monitor"</em>
+<!-- 3FN: como identificar -->
+<section class="slide compact">
+  <h1>3FN: Como Identificar e Corrigir</h1>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Outro exemplo</h3>
+      <table class="table-visual">
+        <tr><th colspan="4">produto</th></tr>
+        <tr><th>id</th><th>nome</th><th>categoria_id</th><th>categoria_nome</th></tr>
+        <tr><td>1</td><td>Mouse</td><td>7</td><td style="color:var(--danger)">Periféricos</td></tr>
+        <tr><td>2</td><td>Teclado</td><td>7</td><td style="color:var(--danger)">Periféricos</td></tr>
+        <tr><td>3</td><td>Notebook</td><td>8</td><td>Computadores</td></tr>
+      </table>
+      <p class="muted"><code>categoria_nome</code> depende de <code>categoria_id</code>, e não do produto. "Periféricos" se repete.</p>
+      <p>Solução: tabela <code>categoria(id, nome)</code> e, em <code>produto</code>, só a FK <code>categoria_id</code>.</p>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ Viola 1FN</strong>
-      <span style="color:var(--text-secondary)"> — Três produtos numa só célula. Cada célula deve ter um único valor!</span>
-    </div>
-    <div class="fragment" style="padding:10px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      📧 Tabela <strong>matricula</strong>: a coluna <em>email_aluno</em> se repete em toda linha do mesmo aluno
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ Viola 2FN</strong>
-      <span style="color:var(--text-secondary)"> — Email é dado do aluno, não da matrícula. Deveria estar na tabela aluno!</span>
-    </div>
-    <div class="fragment" style="padding:10px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      🏢 Tabela <strong>funcionario</strong>: tem coluna <em>dept_nome</em> — se o depto mudar de nome, precisa atualizar em todas as linhas
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ Viola 3FN</strong>
-      <span style="color:var(--text-secondary)"> — Nome do depto depende do depto, não do funcionário. Cria uma tabela departamentos!</span>
+    <div class="column">
+      <h3>Roteiro de 3 perguntas</h3>
+      <ol>
+        <li>A tabela já está na <strong>2FN</strong>?</li>
+        <li>Alguma coluna que <strong>não é chave</strong> "descreve" outra coluna que também não é chave?</li>
+        <li>Se sim: mova as duas para uma <strong>nova tabela</strong>, e deixe só a <strong>FK</strong> na original.</li>
+      </ol>
+      <div class="alert alert-info">
+        Sinal de alerta: uma coluna com o <strong>nome de outra entidade</strong> (<code>dept_nome</code>, <code>categoria_nome</code>, <code>nome_fornecedor</code>) dentro de uma tabela que não é dela.
+      </div>
     </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 21 — Resumo das Formas Normais -->
-<section class="slide">
+<!-- SUA VEZ + RESPOSTA: 2FN e 3FN -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span></div>
+  <h1>2FN e 3FN: Ache a Dependência</h1>
+  <div class="sv-task">Em cada tabela, uma coluna está no lugar errado. Qual é, <strong>qual forma normal</strong> ela viola e para onde ela deve ir?</div>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Tabela 1 &middot; PK composta (pedido_id, produto_id)</h3>
+      <table class="table-visual"><tr><th colspan="4">item_pedido</th></tr><tr><th>pedido_id</th><th>produto_id</th><th>nome_produto</th><th>quantidade</th></tr><tr><td>1</td><td>10</td><td>Mouse</td><td>2</td></tr><tr><td>1</td><td>11</td><td>Teclado</td><td>1</td></tr><tr><td>2</td><td>10</td><td>Mouse</td><td>1</td></tr></table>
+      <div class="sv-slot"><div class="fragment sv-fill"><p class="sv-small"><strong style="color:var(--danger)">Viola a 2FN.</strong> <code>nome_produto</code> depende só de <code>produto_id</code>, que é <strong>parte</strong> da chave (dependência parcial). Vai para a tabela <code>produto</code>.</p></div><div class="sv-ph">?</div></div>
+      <div class="sv-slot"><div class="fragment sv-fill"><div class="sv-pair"><table class="table-visual"><tr><th colspan="2">produto</th></tr><tr><th>id</th><th>nome</th></tr><tr><td>10</td><td>Mouse</td></tr><tr><td>11</td><td>Teclado</td></tr></table><table class="table-visual"><tr><th colspan="3">item_pedido</th></tr><tr><th>pedido_id</th><th>produto_id</th><th>quantidade</th></tr><tr><td>1</td><td>10</td><td>2</td></tr><tr><td>1</td><td>11</td><td>1</td></tr><tr><td>2</td><td>10</td><td>1</td></tr></table></div></div><div class="sv-ph">?</div></div>
+    </div>
+    <div class="column">
+      <h3>Tabela 2 &middot; PK simples (id)</h3>
+      <table class="table-visual"><tr><th colspan="4">livro</th></tr><tr><th>id</th><th>titulo</th><th>editora_id</th><th>editora_nome</th></tr><tr><td>1</td><td>Livro A</td><td>5</td><td>Editora Alfa</td></tr><tr><td>2</td><td>Livro B</td><td>6</td><td>Editora Beta</td></tr><tr><td>3</td><td>Livro C</td><td>5</td><td>Editora Alfa</td></tr></table>
+      <div class="sv-slot"><div class="fragment sv-fill"><p class="sv-small"><strong style="color:var(--danger)">Viola a 3FN.</strong> <code>editora_nome</code> depende de <code>editora_id</code>, que não é chave: <strong>id &#8594; editora_id &#8594; editora_nome</strong> (transitiva). Vai para a tabela <code>editora</code>.</p></div><div class="sv-ph">?</div></div>
+      <div class="sv-slot"><div class="fragment sv-fill"><div class="sv-pair"><table class="table-visual"><tr><th colspan="2">editora</th></tr><tr><th>id</th><th>nome</th></tr><tr><td>5</td><td>Editora Alfa</td></tr><tr><td>6</td><td>Editora Beta</td></tr></table><table class="table-visual"><tr><th colspan="3">livro</th></tr><tr><th>id</th><th>titulo</th><th>editora_id (FK)</th></tr><tr><td>1</td><td>Livro A</td><td>5</td></tr><tr><td>2</td><td>Livro B</td><td>6</td></tr><tr><td>3</td><td>Livro C</td><td>5</td></tr></table></div></div><div class="sv-ph">?</div></div>
+    </div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>nos dois casos o dado ficava <strong>repetido</strong> (Mouse, Editora Alfa). Agora cada um existe <strong>uma única vez</strong>, e a FK faz a ligação.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>para cada coluna não chave, pergunte <em>"quem determina o valor dela?"</em>. Na tabela 1, olhe se depende da chave <strong>inteira</strong>. Na tabela 2, olhe se depende de <strong>outra coluna comum</strong>.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- Resumo das formas normais -->
+<section class="slide compact">
   <h1>Resumo das Formas Normais</h1>
-  <div class="concept-grid">
+  <div class="concept-grid cols-3">
     <div class="concept-card">
       <h3>1FN</h3>
-      <p>Valores atômicos</p>
-      <p style="font-size:0.8rem; color:var(--text-secondary)">Cada célula tem UM único valor. Sem listas ou grupos repetitivos.</p>
+      <p><strong>Valores atômicos</strong></p>
+      <p class="muted">Cada célula tem UM valor. Sem listas nem grupos repetitivos.</p>
+      <p class="muted">Pergunta: <em>cabe mais de um valor aqui?</em></p>
     </div>
     <div class="concept-card">
       <h3>2FN</h3>
-      <p>Dependência total da PK</p>
-      <p style="font-size:0.8rem; color:var(--text-secondary)">Todos os atributos dependem da chave primária INTEIRA.</p>
+      <p><strong>Dependência total da PK</strong></p>
+      <p class="muted">Todo atributo depende da chave primária INTEIRA.</p>
+      <p class="muted">Pergunta: <em>depende de só uma parte da chave?</em></p>
     </div>
     <div class="concept-card">
       <h3>3FN</h3>
-      <p>Sem dependência transitiva</p>
-      <p style="font-size:0.8rem; color:var(--text-secondary)">Nenhum atributo depende de outro atributo não-chave.</p>
+      <p><strong>Sem dependência transitiva</strong></p>
+      <p class="muted">Nenhum atributo depende de outro atributo não chave.</p>
+      <p class="muted">Pergunta: <em>depende de outra coluna comum?</em></p>
     </div>
   </div>
-  <div class="alert alert-info" style="margin-top:20px">
-    Na prática, <strong>3FN é suficiente</strong> para a maioria dos sistemas.
+  <div class="alert alert-warning">
+    Um jeito de lembrar: os dados dependem <strong>da chave</strong> (1FN), <strong>da chave inteira</strong> (2FN) e <strong>de nada além da chave</strong> (3FN).
   </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 22 — Exercício: Em qual Forma Normal? -->
-<section class="slide">
-  <h1>Exercício: Em qual Forma Normal?</h1>
-  <p style="margin-bottom:12px">Analise cada tabela e identifique qual FN ela <strong>viola</strong>:</p>
-  <div style="display:flex; flex-direction:column; gap:6px;">
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>1.</strong> Tabela com coluna <strong>"endereço"</strong> guardando "Rua X, 123, Centro, Petrópolis, RJ"
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→ Viola 1FN</strong> <span style="color:var(--text-secondary)">— Endereço não é atômico, deveria ser separado em rua, número, bairro, cidade, estado</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>2.</strong> Tabela <strong>matricula</strong>(aluno_id, curso_id, nome_aluno, nota) — PK composta: (aluno_id, curso_id)
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→ Viola 2FN</strong> <span style="color:var(--text-secondary)">— nome_aluno depende só de aluno_id, não da chave composta inteira</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>3.</strong> Tabela <strong>pedido</strong>(id, produto_id, nome_fornecedor) — nome_fornecedor vem do produto
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→ Viola 3FN</strong> <span style="color:var(--text-secondary)">— nome_fornecedor depende de produto_id (transitiva), não da PK diretamente</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:1.1rem">
-      <strong>4.</strong> Tabela <strong>aluno</strong>(id, nome, email) — todos os campos atômicos, sem dependências transitivas
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:1.05rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">→ Está na 3FN!</strong> <span style="color:var(--text-secondary)">— Valores atômicos, dependência total da PK, sem transitivas</span>
-    </div>
+  <div class="alert alert-info">
+    Existem formas normais além da 3FN (como a FNBC, a 4FN e a 5FN), mas elas não fazem parte do nosso curso. Em casos específicos, por desempenho, alguns projetos <strong>desnormalizam</strong> de propósito, mas isso só se decide depois de saber normalizar.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 23 — Hora da Prática! -->
-<section class="slide">
-  <h1>Hora da Prática!</h1>
-  <p>Duas missões conectadas — modele e normalize o mesmo sistema:</p>
-  <div style="display:flex; flex-direction:column; gap:12px; margin-top:15px">
-    <div style="padding:16px; background:var(--bg-card); border-radius:8px; border-left:4px solid var(--accent); font-size:1rem">
-      ✏️ <strong>Missão 1 — Modelar a clínica veterinária</strong><br>
-      <span style="font-size:0.88rem; color:var(--text-secondary); line-height:1.7">
-        1. Abrir o <strong>draw.io</strong> (app.diagrams.net)<br>
-        2. Criar entidades: <strong>Dono, Animal, Veterinário, Consulta</strong><br>
-        3. Adicionar atributos em cada entidade<br>
-        4. Desenhar os relacionamentos com as cardinalidades
-      </span>
+<!-- SUA VEZ + RESPOSTA: Questão 6 - qual forma normal -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 6 da lista</span></div>
+  <h1>Qual Forma Normal Foi Violada?</h1>
+  <div class="sv-task">Identifique qual forma normal cada situação viola (<strong>1FN, 2FN ou 3FN</strong>) e explique o porquê. Atenção: pode haver uma situação que não viola nada.</div>
+  <div class="concept-grid cols-2 sv-sit">
+    <div class="concept-card"><h3>1)</h3><p>Tabela <strong>pedido</strong>: a coluna <code>itens</code> contém o valor &ldquo;Mouse, Teclado, Monitor&rdquo;</p><div class="sv-slot"><div class="fragment sv-fill"><p class="sv-small"><span class="sv-yes">1FN.</span> Três produtos numa célula: valor <strong>não atômico</strong>.</p></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card"><h3>2)</h3><p>Tabela <strong>matricula</strong>(aluno_id, disciplina_id, nome_aluno, nota), PK composta (aluno_id + disciplina_id); <code>nome_aluno</code> depende só de <code>aluno_id</code></p><div class="sv-slot"><div class="fragment sv-fill"><p class="sv-small"><span class="sv-yes">2FN.</span> Com PK composta, todo campo deve depender da <strong>chave inteira</strong>. <code>nome_aluno</code> depende só de parte dela.</p></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card"><h3>3)</h3><p>Tabela <strong>funcionario</strong>(id, nome, dept_id, dept_nome): <code>dept_nome</code> depende de <code>dept_id</code>, não do id do funcionário</p><div class="sv-slot"><div class="fragment sv-fill"><p class="sv-small"><span class="sv-yes">3FN.</span> Dependência <strong>transitiva</strong>: id &#8594; dept_id &#8594; dept_nome. O nome do departamento não depende diretamente do funcionário.</p></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card"><h3>4)</h3><p>Tabela <strong>aluno</strong>(id, nome, email): todos os campos são atômicos e dependem diretamente do id</p><div class="sv-slot"><div class="fragment sv-fill"><p class="sv-small"><span class="sv-no">Nenhuma.</span> Está na <strong>3FN</strong>: valores atômicos (1FN), dependência total da PK (2FN) e sem transitivas (3FN).</p></div><div class="sv-ph">?</div></div></div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>a ordem de checagem é <strong>1FN, depois 2FN, depois 3FN</strong>: cada forma inclui as anteriores. A 4ª situação passa nas três.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>use as três perguntas do resumo: tem <strong>mais de um valor</strong> na célula (1FN)? Depende de <strong>só parte da chave</strong> (2FN)? Depende de <strong>outra coluna comum</strong> (3FN)?</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- TÍTULO: Juntando tudo -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔧</div>
+  <span class="sec-kicker">Normalização na prática</span>
+  <h1>Consertando a tabela única</h1>
+  <p>Aplicando 1FN, 2FN e 3FN ao nosso exemplo de pedidos</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Aplicando as três formas -->
+<section class="slide compact">
+  <h1>Aplicando as Três Formas ao Tabelão</h1>
+  <p>Voltando à tabela única de pedidos, cuja chave é <strong>(pedido, produto)</strong>:</p>
+  <table class="table-visual">
+    <tr><th>pedido</th><th>cliente</th><th>telefone</th><th>produto</th><th>preco</th><th>cidade</th><th>estado</th></tr>
+    <tr><td>1</td><td>Alice</td><td>9999-1111</td><td>Notebook</td><td>3500</td><td>Petrópolis</td><td>RJ</td></tr>
+    <tr><td>1</td><td>Alice</td><td>9999-1111</td><td>Mouse</td><td>80</td><td>Petrópolis</td><td>RJ</td></tr>
+    <tr><td>2</td><td>Alice</td><td>9999-2222</td><td>Teclado</td><td>150</td><td>Petrópolis</td><td>RJ</td></tr>
+  </table>
+  <div class="concept-grid cols-3">
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>1FN</h3>
+      <p>Cada célula já tem um único valor. <strong>Nada a fazer</strong>: a tabela está na 1FN.</p>
     </div>
-    <div style="padding:16px; background:var(--bg-card); border-radius:8px; border-left:4px solid var(--accent-secondary); font-size:1rem">
-      🔍 <strong>Missão 2 — Normalizar o modelo</strong><br>
-      <span style="font-size:0.88rem; color:var(--text-secondary); line-height:1.7">
-        1. Transformar as entidades em definições de tabelas (modelo lógico)<br>
-        2. Verificar se cada tabela está na <strong>1FN</strong> — algum campo tem mais de um valor?<br>
-        3. Verificar <strong>2FN</strong> — existe chave composta? Alguma coluna depende só de parte da chave?<br>
-        4. Verificar <strong>3FN</strong> — alguma coluna depende de outra coluna não-chave?
-      </span>
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>2FN</h3>
+      <p>Cliente, telefone, cidade e estado dependem só do <strong>pedido</strong>. O preço depende só do <strong>produto</strong>. Dependências parciais: separar em <code>pedido</code>, <code>produto</code> e <code>item_pedido</code>.</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>3FN</h3>
+      <p>No pedido, telefone, cidade e estado descrevem o <strong>cliente</strong>, não o pedido (transitiva). Criar a tabela <code>cliente</code>.</p>
     </div>
   </div>
-  <div class="alert alert-info" style="margin-top:12px">
-    Dúvida? Manda no chat! Vamos resolver juntos. 💬
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Resultado normalizado -->
+<section class="slide compact">
+  <h1>O Resultado: Modelo Normalizado</h1>
+  <div class="concept-grid cols-2" style="align-items:start">
+    <table class="table-visual">
+      <tr><th colspan="5">cliente</th></tr>
+      <tr><th>id</th><th>nome</th><th>telefone</th><th>cidade</th><th>estado</th></tr>
+      <tr><td>1</td><td>Alice</td><td>9999-2222</td><td>Petrópolis</td><td>RJ</td></tr>
+    </table>
+    <table class="table-visual">
+      <tr><th colspan="3">produto</th></tr>
+      <tr><th>id</th><th>nome</th><th>preco</th></tr>
+      <tr><td>1</td><td>Notebook</td><td>3500</td></tr>
+      <tr><td>2</td><td>Mouse</td><td>80</td></tr>
+      <tr><td>3</td><td>Teclado</td><td>150</td></tr>
+    </table>
+    <table class="table-visual">
+      <tr><th colspan="2">pedido</th></tr>
+      <tr><th>id</th><th>cliente_id (FK)</th></tr>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+    </table>
+    <table class="table-visual">
+      <tr><th colspan="2">item_pedido</th></tr>
+      <tr><th>pedido_id (FK)</th><th>produto_id (FK)</th></tr>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>3</td></tr>
+    </table>
   </div>
+  <ul>
+    <li>O <strong>telefone</strong> da Alice agora existe uma única vez (a cliente confirmou qual vale). Acabou a inconsistência.</li>
+    <li>Apagar o pedido 2 <strong>não apaga</strong> a cliente nem o produto. Cadastrar um produto novo não exige pedido.</li>
+  </ul>
+  <div class="alert alert-info">
+    Detalhe: cada cidade pertence a um estado, então <code>cidade</code> e <code>estado</code> também poderiam virar tabelas próprias. Mantivemos juntos para simplificar o exemplo.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Questão 7 (parte b) - relacionamentos -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 7 da lista · parte b</span></div>
+  <h1>Fechamento: Relacionamentos da Clínica</h1>
+  <div class="sv-task">Com as entidades que vocês já listaram (Dono, Animal, Veterinário, Consulta), <strong>b)</strong> desenhem os <strong>relacionamentos</strong> e suas cardinalidades (mín,máx).</div>
+  <div class="er-diagram sv-der">
+    <div class="er-entity">Dono</div>
+    <div class="sv-slot sv-seg"><div class="fragment sv-fill sv-bare k1"><span class="er-arrow">(1,1) &#8594;</span><div class="er-relation"><span>possui</span></div><span class="er-arrow">&#8594; (0,N)</span></div><div class="sv-ph">?</div></div>
+    <div class="er-entity">Animal</div>
+    <div class="sv-slot sv-seg"><div class="fragment sv-fill sv-bare k2"><span class="er-arrow">(1,1) &#8594;</span><div class="er-relation"><span>participa</span></div><span class="er-arrow">&#8594; (0,N)</span></div><div class="sv-ph">?</div></div>
+    <div class="er-entity" style="border-color:var(--accent-secondary)">Consulta</div>
+  </div>
+  <div class="er-diagram sv-der">
+    <div class="er-entity" style="border-color:var(--accent-secondary)">Consulta</div>
+    <div class="sv-slot sv-seg"><div class="fragment sv-fill sv-bare k3"><span class="er-arrow">(0,N) &#8592;</span><div class="er-relation"><span>realiza</span></div><span class="er-arrow">&#8592; (1,1)</span></div><div class="sv-ph">?</div></div>
+    <div class="er-entity">Veterinário</div>
+  </div>
+  <table class="table-visual sv-ans">
+    <tr><th>Relacionamento</th><th>Tipo e explicação</th></tr>
+    <tr><td class="sv-c1">Dono &#8594; Animal</td><td><div class="sv-slot"><div class="sv-on on1"><span class="sv-chip">1:N</span> Um dono tem vários animais; cada animal pertence a um dono</div><div class="sv-ph sv-off off1">?</div></div></td></tr>
+    <tr><td class="sv-c1">Animal &#8594; Consulta</td><td><div class="sv-slot"><div class="sv-on on2"><span class="sv-chip">1:N</span> Um animal participa de várias consultas; cada consulta é de um animal</div><div class="sv-ph sv-off off2">?</div></div></td></tr>
+    <tr><td class="sv-c1">Veterinário &#8594; Consulta</td><td><div class="sv-slot"><div class="sv-on on3"><span class="sv-chip">1:N</span> Um veterinário realiza várias consultas; cada consulta é realizada por um veterinário</div><div class="sv-ph sv-off off3">?</div></div></td></tr>
+  </table>
+  <div class="sv-row2">  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o lado <strong>(0,N)</strong> é o lado &ldquo;muitos&rdquo;: é nele que fica a FK. Por isso a tabela <code>consulta</code> terá <code>animal_id</code> e <code>veterinario_id</code>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>leia as frases que ligam duas entidades e pergunte <em>"quantos de um lado para quantos do outro?"</em>.</span></div>
+  </div>
+<div class="sv-extra"><b class="lbl">No draw.io</b><span>Abram o <strong>app.diagrams.net</strong> e desenhem o DER completo: entidades, atributos e relacionamentos com as cardinalidades.</span></div></div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Questão 7 (parte c) - existe N:M? -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Questão 7 da lista · parte c</span></div>
+  <h1>Fechamento: Existe N:M na Clínica?</h1>
+  <div class="sv-task">Com as entidades Dono, Animal, Veterinário e Consulta: <strong>c)</strong> algum relacionamento é <strong>N:M</strong>? Se sim, como resolver? Descreva a tabela necessária.</div>
+  <div class="concept-grid cols-2 sv-nm" style="align-items:start">
+    <div class="sv-slot"><div class="fragment sv-fill concept-card sv-green"><h3>Neste modelo: não</h3><p>Todos os relacionamentos são <strong>1:N</strong>, resolvidos com <strong>FK na tabela consulta</strong>.</p><table class="table-visual"><tr><th colspan="2">consulta</th></tr><tr><td><code>id</code></td><td>PK</td></tr><tr><td><code>data</code>, <code>diagnostico</code></td><td>atributos</td></tr><tr><td><code>animal_id</code></td><td>FK &#8594; animal</td></tr><tr><td><code>veterinario_id</code></td><td>FK &#8594; veterinario</td></tr></table></div><div class="sv-ph">N:M?</div></div>
+    <div class="sv-slot"><div class="fragment sv-fill concept-card sv-yellow"><h3>E se houvesse N:M?</h3><p>Se uma mesma consulta pudesse ter <strong>vários veterinários</strong>, haveria N:M e seria preciso uma <strong>tabela intermediária</strong>, por exemplo:</p><table class="table-visual"><tr><th colspan="2">consulta_veterinario</th></tr><tr><td><code>consulta_id</code></td><td>FK &#8594; consulta</td></tr><tr><td><code>veterinario_id</code></td><td>FK &#8594; veterinario</td></tr><tr><td colspan="2">PK composta: (consulta_id, veterinario_id)</td></tr></table></div><div class="sv-ph">Como resolver?</div></div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>N:M só existe quando <strong>os dois lados</strong> podem ter vários. Aqui cada consulta tem um único veterinário, então a FK basta. Quando existir N:M, <strong>nunca</strong> guardamos &ldquo;vários&rdquo; numa coluna (seria violar a 1FN): criamos a tabela intermediária.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>N:M só existe se <strong>os dois lados</strong> puderem ter vários. Releia as frases: uma consulta tem quantos veterinários?</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+
+<!-- Resumo -->
+<section class="slide compact">
+  <h1>Resumo do Dia 2</h1>
+  <ul>
+    <li>Modelagem em três níveis: <strong>conceitual</strong> (O QUE), <strong>lógico</strong> (COMO) e <strong>físico</strong> (ONDE)</li>
+    <li><strong>DER</strong>: entidades (retângulo), atributos (elipse), relacionamentos (losango) e cardinalidade (mín,máx)</li>
+    <li>Do DER às tabelas: entidade vira <strong>tabela</strong>, atributo vira <strong>coluna</strong>, 1:N vira <strong>FK</strong> no lado N, N:M vira <strong>tabela intermediária</strong></li>
+    <li>Sem normalizar surgem <strong>redundância</strong> e as anomalias de <strong>inserção, atualização e exclusão</strong></li>
+    <li><strong>1FN</strong>: um valor por célula · <strong>2FN</strong>: depender da chave inteira · <strong>3FN</strong>: não depender de coluna não chave</li>
+    <li>Normalizar é <strong>separar assuntos</strong> em tabelas ligadas por chaves estrangeiras</li>
+  </ul>
+  <div class="alert alert-info">
+    <strong>Próximo dia:</strong> modelagem <strong>física</strong>: criar as tabelas no PostgreSQL com SQL.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- PRATIQUE NO SISTEMA (lista online) -->
+<section class="slide compact">
+  <h1>Pratique no Sistema: Lista do Dia 2</h1>
+  <p class="muted">As 7 questões da lista online são as mesmas que praticamos hoje, em ordem de aula. Refaçam em <strong>exercicios.levelfy.com.br</strong>.</p>
+  <table class="table-visual">
+    <tr><th>Questão</th><th>Assunto</th><th>Onde praticamos hoje</th></tr>
+    <tr><td><span class="sv-q">Q1</span></td><td>Níveis de Modelagem</td><td class="where">Slide 14</td></tr>
+    <tr><td><span class="sv-q">Q2</span></td><td>Simbologia do DER</td><td class="where">Slide 19</td></tr>
+    <tr><td><span class="sv-q">Q3</span></td><td>Do DER ao Modelo Lógico</td><td class="where">Slide 34</td></tr>
+    <tr><td><span class="sv-q">Q4</span></td><td>Anomalias em Tabelas Desnormalizadas</td><td class="where">Slide 38</td></tr>
+    <tr><td><span class="sv-q">Q5</span></td><td>Primeira Forma Normal (1FN)</td><td class="where">Slide 44</td></tr>
+    <tr><td><span class="sv-q">Q6</span></td><td>Identificar a Forma Normal Violada</td><td class="where">Slide 53</td></tr>
+    <tr><td><span class="sv-q">Q7</span></td><td>Modelagem Completa: Clínica Veterinária</td><td class="where">Slides 20 (entidades e atributos), 57 (relacionamentos) e 58 (N:M)</td></tr>
+  </table>
+  <div class="alert alert-info">Acessem <strong>exercicios.levelfy.com.br</strong> e abram a lista do <strong>Dia 2</strong>. Quem errar pode voltar ao slide indicado e rever a explicação.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>

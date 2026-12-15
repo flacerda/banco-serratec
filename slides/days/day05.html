@@ -4,249 +4,729 @@
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 5</div>
   <h1>DML: Manipulação de Dados</h1>
-  <h2>INSERT INTO, UPDATE, DELETE - Inserindo, atualizando e removendo dados</h2>
+  <h2>INSERT INTO, UPDATE e DELETE FROM</h2>
 </section>
 
-<!-- SLIDE 2 — Ponte com o Dia 4 -->
-<section class="slide">
-  <h1>Estrutura Pronta. Agora Vamos Preencher.</h1>
-  <p>Nos dias 3 e 4 criamos toda a estrutura do banco:</p>
+<section class="slide compact">
+  <h1>Roteiro de Hoje</h1>
+  <p>Nos Dias 3 e 4 construímos a <strong>estrutura</strong> do banco. Hoje colocamos <strong>dados</strong> nela e aprendemos a mexer neles.</p>
+  <div class="two-columns">
+    <div class="column">
+      <ol>
+        <li><strong>DML</strong>: o que é e como se diferencia do DDL</li>
+        <li><strong>INSERT</strong>: um registro, vários, colunas omitidas, aspas</li>
+        <li><strong>Ordem de inserção</strong> com FK e os erros mais comuns</li>
+      </ol>
+    </div>
+    <div class="column">
+      <ol start="4">
+        <li><strong>UPDATE</strong>: SET, WHERE, cálculos e NULL</li>
+        <li><strong>DELETE</strong>: condições, FK e a diferença para DROP</li>
+        <li><strong>Boas práticas</strong> antes de UPDATE e DELETE</li>
+        <li><strong>Missão</strong>: povoar o banco universidade</li>
+      </ol>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Depois de cada bloco há um <strong>Sua vez</strong>. As respostas aparecem <strong>no próprio slide</strong>, a cada clique.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">📥</div>
+  <span class="sec-kicker">DML</span>
+  <h1>Manipulando Dados</h1>
+  <p>Estrutura pronta: agora é hora de preencher</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Estrutura Pronta. E os Dados?</h1>
+  <p>Até aqui criamos e ligamos as tabelas do sistema universidade:</p>
   <div class="flow-steps" style="flex-wrap:wrap">
-    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
-      <h4>DDL ✓</h4>
-      <p>CREATE TABLE, constraints, tipos de dados</p>
-    </div>
+    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6"><h4>DDL ✓</h4><p>CREATE TABLE, tipos, constraints</p></div>
     <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
-      <h4>FK ✓</h4>
-      <p>FOREIGN KEY, integridade referencial, ON DELETE</p>
-    </div>
+    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6"><h4>FK ✓</h4><p>FOREIGN KEY e ON DELETE</p></div>
     <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color:var(--accent)">
-      <h4>DML ← Hoje</h4>
-      <p>Inserir, atualizar e deletar dados nas tabelas</p>
-    </div>
+    <div class="flow-step" style="border-color:var(--accent)"><h4>DML ← Hoje</h4><p>Inserir, atualizar e apagar dados</p></div>
   </div>
-  <div class="alert alert-info" style="margin-top:20px">
-    As tabelas estão vazias. Hoje as preenchemos com dados reais que usaremos nas aulas de SELECT (Dia 6) e JOINs (Dia 7).
-  </div>
+  <div class="alert alert-warning">As tabelas estão <strong>vazias</strong>. Sem dados não há o que consultar: o que fizermos hoje é a base dos <strong>SELECTs</strong> e <strong>JOINs</strong> dos próximos dias.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>Comandos DML</h1>
-  <p>Os comandos DML são usados para <strong>manipular dados em tabelas</strong>. Eles permitem adicionar, atualizar e excluir registros.</p>
+<section class="slide compact">
+  <h1>DDL e DML</h1>
+  <p>Os comandos SQL se dividem em categorias. As duas primeiras que usamos:</p>
   <div class="concept-grid">
-    <div class="concept-card">
-      <h3>INSERT INTO</h3>
-      <p>Inserir novos registros</p>
-    </div>
-    <div class="concept-card">
-      <h3>UPDATE</h3>
-      <p>Atualizar registros existentes</p>
-    </div>
-    <div class="concept-card">
-      <h3>DELETE FROM</h3>
-      <p>Remover registros</p>
-    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)"><h3>DDL: estrutura</h3><p><strong>CREATE</strong>, <strong>ALTER</strong>, <strong>DROP</strong></p><p class="sv-small">Mexem na <strong>forma</strong> do banco: tabelas, colunas, constraints.</p></div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)"><h3>DML: dados</h3><p><strong>INSERT</strong>, <strong>UPDATE</strong>, <strong>DELETE</strong></p><p class="sv-small">Mexem no <strong>conteúdo</strong>: as linhas dentro das tabelas.</p></div>
+  </div>
+  <div class="alert alert-info">Truque para lembrar: se o comando muda <strong>o desenho da tabela</strong>, é DDL; se muda <strong>os registros</strong> dentro dela, é DML.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 1</span></div>
+  <h1>DDL ou DML?</h1>
+  <div class="sv-task">Em uma <strong>padaria</strong>, o sistema roda os comandos abaixo. Classifique cada um.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando</th><th>Categoria</th></tr>
+    <tr><td style="width:52%"><code>CREATE TABLE pao (...)</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DDL</span> cria a estrutura.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>INSERT INTO pao ... VALUES (...)</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DML</span> adiciona um registro.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>ALTER TABLE pao ADD COLUMN peso INT</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DDL</span> muda o desenho da tabela.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>UPDATE pao SET preco = 2 WHERE id = 3</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DML</span> altera o conteúdo de uma linha.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>DELETE FROM pao WHERE id = 3</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DML</span> remove uma linha, a tabela continua.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>DROP TABLE pao</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DDL</span> remove a tabela inteira.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o critério é sempre o mesmo: o comando altera a <strong>estrutura</strong> (DDL) ou os <strong>dados</strong> (DML)?</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>procure o verbo: CREATE, ALTER e DROP moldam a tabela; INSERT, UPDATE e DELETE mexem nas linhas.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>INSERT INTO - Inserindo Dados</h1>
-  <div class="code-block"><span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria)
-<span class="sql-keyword">VALUES</span>
-  ('Engenharia de Software', 3600),
-  ('Ciência da Computação', 4000);
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">➕</div>
+  <span class="sec-kicker">INSERT</span>
+  <h1>INSERT INTO</h1>
+  <p>Colocando registros nas tabelas</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao)
-<span class="sql-keyword">VALUES</span>
-  ('Carlos Silva', 'Doutor'),
-  ('Alice Souza', 'Mestre');
+<section class="slide compact">
+  <h1>INSERT INTO: Inserindo um Registro</h1>
+  <p>Informe a tabela, as <strong>colunas</strong> e os <strong>valores</strong>, na mesma ordem:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Carlos Silva'</span>, <span class="sql-string">'Doutor'</span>);
 
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria, docente_id)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Engenharia de Software'</span>, <span class="sql-number">3600</span>, <span class="sql-number">1</span>);</div>
+  <div class="alert alert-info">A <strong>1ª coluna</strong> recebe o <strong>1º valor</strong>, a 2ª o 2º, e assim por diante. Quantidade e ordem precisam bater.</div>
+  <div class="alert alert-warning">Como docente 1 precisa existir antes de curso apontar para ele, a ordem dos comandos importa (vemos já já).</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Colunas que Podemos Omitir</h1>
+  <p>Não precisamos informar toda coluna. O banco preenche sozinho quando a coluna tem:</p>
+  <div class="concept-grid">
+    <div class="concept-card"><h3>SERIAL</h3><p>O <strong>id</strong> é gerado automaticamente. Não informe.</p></div>
+    <div class="concept-card"><h3>DEFAULT</h3><p>Ex.: <code>data_matricula DATE DEFAULT CURRENT_DATE</code> vira a data de hoje.</p></div>
+    <div class="concept-card"><h3>Aceita NULL</h3><p>Sem NOT NULL, a coluna omitida fica <strong>NULL</strong>.</p></div>
+  </div>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- id e data_matricula ficam por conta do banco</span>
 <span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id)
-<span class="sql-keyword">VALUES</span>
-  ('João Pereira', 1),
-  ('Maria Oliveira', 2);</div>
-  <div class="alert alert-info" style="margin-top:10px">
-    Colunas com <strong>SERIAL</strong> (id) não precisam ser informadas — são preenchidas automaticamente.
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Pedro'</span>, <span class="sql-number">1</span>);</div>
+  <div class="alert alert-warning">Coluna <strong>NOT NULL</strong> sem DEFAULT <strong>não pode</strong> ser omitida: o INSERT falha.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Como Escrever os Valores</h1>
+  <table class="table-visual">
+    <tr><th>Tipo</th><th>Como escrever</th><th>Exemplo</th></tr>
+    <tr><td>Texto, data</td><td>entre <strong>aspas simples</strong></td><td><code>'Alice Souza'</code>, <code>'2026-12-16'</code></td></tr>
+    <tr><td>Número</td><td><strong>sem</strong> aspas, ponto nos decimais</td><td><code>3600</code>, <code>150.50</code></td></tr>
+    <tr><td>Booleano</td><td><strong>sem</strong> aspas</td><td><code>TRUE</code>, <code>FALSE</code></td></tr>
+    <tr><td>Vazio</td><td>a palavra <strong>NULL</strong>, sem aspas</td><td><code>NULL</code></td></tr>
+  </table>
+  <div class="alert alert-danger">No PostgreSQL, <strong>aspas duplas</strong> (<code>"texto"</code>) são para <strong>nomes</strong> de tabela e coluna, não para valores. <code>VALUES ("Ana")</code> dá erro.</div>
+  <div class="alert alert-info">Texto com apóstrofo: <strong>dobre</strong> a aspa. <code>'D''Artagnan'</code> grava <em>D'Artagnan</em>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>INSERT Múltiplo e Ordem das Colunas</h1>
+  <p>Vários registros em <strong>um</strong> comando, separados por vírgula:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span>
+  (<span class="sql-string">'Alice Costa'</span>, <span class="sql-number">1</span>),
+  (<span class="sql-string">'Pedro Santos'</span>, <span class="sql-number">2</span>),
+  (<span class="sql-string">'Julia Lima'</span>, <span class="sql-number">1</span>);</div>
+  <p>A lista de colunas <strong>não precisa seguir a ordem da tabela</strong>, só os valores têm de seguir a lista:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- tabela: (id, nome, titulacao). Aqui: titulacao primeiro</span>
+<span class="sql-keyword">INSERT INTO</span> docente (titulacao, nome)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Mestre'</span>, <span class="sql-string">'Alice Souza'</span>);</div>
+  <div class="alert alert-success">Um INSERT múltiplo é mais eficiente que vários separados e é <strong>tudo ou nada</strong>: se uma linha falha, nenhuma é gravada.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 4 e 14</span></div>
+  <h1>Escreva o INSERT</h1>
+  <div class="sv-task">No <strong>pet shop</strong> a tabela é <code>tutor (id SERIAL, nome, telefone, data_cadastro DEFAULT CURRENT_DATE)</code>. Escreva um comando para cada pedido.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:38%">Cadastrar <strong>Bianca Reis</strong>, telefone <strong>21999990000</strong> (texto)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">INSERT INTO</span> tutor (nome, telefone)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Bianca Reis'</span>, <span class="sql-string">'<span class="sql-number">21999990000</span>'</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">Cadastrar <strong>Rui Matos</strong>, sem telefone e deixando a data para o banco</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">INSERT INTO</span> tutor (nome)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Rui Matos'</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>id vem do SERIAL e data_cadastro do DEFAULT; o telefone omitido fica NULL. Só listamos o que vamos informar.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>liste apenas as colunas que você informa e escreva <strong>um valor para cada coluna</strong> da lista.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>INSERT Múltiplo</h1>
-  <p>Inserir <strong>vários registros</strong> de uma vez é mais eficiente:</p>
-  <div class="code-block"><span class="sql-comment">-- Inserir vários alunos de uma vez</span>
-<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span>
-  ('Alice Costa', 1),
-  ('Pedro Santos', 2),
-  ('Julia Lima', 1),
-  ('Lucas Rocha', 2),
-  ('Camila Dias', 1);</div>
-  <div class="alert alert-success" style="margin-top:10px">
-    INSERT múltiplo é <strong>mais eficiente</strong> do que vários INSERTs individuais!
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 5 e 20</span></div>
+  <h1>INSERT Múltiplo e Ordem</h1>
+  <div class="sv-task">Na <strong>locadora</strong>, a tabela é <code>carro (id SERIAL, modelo, ano, diaria NUMERIC)</code>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:40%"><strong>Um único</strong> comando para cadastrar Onix (2022, R$ 120) e Mobi (2023, R$ 95)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">INSERT INTO</span> carro (modelo, ano, diaria) <span class="sql-keyword">VALUES</span>
+  (<span class="sql-string">'Onix'</span>, <span class="sql-number">2022</span>, <span class="sql-number">120</span>),
+  (<span class="sql-string">'Mobi'</span>, <span class="sql-number">2023</span>, <span class="sql-number">95</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Cadastrar o Argo informando as colunas na ordem <strong>diaria, modelo, ano</strong> (R$ 110, 2021)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">INSERT INTO</span> carro (diaria, modelo, ano)
+<span class="sql-keyword">VALUES</span> (<span class="sql-number">110</span>, <span class="sql-string">'Argo'</span>, <span class="sql-number">2021</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>no INSERT múltiplo, cada linha vai entre parênteses e as linhas se separam por vírgula. Na ordem trocada, os valores seguem a lista de colunas e não a da tabela.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>primeiro escreva a lista de colunas na ordem pedida, depois monte os valores seguindo <strong>essa</strong> lista.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- Pare e Pense: INSERT -->
-<section class="slide">
-  <h1>Pare e Pense: INSERT</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Escreva um INSERT para adicionar um novo docente chamado "Maria Costa" com titulação "Doutora".</strong>
-  </div>
-  <p>Lembre-se: a coluna <code>id</code> é SERIAL (auto-incremento).</p>
-  <div class="fragment" style="margin-top:15px">
-    <div class="code-block"><span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao)
-<span class="sql-keyword">VALUES</span> ('Maria Costa', 'Doutora');</div>
-    <div class="alert alert-info" style="margin-top:10px">
-      Não precisamos informar o <strong>id</strong> — o SERIAL cuida disso automaticamente!
-    </div>
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 10, 15 e 18</span></div>
+  <h1>O Que Está Errado?</h1>
+  <div class="sv-task">Na <strong>cafeteria</strong>, cada comando abaixo falha ou grava algo errado. Encontre o problema.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando</th><th>Problema e correção</th></tr>
+    <tr><td style="width:52%"><code>INSERT INTO cafe (nome, preco) VALUES ("Latte", 12.5);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Aspas duplas</span> valor de texto usa <strong>aspas simples</strong>: <code>'Latte'</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>INSERT INTO cafe (nome, preco) VALUES (Mocha, 14);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Texto sem aspas</span> o banco lê <code>Mocha</code> como nome de coluna: <code>'Mocha'</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>INSERT INTO cafe (nome, preco) VALUES ('Espresso', '9.0');</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Número entre aspas</span> funciona por conversão, mas o certo é <code>9.0</code> sem aspas.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:52%"><code>INSERT INTO cafe (nome, preco) VALUES ('Café d'Ouro', 20);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Apóstrofo</span> a aspa fecha o texto antes da hora: escreva <code>'Café d''Ouro'</code>.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o PostgreSQL separa <strong>valores</strong> (aspas simples) de <strong>nomes</strong> (aspas duplas) e usa a aspa simples para marcar onde o texto começa e termina.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>olhe cada valor: é texto, número ou NULL? Texto vai entre aspas simples; número e NULL, sem aspas.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>UPDATE - Atualizando Dados</h1>
-  <div class="code-block"><span class="sql-comment">-- Atualizar carga horária de um curso</span>
-<span class="sql-keyword">UPDATE</span> curso
-<span class="sql-keyword">SET</span> carga_horaria = 3800
-<span class="sql-keyword">WHERE</span> id = 1;
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔗</div>
+  <span class="sec-kicker">Ordem e erros</span>
+  <h1>Inserir com FK</h1>
+  <p>Primeiro o pai, depois o filho</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- Atualizar titulação de um docente</span>
+<section class="slide compact">
+  <h1>A Ordem de Inserção Importa</h1>
+  <p>Uma FK só aceita valor que <strong>já existe</strong> na tabela referenciada. Logo, insira <strong>primeiro o lado "um"</strong> (pai) e depois o lado "muitos" (filho):</p>
+  <div class="flow-steps">
+    <div class="flow-step"><h4>1º docente</h4><p>não depende de ninguém</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>2º curso</h4><p>usa docente_id</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>3º aluno</h4><p>usa curso_id</p></div>
+  </div>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.8em"><span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao) <span class="sql-keyword">VALUES</span> (<span class="sql-string">'Carlos Silva'</span>, <span class="sql-string">'Doutor'</span>);   <span class="sql-comment">-- vira id 1</span>
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria, docente_id)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Engenharia de Software'</span>, <span class="sql-number">3600</span>, <span class="sql-number">1</span>);                                  <span class="sql-comment">-- vira id 1</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span> (<span class="sql-string">'João Pereira'</span>, <span class="sql-number">1</span>);</div>
+  <div class="alert alert-info">É a mesma ordem do CREATE TABLE do Dia 4: pais antes dos filhos. Para <strong>apagar</strong>, a ordem se inverte.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Erros Comuns ao Inserir</h1>
+  <table class="table-visual">
+    <tr><th>Situação</th><th>Mensagem do PostgreSQL</th></tr>
+    <tr><td>FK sem pai: <code>curso_id = 99</code> não existe</td><td><code>violates foreign key constraint "aluno_curso_id_fkey"</code></td></tr>
+    <tr><td>Valor repetido em coluna <strong>UNIQUE</strong></td><td><code>duplicate key value violates unique constraint</code></td></tr>
+    <tr><td>Coluna <strong>NOT NULL</strong> omitida</td><td><code>null value in column "nome" violates not-null constraint</code></td></tr>
+    <tr><td>Violou um <strong>CHECK</strong> (preço negativo)</td><td><code>new row ... violates check constraint</code></td></tr>
+  </table>
+  <div class="alert alert-info">São as mesmas proteções do DDL em ação: a constraint que você criou agora <strong>recusa</strong> o dado ruim. O comando inteiro é desfeito, nada é gravado.</div>
+  <div class="alert alert-warning">Ao ler o erro, procure a palavra <strong>constraint</strong> e o <strong>DETAIL</strong>: eles dizem qual regra foi violada e com qual valor.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 19 e 21</span></div>
+  <h1>Vai Funcionar?</h1>
+  <div class="sv-task">Em um <strong>festival</strong>, <code>banda(id SERIAL, nome UNIQUE)</code> é referenciada por <code>show(id SERIAL, banda_id REFERENCES banda(id))</code>. A tabela banda está <strong>vazia</strong>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando</th><th>Resultado</th></tr>
+    <tr><td style="width:48%"><code>INSERT INTO show (banda_id) VALUES (1);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Erro de FK</span> ainda não existe banda 1 (pai vazio).</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:48%"><code>INSERT INTO banda (nome) VALUES ('Skank');</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Funciona</span> o pai pode ser inserido a qualquer hora; vira id 1.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:48%"><code>INSERT INTO show (banda_id) VALUES (1);</code> (repetido, depois do anterior)</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Funciona</span> show não tem UNIQUE, e a banda 1 agora existe.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:48%"><code>INSERT INTO banda (nome) VALUES ('Skank');</code> (de novo)</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Erro UNIQUE</span> nome repetido em coluna UNIQUE.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>a FK consulta o pai no momento do INSERT do filho; o UNIQUE consulta a própria tabela. Cada erro vem de uma constraint diferente.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pergunte: o valor de FK <strong>já existe</strong> no pai? o valor UNIQUE <strong>já existe</strong> na própria coluna?</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">✏️</div>
+  <span class="sec-kicker">UPDATE</span>
+  <h1>UPDATE</h1>
+  <p>Alterando registros que já existem</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>UPDATE: Atualizando Dados</h1>
+  <p>Estrutura: <strong>qual tabela</strong>, <strong>o que muda</strong> (SET) e <strong>em quais linhas</strong> (WHERE):</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">UPDATE</span> curso
+<span class="sql-keyword">SET</span> carga_horaria = <span class="sql-number">3800</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">1</span>;
+
 <span class="sql-keyword">UPDATE</span> docente
-<span class="sql-keyword">SET</span> titulacao = 'Doutor'
-<span class="sql-keyword">WHERE</span> nome = 'Alice Souza';
+<span class="sql-keyword">SET</span> titulacao = <span class="sql-string">'Doutor'</span>
+<span class="sql-keyword">WHERE</span> nome = <span class="sql-string">'Alice Souza'</span>;</div>
+  <div class="alert alert-info">Leia assim: "<strong>atualize</strong> curso, <strong>coloque</strong> carga_horaria = 3800 <strong>onde</strong> id for 1".</div>
+  <div class="alert alert-warning">O <strong>WHERE</strong> escolhe as linhas. Sem ele, o UPDATE vale para <strong>todas</strong>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- Mudar um aluno de curso</span>
-<span class="sql-keyword">UPDATE</span> aluno
-<span class="sql-keyword">SET</span> curso_id = 2
-<span class="sql-keyword">WHERE</span> nome = 'João Pereira';</div>
-  <div class="alert alert-warning" style="margin-top:10px">
-    <strong>SEMPRE</strong> use WHERE com UPDATE! Sem WHERE, TODAS as linhas são afetadas.
+<section class="slide compact">
+  <h1>UPDATE: Variações Úteis</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- várias colunas de uma vez, separadas por vírgula</span>
+<span class="sql-keyword">UPDATE</span> funcionario
+<span class="sql-keyword">SET</span> salario = <span class="sql-number">5000</span>, cargo = <span class="sql-string">'Gerente'</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">2</span>;
+
+<span class="sql-comment">-- usando o valor atual da própria coluna</span>
+<span class="sql-keyword">UPDATE</span> conta
+<span class="sql-keyword">SET</span> saldo = saldo - <span class="sql-number">50</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">9</span>;
+
+<span class="sql-comment">-- gravando NULL (sem aspas)</span>
+<span class="sql-keyword">UPDATE</span> cliente
+<span class="sql-keyword">SET</span> telefone = <span class="sql-keyword">NULL</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">14</span>;</div>
+  <div class="alert alert-info">No <code>SET saldo = saldo - 50</code> o banco calcula o lado direito com o valor <strong>antigo</strong> e só depois grava.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>O WHERE Escolhe Quantas Linhas</h1>
+  <p>O mesmo WHERE que vamos usar no SELECT e no DELETE aceita <strong>AND</strong>, <strong>OR</strong> e <strong>IN</strong>, além de comparações com datas:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">UPDATE</span> produto
+<span class="sql-keyword">SET</span> preco = preco * <span class="sql-number">1</span>.<span class="sql-number">10</span>
+<span class="sql-keyword">WHERE</span> categoria_id = <span class="sql-number">3</span> <span class="sql-keyword">AND</span> estoque &gt; <span class="sql-number">0</span>;
+
+<span class="sql-keyword">UPDATE</span> tarefa
+<span class="sql-keyword">SET</span> status = <span class="sql-string">'Arquivada'</span>
+<span class="sql-keyword">WHERE</span> status <span class="sql-keyword">IN</span> (<span class="sql-string">'Concluída'</span>, <span class="sql-string">'Cancelada'</span>);
+
+<span class="sql-keyword">UPDATE</span> pedido
+<span class="sql-keyword">SET</span> entregue = <span class="sql-keyword">TRUE</span>
+<span class="sql-keyword">WHERE</span> data_entrega &lt;= <span class="sql-keyword">CURRENT_DATE</span>;</div>
+  <table class="table-visual">
+    <tr><th>Operador</th><th>Linha é atualizada quando</th></tr>
+    <tr><td><code>A AND B</code></td><td>as <strong>duas</strong> condições são verdadeiras</td></tr>
+    <tr><td><code>A OR B</code></td><td><strong>pelo menos uma</strong> é verdadeira</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>PERIGO: UPDATE sem WHERE</h1>
+  <div class="alert alert-danger" style="font-size:1.1rem;text-align:center">Sem WHERE, <strong>todas</strong> as linhas da tabela são alteradas.</div>
+  <div class="comparison" style="margin-top:14px">
+    <div class="comparison-before"><h4>PERIGOSO</h4><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.9em"><span class="sql-comment">-- zera a carga de TODOS os cursos!</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = <span class="sql-number">0</span>;</div></div>
+    <div class="comparison-after"><h4>SEGURO</h4><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.9em"><span class="sql-comment">-- altera só o curso 1</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = <span class="sql-number">0</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">1</span>;</div></div>
+  </div>
+  <div class="alert alert-info">Às vezes o UPDATE em todas as linhas é <strong>desejado</strong> (ex.: reajuste geral), mas deve ser uma decisão consciente, nunca um esquecimento.</div>
+  <div class="alert alert-warning">O PostgreSQL <strong>não pergunta</strong> nada: o comando roda e responde "UPDATE 12". Esse número é quantas linhas foram afetadas: confira sempre.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 3, 6 e 7</span></div>
+  <h1>Leia o UPDATE</h1>
+  <div class="sv-task">Em uma <strong>loja de sapatos</strong>, a tabela <code>par</code> tem 80 linhas. Responda sobre cada comando.</div>
+  <div class="sv-2col">
+    <div><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">UPDATE</span> par
+<span class="sql-keyword">SET</span> estoque = estoque + <span class="sql-number">10</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">7</span>;
+
+<span class="sql-keyword">UPDATE</span> par
+<span class="sql-keyword">SET</span> desconto = <span class="sql-number">15</span>;</div></div>
+    <div class="sv-ents">
+      <div class="concept-card sv-qcard"><h3>O 1º comando faz o quê?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">Soma <strong>10</strong> ao estoque (valor antigo + 10) só do par de <strong>id 7</strong>. 1 linha afetada.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>E o 2º? Quantas linhas?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">Grava desconto = 15 em <strong>todos os 80 pares</strong>: falta o WHERE.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>Qual a regra de segurança?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">Nunca rode UPDATE sem WHERE, <strong>a menos que queira mesmo</strong> alterar a tabela inteira.</p></div><div class="sv-ph">?</div></div></div>
+    </div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o WHERE do 1º limita a uma linha; o 2º não tem WHERE e alcança as 80. A recomendação é conferir o alvo antes de executar.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>procure primeiro o <strong>WHERE</strong> de cada comando: ele diz quantas linhas serão atingidas.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>DELETE FROM - Excluindo Dados</h1>
-  <div class="code-block"><span class="sql-comment">-- Excluir um aluno específico</span>
-<span class="sql-keyword">DELETE FROM</span> aluno
-<span class="sql-keyword">WHERE</span> nome = 'Maria Oliveira';
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 11, 22 e 23</span></div>
+  <h1>Escreva o UPDATE</h1>
+  <div class="sv-task">Na tabela <code>quarto</code> de um <strong>hotel</strong> (id, numero, diaria NUMERIC, observacao):</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Mudar a <strong>diaria para 300</strong> e a observacao para <strong>'Reformado'</strong> do quarto de <strong>id 12</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">UPDATE</span> quarto
+<span class="sql-keyword">SET</span> diaria = <span class="sql-number">300</span>, observacao = <span class="sql-string">'Reformado'</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">12</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%"><strong>Apagar a observacao</strong> (gravar NULL) do quarto de id 12</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">UPDATE</span> quarto
+<span class="sql-keyword">SET</span> observacao = <span class="sql-keyword">NULL</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">12</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%"><strong>Aumentar a diaria em 25</strong> do quarto de id 3, usando o valor atual</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">UPDATE</span> quarto
+<span class="sql-keyword">SET</span> diaria = diaria + <span class="sql-number">25</span>
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">3</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>colunas se separam por vírgula no SET, NULL não leva aspas e o cálculo usa o valor antigo da própria coluna.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>monte sempre nesta ordem: <strong>UPDATE tabela</strong>, depois <strong>SET</strong>, por último o <strong>WHERE</strong>.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- ERRO! Não pode deletar curso com alunos vinculados</span>
-<span class="sql-keyword">DELETE FROM</span> curso
-<span class="sql-keyword">WHERE</span> id = 2;
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 16 e 27</span></div>
+  <h1>UPDATE com Condição</h1>
+  <div class="sv-task">Na tabela <code>produto</code> de um <strong>mercado</strong> (id, nome, preco, categoria_id, em_promocao BOOLEAN, validade DATE):</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:48%">Marcar <code>em_promocao = TRUE</code> dos produtos da <strong>categoria 5</strong> <strong>E</strong> com preço <strong>maior que 20</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">UPDATE</span> produto
+<span class="sql-keyword">SET</span> em_promocao = <span class="sql-keyword">TRUE</span>
+<span class="sql-keyword">WHERE</span> categoria_id = <span class="sql-number">5</span> <span class="sql-keyword">AND</span> preco &gt; <span class="sql-number">20</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:48%">Marcar <code>em_promocao = TRUE</code> dos produtos cuja <strong>validade ainda não chegou</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">UPDATE</span> produto
+<span class="sql-keyword">SET</span> em_promocao = <span class="sql-keyword">TRUE</span>
+<span class="sql-keyword">WHERE</span> validade &gt; <span class="sql-keyword">CURRENT_DATE</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o AND exige as duas condições; para comparar com hoje usamos CURRENT_DATE, sem aspas.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>escreva a condição em português ("categoria é 5 e preço é maior que 20") e traduza cada parte para uma comparação.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>UPDATE de Chave Estrangeira</h1>
+  <p>Mudar uma FK é um UPDATE como outro qualquer, mas o banco <strong>confere o novo valor</strong>:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-comment">-- passa o aluno 1 para o curso 2: curso 2 existe</span>
+<span class="sql-keyword">UPDATE</span> aluno <span class="sql-keyword">SET</span> curso_id = <span class="sql-number">2</span> <span class="sql-keyword">WHERE</span> id = <span class="sql-number">1</span>;
+
+<span class="sql-comment">-- tenta apontar para curso 999: não existe</span>
+<span class="sql-keyword">UPDATE</span> aluno <span class="sql-keyword">SET</span> curso_id = <span class="sql-number">999</span> <span class="sql-keyword">WHERE</span> id = <span class="sql-number">1</span>;
+<span class="sql-comment">-- ERROR: insert or update on table "aluno" violates</span>
+<span class="sql-comment">--        foreign key constraint "aluno_curso_id_fkey"</span></div>
+  <div class="alert alert-info">A FK vigia o <strong>INSERT</strong> e também o <strong>UPDATE</strong> da coluna: o novo valor precisa existir no pai.</div>
+  <div class="alert alert-warning">E se for o <strong>pai</strong> que muda o próprio id? Isso é o <strong>ON UPDATE</strong> do Dia 4: sem regra, o banco bloqueia se houver filhos apontando.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🗑️</div>
+  <span class="sec-kicker">DELETE</span>
+  <h1>DELETE FROM</h1>
+  <p>Removendo registros, sem apagar a tabela</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>DELETE FROM: Excluindo Dados</h1>
+  <p>Remove <strong>linhas inteiras</strong>. A estrutura da tabela continua intacta:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- um registro específico</span>
+<span class="sql-keyword">DELETE FROM</span> pedido
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">10</span>;
+
+<span class="sql-comment">-- vários, por condição</span>
+<span class="sql-keyword">DELETE FROM</span> tarefa
+<span class="sql-keyword">WHERE</span> status = <span class="sql-string">'Cancelado'</span>
+   <span class="sql-keyword">OR</span> data_criacao &lt; <span class="sql-string">'<span class="sql-number">2023</span>-01-01'</span>;</div>
+  <div class="alert alert-info">Não existe lista de colunas: o DELETE sempre remove a <strong>linha toda</strong>. Para limpar só um campo, use <code>UPDATE ... SET campo = NULL</code>.</div>
+  <div class="alert alert-danger">Sem WHERE, <code>DELETE FROM tarefa;</code> apaga <strong>todas</strong> as linhas.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Condições no DELETE</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- vários valores de uma coluna: IN</span>
+<span class="sql-keyword">DELETE FROM</span> sistema_log
+<span class="sql-keyword">WHERE</span> nivel_log <span class="sql-keyword">IN</span> (<span class="sql-string">'INFO'</span>, <span class="sql-string">'DEBUG'</span>);
+
+<span class="sql-comment">-- linhas com coluna vazia: IS NULL (nunca "= NULL")</span>
+<span class="sql-keyword">DELETE FROM</span> sessao
+<span class="sql-keyword">WHERE</span> usuario_id <span class="sql-keyword">IS NULL</span>;
+
+<span class="sql-comment">-- combinando condições</span>
+<span class="sql-keyword">DELETE FROM</span> carrinho
+<span class="sql-keyword">WHERE</span> criado_em &lt; <span class="sql-string">'<span class="sql-number">2024</span>-01-01'</span> <span class="sql-keyword">AND</span> finalizado = <span class="sql-keyword">FALSE</span>;</div>
+  <div class="alert alert-warning"><code>WHERE campo = NULL</code> <strong>nunca</strong> encontra nada: NULL não é um valor, é a ausência dele. Use <strong>IS NULL</strong> ou <strong>IS NOT NULL</strong>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>DELETE, TRUNCATE ou DROP?</h1>
+  <table class="table-visual">
+    <tr><th>Comando</th><th>O que remove</th><th>A tabela?</th></tr>
+    <tr><td><code>DELETE FROM carrinho WHERE ...;</code></td><td>só as linhas que casam com o WHERE</td><td>continua</td></tr>
+    <tr><td><code>DELETE FROM carrinho;</code></td><td><strong>todas</strong> as linhas</td><td>continua, vazia</td></tr>
+    <tr><td><code>TRUNCATE TABLE carrinho;</code></td><td>todas as linhas, mais rápido</td><td>continua, vazia</td></tr>
+    <tr><td><code>DROP TABLE carrinho;</code></td><td>linhas <strong>e</strong> estrutura</td><td><strong>deixa de existir</strong></td></tr>
+  </table>
+  <div class="alert alert-info">Para esvaziar a tabela <strong>sem excluí-la</strong>, use <code>DELETE FROM carrinho;</code> (DML) ou TRUNCATE. DROP é DDL: leva a estrutura junto.</div>
+  <div class="alert alert-warning">Hoje trabalhamos com o DELETE. O TRUNCATE aparece só como curiosidade: ele ignora o WHERE e exige cuidado com FKs.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>DELETE e Chave Estrangeira</h1>
+  <p>Apagar um <strong>pai</strong> que ainda tem <strong>filhos</strong> é bloqueado (a regra padrão, NO ACTION):</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-comment">-- curso 2 tem alunos: ERRO</span>
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = <span class="sql-number">2</span>;
 <span class="sql-comment">-- ERROR: update or delete on table "curso" violates</span>
-<span class="sql-comment">-- foreign key constraint "fk_discente_curso"</span></div>
-  <div class="alert alert-danger" style="margin-top:15px">
-    O erro se refere à exclusão na tabela "curso", pois viola a restrição de chave estrangeira "fk_discente_curso" na tabela "aluno". <strong>Primeiro</strong> delete os alunos do curso, <strong>depois</strong> delete o curso.
+<span class="sql-comment">--        foreign key constraint "aluno_curso_id_fkey" on table "aluno"</span></div>
+  <div class="flow-steps">
+    <div class="flow-step"><h4>1º apague os filhos</h4><p>DELETE FROM aluno WHERE curso_id = 2</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>2º apague o pai</h4><p>DELETE FROM curso WHERE id = 2</p></div>
+  </div>
+  <div class="alert alert-info">Na criação, o pai vem primeiro; na exclusão, o <strong>filho</strong> vem primeiro. Com <strong>ON DELETE CASCADE</strong> (Dia 4) o banco apagaria os filhos sozinho.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 9 e 12</span></div>
+  <h1>Escreva o DELETE</h1>
+  <div class="sv-task">Na tabela <code>reserva</code> de uma <strong>pousada</strong> (id, hospede, data_entrada):</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Apagar a reserva de <strong>id 41</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">DELETE FROM</span> reserva
+<span class="sql-keyword">WHERE</span> id = <span class="sql-number">41</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%"><strong>Esvaziar</strong> a tabela reserva, mantendo a estrutura</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">DELETE FROM</span> reserva;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o primeiro tem WHERE e atinge uma linha; o segundo não tem e remove todas, mas a tabela continua existindo.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>não existe lista de colunas no DELETE: é <strong>DELETE FROM tabela</strong> e, se precisar filtrar, o WHERE.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>PERIGO: UPDATE/DELETE sem WHERE</h1>
-  <div class="alert alert-danger" style="font-size:1.2rem; text-align:center; padding:30px">
-    <strong>NUNCA</strong> execute UPDATE ou DELETE sem WHERE!
-  </div>
-  <div class="comparison" style="margin-top:20px">
-    <div class="comparison-before">
-      <h4>PERIGOSO</h4>
-      <div class="code-block" style="font-size:0.85rem"><span class="sql-comment">-- Atualiza TODOS os cursos!</span>
-<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = 0;
-
-<span class="sql-comment">-- Deleta TODOS os alunos!</span>
-<span class="sql-keyword">DELETE FROM</span> aluno;</div>
-    </div>
-    <div class="comparison-after">
-      <h4>SEGURO</h4>
-      <div class="code-block" style="font-size:0.85rem"><span class="sql-comment">-- Atualiza apenas o curso com id 1</span>
-<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = 0
-<span class="sql-keyword">WHERE</span> id = 1;
-
-<span class="sql-comment">-- Deleta apenas o aluno com id 3</span>
-<span class="sql-keyword">DELETE FROM</span> aluno
-<span class="sql-keyword">WHERE</span> id = 3;</div>
-    </div>
-  </div>
-  <div class="alert alert-warning" style="margin-top:15px">
-    Dica: sempre faça um <strong>SELECT</strong> com o mesmo WHERE antes, para ver o que será afetado!
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 17, 24 e 28</span></div>
+  <h1>DELETE com Condição</h1>
+  <div class="sv-task">Na tabela <code>ingresso</code> de uma <strong>feira de livros</strong> (id, tipo, valor, comprador_id, emitido_em DATE):</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Apagar os ingressos de tipo <strong>'Cortesia'</strong> <strong>OU</strong> emitidos <strong>antes de '2024-01-01'</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">DELETE FROM</span> ingresso
+<span class="sql-keyword">WHERE</span> tipo = <span class="sql-string">'Cortesia'</span>
+   <span class="sql-keyword">OR</span> emitido_em &lt; <span class="sql-string">'<span class="sql-number">2024</span>-01-01'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Apagar os ingressos de tipo <strong>'Meia'</strong> ou <strong>'Estudante'</strong>, usando <strong>IN</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">DELETE FROM</span> ingresso
+<span class="sql-keyword">WHERE</span> tipo <span class="sql-keyword">IN</span> (<span class="sql-string">'Meia'</span>, <span class="sql-string">'Estudante'</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Apagar os ingressos <strong>sem comprador</strong> (comprador_id vazio)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">DELETE FROM</span> ingresso
+<span class="sql-keyword">WHERE</span> comprador_id <span class="sql-keyword">IS NULL</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>OR junta condições alternativas, IN lista vários valores da mesma coluna e IS NULL é o único jeito de achar campo vazio.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>uma condição de cada vez: escreva em português e traduza. "Vazio" nunca é <code>= NULL</code>.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-</section>
-
-
-<!-- Pare e Pense: UPDATE/DELETE -->
-<section class="slide">
-  <h1>Pare e Pense: UPDATE/DELETE</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Qual o erro em cada comando abaixo?</strong>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:6px; margin-top:12px">
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent)">
-      <strong>1.</strong> <code>UPDATE aluno SET curso_id = 5;</code>
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
-      <strong style="color:#ff5555">Falta o WHERE!</strong> <span style="color:var(--text-secondary)">— Vai alterar TODOS os alunos para o curso 5</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent)">
-      <strong>2.</strong> <code>DELETE FROM curso WHERE id = 1;</code> <span style="font-size:0.8rem">(curso tem alunos vinculados)</span>
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
-      <strong style="color:#ff5555">Erro de FK!</strong> <span style="color:var(--text-secondary)">— Primeiro delete os alunos do curso, depois delete o curso</span>
-    </div>
-    <div class="fragment" style="padding:10px 16px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent)">
-      <strong>3.</strong> <code>UPDATE docente SET titulacao = 'PhD' WHERE nome = 'Alice';</code>
-    </div>
-    <div class="fragment" style="padding:8px 16px 8px 32px; font-size:0.9rem; margin-bottom:6px">
-      <strong style="color:#50fa7b">Correto!</strong> <span style="color:var(--text-secondary)">— Tem WHERE e os valores são válidos</span>
-    </div>
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 8, 13 e 25</span></div>
+  <h1>Funciona ou Dá Erro?</h1>
+  <div class="sv-task">Em uma <strong>escola de idiomas</strong>, <code>matricula.turma_id</code> referencia <code>turma(id)</code>. A turma 5 <strong>tem</strong> matrículas; a turma 6 <strong>não tem</strong>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando</th><th>Resultado</th></tr>
+    <tr><td style="width:50%"><code>DELETE FROM turma WHERE id = 5;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Erro de FK</span> ainda há matrículas apontando para a turma 5.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:50%"><code>DELETE FROM turma WHERE id = 6;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Funciona</span> nenhuma matrícula depende da turma 6.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:50%"><code>DELETE FROM matricula WHERE turma_id = 5;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Funciona</span> apagar filhos é sempre permitido.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:50%"><code>DELETE ROW FROM turma WHERE id = 6;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Erro de sintaxe</span> não existe ROW: é <code>DELETE FROM turma ...</code>.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>a FK protege o pai que tem filhos (regra NO ACTION); apagar o filho ou um pai sem filhos é livre. O DELETE não tem palavra ROW nem lista de colunas.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>antes de rodar, pergunte: existe alguma linha em <strong>outra tabela</strong> apontando para o registro que vou apagar?</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>Missão Prática: Povoamento</h1>
-  <p>Vamos preencher nosso banco <strong>universidade</strong> para usarmos nas próximas aulas!</p>
-  <div class="concept-grid">
-    <div class="concept-card">
-      <div class="card-icon">1️⃣</div>
-      <h3>Estrutura Base</h3>
-      <p>Use `INSERT` únicos para 2 docentes. Depois, use um <strong>`INSERT` múltiplo</strong> para adicionar 3 cursos de uma vez vinculados a eles.</p>
-    </div>
-    <div class="concept-card">
-      <div class="card-icon">2️⃣</div>
-      <h3>Alunos e Ajustes</h3>
-      <p>Insira 5 alunos. Em seguida, a faculdade mudou de ideia: use `UPDATE` para mudar a carga de <strong>todos</strong> os cursos para 4200.</p>
-    </div>
-    <div class="concept-card">
-      <div class="card-icon">3️⃣</div>
-      <h3>Teste de Segurança</h3>
-      <p>Tente usar `DELETE` num curso que possui alunos para ver o erro de FK. Então, crie e remova um aluno "teste".</p>
-    </div>
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🛡️</div>
+  <span class="sec-kicker">Segurança</span>
+  <h1>Boas Práticas</h1>
+  <p>Como não estragar os dados</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Antes de Mexer nos Dados</h1>
+  <p>UPDATE e DELETE são difíceis de desfazer. Faça sempre um <strong>ensaio</strong>:</p>
+  <div class="flow-steps">
+    <div class="flow-step"><h4>1. SELECT</h4><p>com o mesmo WHERE</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>2. Conferir</h4><p>são as linhas esperadas?</p></div>
+    <span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>3. Executar</h4><p>troque pelo UPDATE ou DELETE</p></div>
   </div>
-  <div class="alert alert-success" style="margin-top:10px">
-    Esses mesmos dados serão a base das nossas consultas com <strong>SELECT e JOINs</strong> nos Dias 6 e 7!
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.9em"><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> curso_id = <span class="sql-number">4</span>;      <span class="sql-comment">-- ensaio: quais linhas?</span>
+<span class="sql-keyword">DELETE FROM</span> aluno <span class="sql-keyword">WHERE</span> curso_id = <span class="sql-number">4</span>;        <span class="sql-comment">-- só depois executa</span></div>
+  <div class="alert alert-info">Em produção há mais camadas: uma <strong>transação</strong> (<code>BEGIN; ... ROLLBACK;</code> desfaz, <code>COMMIT;</code> confirma) e o <strong>backup</strong>. Vamos vê-las no futuro; por hoje, o SELECT antes já evita a maioria dos acidentes.</div>
+  <div class="alert alert-warning">Depois do comando, leia o aviso: <code>UPDATE 1</code> ou <code>DELETE 1</code> mostra quantas linhas foram afetadas. Se esperava 1 e vieram 80, algo está errado.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 2 e 15</span></div>
+  <h1>Verdadeiro ou Falso?</h1>
+  <div class="sv-task">Julgue cada afirmação sobre <strong>INSERT, UPDATE e DELETE</strong>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Afirmação</th><th>Resposta</th></tr>
+    <tr><td style="width:56%">No INSERT, podemos <strong>omitir</strong> uma coluna SERIAL.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Verdadeiro</span> o banco gera o valor.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%">Valores de texto vão entre <strong>aspas duplas</strong>.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> aspas simples; as duplas são para nomes.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%">Para gravar um valor vazio, escrevemos <code>'NULL'</code> entre aspas.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> NULL é palavra reservada, sem aspas.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%">Decimais usam <strong>vírgula</strong>: <code>12,50</code>.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> usa-se <strong>ponto</strong>: <code>12.50</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%"><code>DELETE FROM tabela;</code> (sem WHERE) apaga todas as linhas e <strong>mantém</strong> a tabela.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Verdadeiro</span> só o DROP elimina a estrutura.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%"><code>WHERE campo = NULL</code> encontra as linhas com campo vazio.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> o correto é <code>IS NULL</code>.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>quase tudo é regra de escrita: aspas simples, NULL e ponto decimal. E a diferença entre apagar linhas (DELETE) e apagar a tabela (DROP).</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>releia os blocos "Como Escrever os Valores" e "DELETE, TRUNCATE ou DROP?" antes de responder.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 15 — Resumo -->
-<section class="slide slide-title">
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🚀</div>
+  <span class="sec-kicker">Missão</span>
+  <h1>Povoando a Universidade</h1>
+  <p>Dados que usaremos nos próximos dias</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Missão, Passo 1: Docentes e Cursos</h1>
+  <p>No pgAdmin, comece com as tabelas <strong>vazias</strong>. Se sobraram dados do Dia 4, esvazie primeiro:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em">TRUNCATE docente, curso, aluno RESTART IDENTITY CASCADE;   <span class="sql-comment">-- só se precisar recomeçar</span></div>
+  <p>Agora os <strong>pais</strong> (docente) e depois os cursos, em INSERT múltiplo:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.8em"><span class="sql-keyword">INSERT INTO</span> docente (nome, titulacao) <span class="sql-keyword">VALUES</span>
+  (<span class="sql-string">'Carlos Silva'</span>, <span class="sql-string">'Doutor'</span>),
+  (<span class="sql-string">'Alice Souza'</span>,  <span class="sql-string">'Mestre'</span>),
+  (<span class="sql-string">'Marina Alves'</span>, <span class="sql-string">'Doutora'</span>);
+
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria, docente_id) <span class="sql-keyword">VALUES</span>
+  (<span class="sql-string">'Engenharia de Software'</span>, <span class="sql-number">3600</span>, <span class="sql-number">1</span>),
+  (<span class="sql-string">'Ciência da Computação'</span>,  <span class="sql-number">4000</span>, <span class="sql-number">1</span>),
+  (<span class="sql-string">'Sistemas de Informação'</span>, <span class="sql-number">3200</span>, <span class="sql-number">2</span>),
+  (<span class="sql-string">'Análise de Dados'</span>,       <span class="sql-number">2400</span>, <span class="sql-keyword">NULL</span>);</div>
+  <div class="alert alert-info">O curso "Análise de Dados" ficou <strong>sem docente</strong> (NULL): vamos precisar disso nas consultas.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Passo 2: Alunos</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span>
+  (<span class="sql-string">'João Pereira'</span>,   <span class="sql-number">1</span>),
+  (<span class="sql-string">'Maria Oliveira'</span>, <span class="sql-number">2</span>),
+  (<span class="sql-string">'Alice Costa'</span>,    <span class="sql-number">1</span>),
+  (<span class="sql-string">'Pedro Santos'</span>,   <span class="sql-number">2</span>),
+  (<span class="sql-string">'Julia Lima'</span>,     <span class="sql-number">3</span>),
+  (<span class="sql-string">'Lucas Rocha'</span>,    <span class="sql-number">3</span>),
+  (<span class="sql-string">'Camila Dias'</span>,    <span class="sql-number">1</span>),
+  (<span class="sql-string">'Rafael Nunes'</span>,   <span class="sql-number">4</span>);</div>
+  <div class="alert alert-warning">Teste a FK: tente <code>INSERT INTO aluno (nome, curso_id) VALUES ('Fantasma', 99);</code>. Leia o erro: qual constraint reclamou e com qual valor?</div>
+  <div class="alert alert-info">Confira o que foi gravado com <code>SELECT * FROM aluno;</code>. Amanhã é exatamente isso que vamos aprender a fazer bem.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Passo 3: Ajustes com UPDATE</h1>
+  <p>A faculdade mudou de ideia. Faça os ajustes <strong>com WHERE</strong> e leia o "UPDATE n":</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-comment">-- 1) a carga de Análise de Dados passou para 2800</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> carga_horaria = <span class="sql-number">2800</span> <span class="sql-keyword">WHERE</span> id = <span class="sql-number">4</span>;
+
+<span class="sql-comment">-- 2) o curso 2 passou para a docente Marina (id 3)</span>
+<span class="sql-keyword">UPDATE</span> curso <span class="sql-keyword">SET</span> docente_id = <span class="sql-number">3</span> <span class="sql-keyword">WHERE</span> id = <span class="sql-number">2</span>;
+
+<span class="sql-comment">-- 3) Rafael foi transferido para Sistemas de Informação</span>
+<span class="sql-keyword">UPDATE</span> aluno <span class="sql-keyword">SET</span> curso_id = <span class="sql-number">3</span> <span class="sql-keyword">WHERE</span> nome = <span class="sql-string">'Rafael Nunes'</span>;</div>
+  <div class="alert alert-info">Para praticar: faça um <strong>SELECT</strong> com o mesmo WHERE antes de cada UPDATE, como vimos nas boas práticas.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Passo 4: Testando o DELETE</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.8em"><span class="sql-comment">-- 1) cria e remove um aluno de teste</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span> (<span class="sql-string">'Aluno Teste'</span>, <span class="sql-number">1</span>);
+<span class="sql-keyword">DELETE FROM</span> aluno <span class="sql-keyword">WHERE</span> nome = <span class="sql-string">'Aluno Teste'</span>;
+
+<span class="sql-comment">-- 2) o curso 1 tem alunos: o que acontece?</span>
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = <span class="sql-number">1</span>;
+
+<span class="sql-comment">-- 3) na ordem certa: filhos primeiro, com um curso de teste</span>
+<span class="sql-keyword">INSERT INTO</span> curso (nome, carga_horaria) <span class="sql-keyword">VALUES</span> (<span class="sql-string">'Curso Teste'</span>, <span class="sql-number">100</span>);   <span class="sql-comment">-- vira id 5</span>
+<span class="sql-keyword">INSERT INTO</span> aluno (nome, curso_id) <span class="sql-keyword">VALUES</span> (<span class="sql-string">'Aluno Teste'</span>, <span class="sql-number">5</span>);
+<span class="sql-keyword">DELETE FROM</span> aluno <span class="sql-keyword">WHERE</span> curso_id = <span class="sql-number">5</span>;
+<span class="sql-keyword">DELETE FROM</span> curso <span class="sql-keyword">WHERE</span> id = <span class="sql-number">5</span>;</div>
+  <div class="alert alert-warning">O passo 2 deve dar <strong>erro de FK</strong>. Se o curso 1 foi apagado sem erro, volte ao Dia 4: a FK pode estar com ON DELETE CASCADE.</div>
+  <div class="alert alert-success">Ao final, os dados da universidade continuam completos (3 docentes, 4 cursos, 8 alunos) para as consultas de amanhã.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 30</span></div>
+  <h1>Dois Comandos em Sequência</h1>
+  <div class="sv-task">Em uma <strong>gravadora</strong>: <code>artista(id SERIAL, nome)</code> e <code>disco(id SERIAL, titulo, artista_id REFERENCES artista(id))</code>, ambas vazias.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:42%">1º: cadastrar o artista <strong>'Elis Regina'</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">INSERT INTO</span> artista (nome)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'Elis Regina'</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:42%">2º: supondo que ela virou o <strong>id 1</strong>, cadastrar os discos <strong>'Falso Brilhante'</strong> e <strong>'Elis & Tom'</strong> em <strong>um só</strong> comando</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">INSERT INTO</span> disco (titulo, artista_id) <span class="sql-keyword">VALUES</span>
+  (<span class="sql-string">'Falso Brilhante'</span>, <span class="sql-number">1</span>),
+  (<span class="sql-string">'Elis &amp; Tom'</span>, <span class="sql-number">1</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o pai vem antes do filho; o filho usa o id que o SERIAL gerou, e o INSERT múltiplo grava os dois discos de uma vez.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pense na ordem: quem precisa existir primeiro? Depois use <strong>VALUES</strong> com uma linha entre parênteses para cada disco.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
   <h1>Resumo do Dia 5</h1>
-  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
-    <ul>
-      <li><strong>DML:</strong> Comandos para manipular dados (inserir, atualizar, excluir).</li>
-      <li><strong>INSERT:</strong> Adiciona novos registros nas tabelas; o SERIAL preenche IDs sozinho.</li>
-      <li><strong>UPDATE:</strong> Muda valores existentes. <strong>NUNCA use sem WHERE.</strong></li>
-      <li><strong>DELETE:</strong> Remove registros existentes. <strong>NUNCA use sem WHERE.</strong></li>
-    </ul>
-  </div>
-  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Recuperando dados com SELECT, WHERE, ORDER BY e LIMIT! 🔍</p>
+  <ul>
+    <li><strong>DML</strong> mexe nos <strong>dados</strong> (INSERT, UPDATE, DELETE); o DDL mexe na estrutura.</li>
+    <li><strong>INSERT:</strong> colunas e valores na mesma ordem; texto entre aspas simples; SERIAL e DEFAULT podem ser omitidos; vários registros em um comando.</li>
+    <li><strong>Ordem com FK:</strong> insere-se o pai antes do filho; apaga-se o filho antes do pai.</li>
+    <li><strong>UPDATE:</strong> SET diz o que muda, WHERE diz em quais linhas; aceita cálculo (<code>saldo + 100</code>) e NULL.</li>
+    <li><strong>DELETE:</strong> remove linhas inteiras, a tabela continua; DROP é que remove a tabela.</li>
+    <li><strong>Segurança:</strong> nunca esqueça o WHERE; faça um SELECT com a mesma condição antes de executar.</li>
+  </ul>
+  <div class="alert alert-info"><strong>Amanhã:</strong> com a universidade povoada, aprendemos a <strong>consultar</strong> os dados: <strong>SELECT</strong>, WHERE, ORDER BY, LIMIT, LIKE e IN.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Pratique no Sistema: Lista do Dia 5</h1>
+  <p class="muted" style="margin:4px 0">As 30 questões da lista online usam o que vimos hoje. Os "Sua vez" são <strong>treinos</strong>; a lista é a avaliação.</p>
+  <table class="table-visual" style="font-size:0.78em">
+    <tr><th>Questões</th><th>Assunto</th><th>Onde praticamos hoje</th></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q1</span></td><td>DDL ou DML</td><td class="where">Slides 5 e 6</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q2</span> <span class="sv-q">Q15</span></td><td>Regras de escrita e V/F</td><td class="where">Slides 10 e 38</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q4</span> <span class="sv-q">Q14</span></td><td>INSERT simples e colunas omitidas</td><td class="where">Slides 8, 9 e 12</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q5</span> <span class="sv-q">Q20</span></td><td>INSERT múltiplo e ordem das colunas</td><td class="where">Slides 11 e 13</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q10</span> <span class="sv-q">Q18</span></td><td>Aspas e sintaxe do INSERT</td><td class="where">Slides 10 e 14</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q19</span> <span class="sv-q">Q21</span></td><td>Ordem de inserção e erros</td><td class="where">Slides 16, 17 e 18</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q3</span> <span class="sv-q">Q6</span> <span class="sv-q">Q7</span></td><td>Ler e escrever UPDATE, o perigo sem WHERE</td><td class="where">Slides 20, 23 e 24</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q11</span> <span class="sv-q">Q22</span> <span class="sv-q">Q23</span></td><td>UPDATE com várias colunas, NULL e cálculo</td><td class="where">Slides 21 e 25</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q16</span> <span class="sv-q">Q27</span> <span class="sv-q">Q29</span></td><td>UPDATE com condição e de FK</td><td class="where">Slides 22, 26 e 27</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q9</span> <span class="sv-q">Q12</span></td><td>DELETE simples e esvaziar a tabela</td><td class="where">Slides 29, 31 e 33</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q17</span> <span class="sv-q">Q24</span> <span class="sv-q">Q28</span></td><td>DELETE com OR, IN e IS NULL</td><td class="where">Slides 30 e 34</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q8</span> <span class="sv-q">Q13</span> <span class="sv-q">Q25</span></td><td>DELETE e FK; erro de sintaxe</td><td class="where">Slides 32 e 35</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q26</span></td><td>Boas práticas antes de mexer nos dados</td><td class="where">Slides 37</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q30</span></td><td>Sequência de comandos com FK</td><td class="where">Slides 11, 16 e 44</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>

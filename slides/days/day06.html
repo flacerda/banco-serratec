@@ -1,258 +1,707 @@
-<!-- DIA 6 - DQL: Consultas e Junção de Tabelas -->
+<!-- DIA 6 - DQL: Consultas e Funções -->
 
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 6</div>
   <h1>DQL: Consultas e Funções</h1>
-  <h2>SELECT, WHERE, LIKE, ORDER BY, LIMIT, Funções (Texto, Data, Números)</h2>
+  <h2>SELECT, WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN e funções</h2>
 </section>
 
-<!-- SLIDE 2 — Ponte com o Dia 5 -->
-<section class="slide">
-  <h1>Inserimos os Dados. Agora Vamos Consultá-los.</h1>
-  <p>No Dia 5 populamos o banco com INSERT, UPDATE e DELETE. Agora vamos <strong>recuperar</strong> esses dados de formas diferentes:</p>
+<section class="slide compact">
+  <h1>Roteiro do Dia 6</h1>
+  <p>Com a universidade povoada, aprendemos a <strong>perguntar</strong> ao banco. Este dia se divide em duas partes:</p>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Quarta (16/12)</h3>
+      <ol>
+        <li><strong>SELECT</strong>, <code>*</code> e colunas; apelidos com <strong>AS</strong></li>
+        <li><strong>WHERE</strong> e operadores de comparação</li>
+        <li><strong>AND, OR</strong> e o papel dos parênteses</li>
+      </ol>
+    </div>
+    <div class="column">
+      <h3>Quinta (17/12)</h3>
+      <ol start="4">
+        <li><strong>NULL</strong>, <strong>LIKE</strong> e <strong>ILIKE</strong></li>
+        <li><strong>ORDER BY, LIMIT, OFFSET, DISTINCT</strong></li>
+        <li><strong>IN</strong> e <strong>BETWEEN</strong></li>
+        <li><strong>Funções</strong> de texto e número; ordem das cláusulas</li>
+        <li><strong>Missão</strong>: detetive de dados</li>
+      </ol>
+    </div>
+  </div>
+  <div class="alert alert-info">Depois de cada bloco há um <strong>Sua vez</strong>, com a resposta no próprio slide, a cada clique.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔍</div>
+  <span class="sec-kicker">DQL</span>
+  <h1>SELECT: Consultando Dados</h1>
+  <p>Fazendo perguntas ao banco</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Os Dados Estão Lá. E Agora?</h1>
+  <p>Ontem povoamos o banco universidade. Hoje usamos o <strong>SELECT</strong> para enxergar o que há nele:</p>
   <div class="flow-steps" style="flex-wrap:wrap">
-    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
-      <h4>DDL ✓</h4>
-      <p>Estrutura criada</p>
-    </div>
+    <div class="flow-step" style="border-color:var(--accent-secondary);opacity:0.6"><h4>DDL ✓</h4><p>criar a estrutura</p></div>
     <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
-      <h4>DML ✓</h4>
-      <p>Dados inseridos</p>
-    </div>
+    <div class="flow-step" style="border-color:var(--accent-secondary);opacity:0.6"><h4>DML ✓</h4><p>inserir, alterar, apagar</p></div>
     <span class="flow-arrow">&#8594;</span>
-    <div class="flow-step" style="border-color:var(--accent)">
-      <h4>DQL ← Hoje</h4>
-      <p>SELECT com filtros, ordenação e buscas</p>
-    </div>
+    <div class="flow-step" style="border-color:var(--accent)"><h4>DQL ← Hoje</h4><p>consultar os dados</p></div>
   </div>
-  <div class="alert alert-info" style="margin-top:15px">
-    Hoje aprendemos a <strong>filtrar</strong>, <strong>ordenar</strong> e <strong>paginar</strong> resultados dentro de uma única tabela. No Dia 7, combinamos múltiplas tabelas com JOINs.
-  </div>
+  <div class="alert alert-info"><strong>DQL</strong> (Data Query Language) tem um comando principal: o <strong>SELECT</strong>. Ele só <strong>lê</strong>: não altera nada na tabela.</div>
+  <div class="alert alert-success">Por isso o SELECT é seguro para experimentar, e é o comando que mais usaremos no resto do curso.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>Comando DQL: SELECT</h1>
-  <p>O comando DQL é usado para <strong>consultar dados</strong> em um banco de dados. Ele permite recuperar informações específicas de uma ou várias tabelas.</p>
-  <div class="code-block"><span class="sql-comment">-- Selecionar TODAS as colunas de uma tabela</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso;
+<section class="slide compact">
+  <h1>SELECT: A Estrutura Básica</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">SELECT</span> colunas
+<span class="sql-keyword">FROM</span>   tabela;</div>
+  <p>Duas perguntas: <strong>o que</strong> quero ver (SELECT) e <strong>de onde</strong> (FROM).</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- todas as colunas</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente;
 
-<span class="sql-comment">-- Selecionar colunas específicas</span>
-<span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso;</div>
-  <div class="alert alert-info" style="margin-top:15px">
-    <strong>SELECT *</strong> traz todas as colunas. Na prática, prefira listar as colunas que precisa — é mais eficiente!
-  </div>
+<span class="sql-comment">-- só as colunas que importam</span>
+<span class="sql-keyword">SELECT</span> nome, titulacao <span class="sql-keyword">FROM</span> docente;</div>
+  <p>Resultado do segundo comando:</p>
+  <table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>nome</th><th>titulacao</th></tr><tr><td>Carlos Silva</td><td>Doutor</td></tr><tr><td>Alice Souza</td><td>Mestre</td></tr><tr><td>Marina Alves</td><td>Doutora</td></tr></table>
+  <div class="alert alert-info">O <code>*</code> significa "todas as colunas". Ótimo para explorar; em sistemas reais, prefira <strong>listar as colunas</strong>: o código fica mais claro e não traz dado que ninguém pediu.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>Apelidos (Alias) com AS</h1>
-  <p>Podemos renomear as colunas no resultado da consulta usando a palavra-chave <strong>AS</strong>. Isso não altera a tabela no banco, apenas a forma como o dado é exibido no relatório.</p>
-  <div class="code-block"><span class="sql-comment">-- Renomeando a coluna 'nome' para 'nome_do_curso'</span>
-<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">AS</span> nome_do_curso <span class="sql-keyword">FROM</span> curso;
-
-<span class="sql-comment">-- Podemos omitir o AS, mas usá-lo é uma boa prática</span>
-<span class="sql-keyword">SELECT</span> carga_horaria horas <span class="sql-keyword">FROM</span> curso;
-
-<span class="sql-comment">-- Se o alias tiver espaços, use aspas duplas</span>
-<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">AS</span> "Nome Completo" <span class="sql-keyword">FROM</span> aluno;</div>
-  <div class="alert alert-success" style="margin-top:15px">
-    O <strong>Alias</strong> é muito útil quando usamos funções matemáticas ou de texto, para dar um nome legível à coluna gerada!
-  </div>
+<section class="slide compact">
+  <h1>Apelidos de Colunas com AS</h1>
+  <p>O <strong>AS</strong> renomeia a coluna <strong>só na saída</strong>, sem alterar a tabela:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">AS</span> nome_completo,
+       carga_horaria <span class="sql-keyword">AS</span> horas
+<span class="sql-keyword">FROM</span> curso;</div><table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>nome_completo</th><th>horas</th></tr><tr><td>Engenharia de Software</td><td>3600</td></tr><tr><td>Ciência da Computação</td><td>4000</td></tr><tr><td>...</td><td>...</td></tr></table>
+  <ul>
+    <li>O apelido serve para <strong>relatórios legíveis</strong> e para nomear colunas calculadas (veremos adiante)</li>
+    <li>Apelido com espaço ou acento pede <strong>aspas duplas</strong>: <code>AS "Carga horária"</code></li>
+  </ul>
+  <div class="alert alert-warning">O apelido existe só naquela consulta. A coluna continua se chamando <code>nome</code> na tabela.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>Filtros e Ordenação</h1>
-  <div class="code-block"><span class="sql-comment">-- Filtrar alunos de um curso específico</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> curso_id = 1;
-
-<span class="sql-comment">-- Ordenar docentes por nome</span>
-<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">ASC</span>;
-
-<span class="sql-comment">-- Cursos com carga horária acima de 3000</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> carga_horaria > 3000;</div>
-  <h3 style="margin-top:20px">Operadores de Comparação</h3>
-  <table class="table-visual">
-    <tr><th>Operador</th><th>Significado</th><th>Exemplo</th></tr>
-    <tr><td>=</td><td>Igual</td><td>WHERE curso_id = 1</td></tr>
-    <tr><td>!= ou &lt;&gt;</td><td>Diferente</td><td>WHERE titulacao != 'Mestre'</td></tr>
-    <tr><td>&gt; , &lt;</td><td>Maior / Menor</td><td>WHERE carga_horaria > 3000</td></tr>
-    <tr><td>&gt;= , &lt;=</td><td>Maior ou igual / Menor ou igual</td><td>WHERE carga_horaria >= 3600</td></tr>
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 3 e 4</span></div>
+  <h1>Escreva o SELECT</h1>
+  <div class="sv-task">Em um <strong>streaming</strong>, a tabela é <code>filme (id, titulo, ano, duracao, genero, nota)</code>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:46%">Mostrar apenas <strong>titulo</strong> e <strong>nota</strong> de todos os filmes</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> titulo, nota
+<span class="sql-keyword">FROM</span> filme;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:46%">Mostrar o <strong>titulo</strong>, com a coluna aparecendo como <strong>nome_do_filme</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> titulo <span class="sql-keyword">AS</span> nome_do_filme
+<span class="sql-keyword">FROM</span> filme;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:46%">Mostrar <strong>todas</strong> as colunas, para explorar a tabela</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> filme;</div></div><div class="sv-ph">?</div></div></td></tr>
   </table>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<section class="slide">
-  <h1>AND, OR, NOT, IS NULL</h1>
-  <div class="code-block"><span class="sql-comment">-- AND: ambas condições verdadeiras</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso
-<span class="sql-keyword">WHERE</span> carga_horaria > 3000 <span class="sql-keyword">AND</span> docente_id <span class="sql-keyword">IS NOT NULL</span>;
-
-<span class="sql-comment">-- OR: pelo menos uma condição verdadeira</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
-<span class="sql-keyword">WHERE</span> curso_id = 1 <span class="sql-keyword">OR</span> curso_id = 2;
-
-<span class="sql-comment">-- NOT: inverte a condição</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE NOT</span> titulacao = 'Mestre';
-
-<span class="sql-comment">-- IS NULL: verifica valores nulos</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NULL</span>;
-
-<span class="sql-comment">-- IS NOT NULL: verifica valores preenchidos</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NOT NULL</span>;</div>
-  <div class="alert alert-danger" style="margin-top:10px">
-    <strong>ERRADO:</strong> WHERE docente_id = NULL<br>
-    <strong>CERTO:</strong> WHERE docente_id IS NULL
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>SELECT escolhe as colunas e FROM escolhe a tabela; o AS só renomeia na saída; o asterisco traz tudo.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>monte de trás para frente: primeiro <strong>de qual tabela</strong> (FROM), depois <strong>o que</strong> mostrar (SELECT).</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- Pare e Pense: Filtros -->
-<section class="slide">
-  <h1>Pare e Pense: Filtros</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Escreva o WHERE para cada consulta:</strong>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> Alunos do curso 1 <strong>ou</strong> curso 2
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→</strong> <code style="color:var(--accent)">WHERE curso_id = 1 OR curso_id = 2</code>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> Cursos com carga > 3000 <strong>e</strong> que tenham docente
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→</strong> <code style="color:var(--accent)">WHERE carga_horaria > 3000 AND docente_id IS NOT NULL</code>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> Docentes que <strong>não</strong> são mestres
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→</strong> <code style="color:var(--accent)">WHERE titulacao != 'Mestre'</code> <span style="color:var(--text-secondary)">ou <code>NOT titulacao = 'Mestre'</code></span>
-    </div>
-  </div>
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🎯</div>
+  <span class="sec-kicker">Filtros</span>
+  <h1>WHERE: Filtrando Linhas</h1>
+  <p>Pedindo só o que interessa</p>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>LIKE - Busca por Padrão</h1>
-  <div class="code-block"><span class="sql-comment">-- Nome começa com 'A'</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> 'A%';
-
-<span class="sql-comment">-- Nome contém 'Silva' em qualquer posição</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> '%Silva%';
-
-<span class="sql-comment">-- ILIKE = LIKE sem diferenciar maiúsculas/minúsculas</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">ILIKE</span> '%maria%';</div>
-  <table class="table-visual" style="margin-top:15px">
-    <tr><th>Curinga</th><th>Significado</th><th>Exemplo</th></tr>
-    <tr><td><strong>%</strong></td><td>Zero ou mais caracteres</td><td>'%Silva' = qualquer coisa + Silva</td></tr>
-    <tr><td><strong>_</strong></td><td>Exatamente um caractere</td><td>'_lice' = Alice, olice</td></tr>
+<section class="slide compact">
+  <h1>WHERE: Escolhendo as Linhas</h1>
+  <p>Sem WHERE, o SELECT devolve <strong>todas as linhas</strong>. O WHERE deixa passar só as que satisfazem a condição:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">SELECT</span> nome, curso_id
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id = <span class="sql-number">3</span>;</div><table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>nome</th><th>curso_id</th></tr><tr><td>Julia Lima</td><td>3</td></tr><tr><td>Lucas Rocha</td><td>3</td></tr><tr><td>Rafael Nunes</td><td>3</td></tr></table>
+  <table class="table-visual" style="font-size:0.85em">
+    <tr><th>Operador</th><th>Significa</th><th>Operador</th><th>Significa</th></tr>
+    <tr><td><code>=</code></td><td>igual</td><td><code>&lt;&gt;</code> ou <code>!=</code></td><td>diferente</td></tr>
+    <tr><td><code>&gt;</code> / <code>&lt;</code></td><td>maior / menor</td><td><code>&gt;=</code> / <code>&lt;=</code></td><td>maior ou igual / menor ou igual</td></tr>
   </table>
+  <div class="alert alert-info">Em SQL o igual é <strong>um só</strong> <code>=</code> (não <code>==</code>). Texto e datas vão entre <strong>aspas simples</strong>.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>ORDER BY, LIMIT, DISTINCT</h1>
-  <div class="code-block"><span class="sql-comment">-- Ordenar por nome crescente (padrão)</span>
-<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">ASC</span>;
+<section class="slide compact">
+  <h1>WHERE com Texto, Números e Datas</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- texto: aspas simples, e maiúsculas/minúsculas importam</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE</span> titulacao = <span class="sql-string">'Doutor'</span>;
 
-<span class="sql-comment">-- Ordenar por carga horária decrescente</span>
-<span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">ORDER BY</span> carga_horaria <span class="sql-keyword">DESC</span>;
+<span class="sql-comment">-- diferente</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> docente <span class="sql-keyword">WHERE</span> titulacao &lt;&gt; <span class="sql-string">'Mestre'</span>;
 
-<span class="sql-comment">-- Primeiros 3 resultados</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">LIMIT</span> 3;
+<span class="sql-comment">-- número: sem aspas</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> carga_horaria &gt;= <span class="sql-number">3200</span>;</div>
+  <table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>nome</th></tr><tr><td>Engenharia de Software</td></tr><tr><td>Ciência da Computação</td></tr><tr><td>Sistemas de Informação</td></tr></table>
+  <div class="alert alert-warning">No PostgreSQL <code>'doutor'</code> e <code>'Doutor'</code> são <strong>valores diferentes</strong> na comparação com <code>=</code>. Mais adiante veremos o ILIKE.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- Paginação: pular 3, pegar os próximos 3</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">LIMIT</span> 3 <span class="sql-keyword">OFFSET</span> 3;
-
-<span class="sql-comment">-- Valores únicos (sem duplicatas)</span>
-<span class="sql-keyword">SELECT DISTINCT</span> curso_id <span class="sql-keyword">FROM</span> aluno;
-<span class="sql-keyword">SELECT DISTINCT</span> titulacao <span class="sql-keyword">FROM</span> docente;</div>
-  <div class="alert alert-info" style="margin-top:10px">
-    <strong>LIMIT</strong> é essencial para <strong>paginação</strong> em aplicações web!
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 6, 7 e 8</span></div>
+  <h1>Escreva o WHERE</h1>
+  <div class="sv-task">Na tabela <code>filme (id, titulo, ano, duracao, genero, nota)</code> do streaming:</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:40%">Filmes do gênero <strong>'Drama'</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> genero = <span class="sql-string">'Drama'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Filmes com gênero <strong>diferente</strong> de 'Terror'</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> genero &lt;&gt; <span class="sql-string">'Terror'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Filmes com duração <strong>maior ou igual</strong> a 120 minutos</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> duracao &gt;= <span class="sql-number">120</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o WHERE vem depois do FROM; texto usa aspas simples e número não usa; o operador traduz a frase ("diferente", "maior ou igual").</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>diga a condição em português e troque cada palavra pelo operador: "maior ou igual" vira <code>&gt;=</code>.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<section class="slide">
-  <h1>BETWEEN e IN</h1>
-  <div class="code-block"><span class="sql-comment">-- Cursos com carga horária entre 3000 e 4000</span>
-<span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso
-<span class="sql-keyword">WHERE</span> carga_horaria <span class="sql-keyword">BETWEEN</span> 3000 <span class="sql-keyword">AND</span> 4000;
-
-<span class="sql-comment">-- Alunos de cursos específicos</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
-<span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">IN</span> (1, 3);
-
-<span class="sql-comment">-- NOT IN: exclusão</span>
-<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
-<span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">NOT IN</span> (2);</div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- Pare e Pense: SELECT -->
-<section class="slide">
-  <h1>Pare e Pense: SELECT</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Escreva uma query que retorne os 5 primeiros alunos cujo nome contém "Silva", ordenados por nome.</strong>
-  </div>
-  <p>Use: <code>ILIKE</code>, <code>ORDER BY</code> e <code>LIMIT</code></p>
-  <div class="fragment" style="margin-top:15px">
-    <div class="code-block"><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> aluno
-<span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">ILIKE</span> '%Silva%'
-<span class="sql-keyword">ORDER BY</span> nome <span class="sql-keyword">ASC</span>
-<span class="sql-keyword">LIMIT</span> 5;</div>
-    <div class="alert alert-info" style="margin-top:10px">
-      <strong>ILIKE</strong> faz busca sem diferenciar maiúsculas/minúsculas. O <strong>%</strong> representa qualquer sequência de caracteres.
-    </div>
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<section class="slide">
-  <h1>Missão Prática: Detetive de Dados</h1>
-  <p>Com o banco populado, sua missão é extrair informações estratégicas da universidade:</p>
+<section class="slide compact">
+  <h1>Combinando Condições: AND, OR, NOT</h1>
   <div class="concept-grid">
-    <div class="concept-card">
-      <div class="card-icon">1️⃣</div>
-      <h3>Busca Direcionada</h3>
-      <p>Liste os <strong>3 cursos com maior carga horária</strong> e todos os <strong>docentes com titulação 'Doutor'</strong>.</p>
-    </div>
-    <div class="concept-card">
-      <div class="card-icon">2️⃣</div>
-      <h3>Filtros de Texto</h3>
-      <p>Encontre os alunos cujo nome contém "Silva" (usando <code>ILIKE</code>), ordenando os resultados de A a Z.</p>
-    </div>
-    <div class="concept-card">
-      <div class="card-icon">3️⃣</div>
-      <h3>Dados Formatados</h3>
-      <p>Liste o nome dos alunos todo em CAIXA ALTA (<code>UPPER</code>) renomeando a coluna devolvida para "Nome_do_Aluno" (<code>AS</code>).</p>
-    </div>
+    <div class="concept-card"><h3>AND</h3><p>As <strong>duas</strong> condições precisam ser verdadeiras</p></div>
+    <div class="concept-card"><h3>OR</h3><p><strong>Uma</strong> delas basta</p></div>
+    <div class="concept-card"><h3>NOT</h3><p><strong>Inverte</strong> a condição</p></div>
   </div>
-  <div class="alert alert-success" style="margin-top:10px">
-    Essas buscas são a base do dia a dia de relatórios e painéis administrativos!
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> titulo <span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> genero = <span class="sql-string">'Drama'</span> <span class="sql-keyword">AND</span> nota &gt;= <span class="sql-number">8</span>;      <span class="sql-comment">-- os dois</span>
+
+<span class="sql-keyword">SELECT</span> titulo <span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> genero = <span class="sql-string">'Drama'</span> <span class="sql-keyword">OR</span> genero = <span class="sql-string">'Comédia'</span>;   <span class="sql-comment">-- um dos dois</span>
+
+<span class="sql-keyword">SELECT</span> titulo <span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> <span class="sql-keyword">NOT</span> genero = <span class="sql-string">'Terror'</span>;               <span class="sql-comment">-- o contrário</span></div>
+  <div class="alert alert-info">Cada lado do AND/OR é uma <strong>condição completa</strong>: <code>genero = 'Drama' OR 'Comédia'</code> está errado.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Precedência: AND Vem Antes de OR</h1>
+  <p>Misturando os dois, o banco resolve primeiro o <strong>AND</strong>, como a multiplicação vem antes da soma:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-comment">-- lido como: A OR (B AND C)</span>
+<span class="sql-keyword">WHERE</span> genero = <span class="sql-string">'Drama'</span> <span class="sql-keyword">OR</span> genero = <span class="sql-string">'Comédia'</span> <span class="sql-keyword">AND</span> nota &gt;= <span class="sql-number">8</span>
+
+<span class="sql-comment">-- lido como: (A OR B) AND C   -- com parênteses, a gente decide</span>
+<span class="sql-keyword">WHERE</span> (genero = <span class="sql-string">'Drama'</span> <span class="sql-keyword">OR</span> genero = <span class="sql-string">'Comédia'</span>) <span class="sql-keyword">AND</span> nota &gt;= <span class="sql-number">8</span></div>
+  <table class="table-visual" style="font-size:0.85em">
+    <tr><th>Versão</th><th>Traz</th></tr>
+    <tr><td>Sem parênteses</td><td>todo Drama (qualquer nota) <strong>mais</strong> as Comédias com nota 8 ou mais</td></tr>
+    <tr><td>Com parênteses</td><td>Dramas e Comédias, <strong>só os de nota 8 ou mais</strong></td></tr>
+  </table>
+  <div class="alert alert-warning">Em dúvida, use <strong>parênteses</strong>. Para forçar o OR a ser avaliado primeiro, é só colocá-lo entre eles.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 9 e 10</span></div>
+  <h1>AND e OR</h1>
+  <div class="sv-task">Ainda na tabela <code>filme (id, titulo, ano, duracao, genero, nota)</code>:</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Filmes do gênero <strong>'Ficção'</strong> <strong>E</strong> com nota <strong>menor que 7</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> genero = <span class="sql-string">'Ficção'</span> <span class="sql-keyword">AND</span> nota &lt; <span class="sql-number">7</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Filmes do gênero <strong>'Ação'</strong> <strong>OU</strong> do gênero <strong>'Aventura'</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> genero = <span class="sql-string">'Ação'</span> <span class="sql-keyword">OR</span> genero = <span class="sql-string">'Aventura'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>AND exige as duas condições, OR aceita qualquer uma, e cada lado repete a coluna: <code>genero = ... OR genero = ...</code>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>escreva cada condição sozinha primeiro; depois una as duas com AND ou OR.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 16 — Resumo -->
-<section class="slide slide-title">
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <h1>Resumo do Dia 6</h1>
-  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
-    <ul>
-      <li><strong>SELECT / WHERE:</strong> Traz colunas específicas e filtra as linhas desejadas.</li>
-      <li><strong>LIKE / ILIKE:</strong> Busca por padrões de texto (com `%`).</li>
-      <li><strong>ORDER BY / LIMIT:</strong> Classifica os resultados e implementa paginação.</li>
-      <li><strong>IS NULL / DISTINCT:</strong> Lida com valores vazios e remove valores repetidos do resultado.</li>
-      <li><strong>Funções:</strong> Transformam os dados retornados (Texto, Data, Numéricas) diretamente no SQL, e <strong>AS</strong> renomeia a saída.</li>
-    </ul>
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 11</span></div>
+  <h1>Quem é Avaliado Primeiro?</h1>
+  <div class="sv-task">No streaming, a consulta abaixo busca filmes. Responda sobre a precedência.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Pergunta</th><th>Resposta</th></tr>
+    <tr><td style="width:50%"><code>WHERE a OR b AND c</code>: o banco avalia primeiro o <strong>AND</strong> ou o <strong>OR</strong>?</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">AND</span> lido como <code>a OR (b AND c)</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:50%">Como garantir que o <strong>OR</strong> seja avaliado antes?</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Parênteses</span> <code>(a OR b) AND c</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:50%">Quero Drama ou Comédia, <strong>sempre</strong> com nota ≥ 8. Qual é o WHERE?</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">WHERE</span> (genero = <span class="sql-string">'Drama'</span> <span class="sql-keyword">OR</span> genero = <span class="sql-string">'Comédia'</span>)
+  <span class="sql-keyword">AND</span> nota &gt;= <span class="sql-number">8</span></div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:50%">Por que o WHERE <code>genero = 'Drama' OR genero = 'Comédia' AND nota >= 8</code> traz um Drama de nota 3?</td><td><div class="sv-slot"><div class="fragment sv-fill ">Porque o AND é resolvido antes: o Drama passa pela <strong>primeira</strong> condição do OR, sem olhar a nota.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>AND tem precedência sobre OR; o parêntese é a ferramenta para mudar a ordem e deixar a intenção explícita.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>imagine as condições com parênteses mentalmente: o AND "cola" nos vizinhos antes do OR.</span></div>
   </div>
-  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Juntando os pedaços com JOINs e Subconsultas! 🧩</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Ponto de Parada: Fim da Parte de Quarta</h1>
+  <div class="concept-grid">
+    <div class="concept-card" style="border-left:3px solid var(--success)"><h3>Já sabemos</h3><p>SELECT e FROM, <code>*</code>, AS, WHERE com comparações, AND, OR, NOT e parênteses.</p></div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)"><h3>Falta (quinta)</h3><p>NULL, LIKE, ORDER BY, LIMIT, DISTINCT, IN, BETWEEN, funções e a missão final.</p></div>
+  </div>
+  <div class="alert alert-info">Questões da lista online que já dá para resolver: <strong>Q1 a Q11</strong>.</div>
+  <div class="alert alert-success">Se sobrar tempo: abrir o pgAdmin e rodar, na universidade, <code>SELECT nome FROM aluno WHERE curso_id = 1 OR curso_id = 2;</code> e variar a condição.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">⚪</div>
+  <span class="sec-kicker">Quinta</span>
+  <h1>NULL: O Valor Ausente</h1>
+  <p>Retomando: a parte de quinta começa aqui</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Filtrando NULL</h1>
+  <p>NULL não é zero nem texto vazio: é a <strong>ausência</strong> de valor. Por isso não se compara com <code>=</code>:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-comment">-- ERRADO: nunca devolve linha (nem erro)</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id = <span class="sql-keyword">NULL</span>;
+
+<span class="sql-comment">-- CERTO</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NULL</span>;
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NOT NULL</span>;</div><table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>nome</th></tr><tr><td>Análise de Dados</td></tr></table>
+  <div class="alert alert-warning"><code>= NULL</code> e <code>&lt;&gt; NULL</code> dão sempre "desconhecido" e <strong>nunca</strong> selecionam linha. O par certo é <strong>IS NULL</strong> / <strong>IS NOT NULL</strong>.</div>
+  <div class="alert alert-info">É por isso que, no INSERT de ontem, deixamos o curso "Análise de Dados" sem docente: ele aparece aqui.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 12 e 13</span></div>
+  <h1>Achando o Vazio</h1>
+  <div class="sv-task">Na tabela <code>paciente (id, nome, cidade, convenio)</code> de uma <strong>clínica</strong>, o campo <code>convenio</code> fica NULL para quem paga particular.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:40%">Pacientes <strong>sem convênio</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> paciente
+<span class="sql-keyword">WHERE</span> convenio <span class="sql-keyword">IS NULL</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Pacientes <strong>com convênio</strong> informado</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> paciente
+<span class="sql-keyword">WHERE</span> convenio <span class="sql-keyword">IS NOT NULL</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>para NULL a comparação usa IS, nunca o sinal de igual. O colega que escreveu <code>= NULL</code> obtém uma consulta vazia, sem aviso.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>troque o <code>=</code> por <strong>IS</strong>, e para o contrário use <strong>IS NOT</strong>.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔤</div>
+  <span class="sec-kicker">Texto</span>
+  <h1>LIKE: Busca por Padrão</h1>
+  <p>Quando só lembramos de um pedaço</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>LIKE e os Curingas</h1>
+  <table class="table-visual" style="font-size:0.9em">
+    <tr><th>Curinga</th><th>Significa</th><th>Exemplo</th></tr>
+    <tr><td><code>%</code></td><td>qualquer quantidade de caracteres (inclusive nenhum)</td><td><code>'M%'</code> começa com M</td></tr>
+    <tr><td><code>_</code></td><td>exatamente <strong>um</strong> caractere</td><td><code>'_lice'</code> casa com Alice</td></tr>
+  </table>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> <span class="sql-string">'M%'</span>;       <span class="sql-comment">-- começa com M</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> <span class="sql-string">'%Lima'</span>;    <span class="sql-comment">-- termina com Lima</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> <span class="sql-string">'%an%'</span>;     <span class="sql-comment">-- contém "an" em qualquer lugar</span></div>
+  <div class="alert alert-info">Onde o <code>%</code> está define o tipo de busca: no fim (começa com), no começo (termina com), nos dois lados (contém).</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>ILIKE e NOT LIKE</h1>
+  <ul>
+    <li><strong>LIKE</strong> diferencia maiúsculas de minúsculas</li>
+    <li><strong>ILIKE</strong> (exclusivo do PostgreSQL) <strong>ignora</strong> a diferença</li>
+    <li><strong>NOT LIKE</strong> / <strong>NOT ILIKE</strong> traz o que <strong>não</strong> casa</li>
+  </ul>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span>  <span class="sql-string">'m%'</span>;     <span class="sql-comment">-- nada: minúscula não casa com "Maria"</span>
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">ILIKE</span> <span class="sql-string">'m%'</span>;     <span class="sql-comment">-- Maria Oliveira</span>
+
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno <span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">NOT</span> <span class="sql-keyword">ILIKE</span> <span class="sql-string">'%silva%'</span>;  <span class="sql-comment">-- sem "silva" em qualquer caixa</span></div>
+  <div class="alert alert-warning">Cuidado: <code>LIKE '%an%'</code> também pega "Dani<strong>an</strong>a" ou "Ju<strong>an</strong>". O padrão é só uma sequência de letras, não uma palavra.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 14, 15 e 28</span></div>
+  <h1>Busca por Padrão</h1>
+  <div class="sv-task">Na tabela <code>filme (id, titulo, ano, duracao, genero, nota)</code>:</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:40%">Títulos que <strong>começam</strong> com a letra <strong>'O'</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> titulo
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> titulo <span class="sql-keyword">LIKE</span> <span class="sql-string">'O%'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Títulos que <strong>contêm</strong> 'amor' em qualquer parte, sem diferenciar caixa</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> titulo
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> titulo <span class="sql-keyword">ILIKE</span> <span class="sql-string">'%amor%'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Títulos <strong>preenchidos</strong> que <strong>não terminam</strong> com 'a'</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> titulo
+<span class="sql-keyword">FROM</span> filme
+<span class="sql-keyword">WHERE</span> titulo <span class="sql-keyword">IS NOT NULL</span>
+  <span class="sql-keyword">AND</span> titulo <span class="sql-keyword">NOT</span> <span class="sql-keyword">LIKE</span> <span class="sql-string">'%a'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o % marca onde pode haver "qualquer coisa": no fim, nos dois lados ou só no começo. Para ignorar caixa troca-se LIKE por ILIKE.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>desenhe o padrão: o pedaço que você conhece fica como está, e o % entra onde pode haver mais texto.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">↕️</div>
+  <span class="sec-kicker">Organizando</span>
+  <h1>Ordenar, Limitar e Deduplicar</h1>
+  <p>ORDER BY, LIMIT, OFFSET e DISTINCT</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>ORDER BY: Ordenando o Resultado</h1>
+  <p>Sem ORDER BY a ordem das linhas <strong>não é garantida</strong>. ASC (crescente, o padrão) e DESC (decrescente):</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">ORDER BY</span> carga_horaria <span class="sql-keyword">DESC</span>;                <span class="sql-comment">-- do maior para o menor</span>
+
+<span class="sql-keyword">SELECT</span> nome, curso_id <span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">ORDER BY</span> curso_id <span class="sql-keyword">ASC</span>, nome <span class="sql-keyword">DESC</span>;           <span class="sql-comment">-- 1º critério, desempate no 2º</span></div><table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>nome</th><th>curso_id</th></tr><tr><td>João Pereira</td><td>1</td></tr><tr><td>Camila Dias</td><td>1</td></tr><tr><td>Alice Costa</td><td>1</td></tr><tr><td>Pedro Santos</td><td>2</td></tr><tr><td>Maria Oliveira</td><td>2</td></tr><tr><td>...</td><td>...</td></tr></table>
+  <div class="alert alert-info">Com vários critérios, o segundo só atua quando há <strong>empate</strong> no primeiro. Cada coluna tem seu próprio ASC/DESC. Texto ordena de A a Z; datas, da mais antiga para a mais recente.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>LIMIT e OFFSET: Cortando e Paginando</h1>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> nome, carga_horaria <span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">ORDER BY</span> carga_horaria <span class="sql-keyword">DESC</span>
+<span class="sql-keyword">LIMIT</span> <span class="sql-number">2</span>;                       <span class="sql-comment">-- só os 2 primeiros: os mais "pesados"</span>
+
+<span class="sql-keyword">SELECT</span> nome <span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">ORDER BY</span> nome
+<span class="sql-keyword">LIMIT</span> <span class="sql-number">3</span> <span class="sql-keyword">OFFSET</span> <span class="sql-number">3</span>;              <span class="sql-comment">-- pula 3 linhas e traz as 3 seguintes</span></div>
+  <div class="alert alert-info"><strong>LIMIT n</strong> = quantas linhas trazer; <strong>OFFSET m</strong> = quantas pular antes.</div>
+  <table class="table-visual" style="font-size:0.85em">
+    <tr><th>Paginação de 15 em 15</th><th>Cláusula</th></tr>
+    <tr><td>Página 1</td><td><code>LIMIT 15 OFFSET 0</code></td></tr>
+    <tr><td>Página 2</td><td><code>LIMIT 15 OFFSET 15</code></td></tr>
+    <tr><td>Página n</td><td><code>LIMIT 15 OFFSET (n - 1) * 15</code></td></tr>
+  </table>
+  <div class="alert alert-warning">Use <strong>ORDER BY</strong> junto com LIMIT: sem ordem, "os 3 primeiros" pode ser qualquer um.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>DISTINCT: Sem Repetições</h1>
+  <p>Os alunos se repetem nos cursos. <strong>DISTINCT</strong> devolve cada valor <strong>uma vez só</strong>:</p>
+  <div class="comparison">
+    <div class="comparison-before"><h4>SEM DISTINCT</h4><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> curso_id <span class="sql-keyword">FROM</span> aluno;</div><table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>curso_id</th></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>3</td></tr><tr><td>1</td></tr><tr><td>3</td></tr></table></div>
+    <div class="comparison-after"><h4>COM DISTINCT</h4><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT DISTINCT</span> curso_id
+<span class="sql-keyword">FROM</span> aluno;</div><table class="table-visual" style="font-size:0.8em;margin:6px 0"><tr><th>curso_id</th></tr><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr></table></div>
+  </div>
+  <div class="alert alert-info">DISTINCT vem logo depois do SELECT e vale para a <strong>combinação</strong> das colunas listadas.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 16, 17 e 29</span></div>
+  <h1>Ordenando</h1>
+  <div class="sv-task">Em uma <strong>imobiliária</strong>, a tabela é <code>imovel (id, bairro, quartos, valor, data_cadastro)</code>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:40%"><strong>bairro</strong> e <strong>valor</strong> de todos, em ordem <strong>alfabética</strong> de bairro</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> bairro, valor
+<span class="sql-keyword">FROM</span> imovel
+<span class="sql-keyword">ORDER BY</span> bairro;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Todos os imóveis, do <strong>mais recente</strong> para o mais antigo (data_cadastro)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> imovel
+<span class="sql-keyword">ORDER BY</span> data_cadastro <span class="sql-keyword">DESC</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Ordenar por <strong>quartos</strong> (menor primeiro) e, no empate, por <strong>valor</strong> do maior para o menor</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> imovel
+<span class="sql-keyword">ORDER BY</span> quartos <span class="sql-keyword">ASC</span>, valor <span class="sql-keyword">DESC</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o ORDER BY é a última parte da consulta; DESC inverte, e uma vírgula adiciona o critério de desempate.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>o que vem <strong>depois da vírgula</strong> só decide quando o critério anterior empatou.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 18, 19 e 20</span></div>
+  <h1>LIMIT, OFFSET e DISTINCT</h1>
+  <div class="sv-task">Na mesma tabela <code>imovel (id, bairro, quartos, valor, data_cadastro)</code>:</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:40%">Os <strong>5 imóveis mais caros</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> imovel
+<span class="sql-keyword">ORDER BY</span> valor <span class="sql-keyword">DESC</span>
+<span class="sql-keyword">LIMIT</span> <span class="sql-number">5</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">A <strong>página 3</strong> da listagem, com <strong>12</strong> imóveis por página (ordenada por id)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> imovel
+<span class="sql-keyword">ORDER BY</span> id
+<span class="sql-keyword">LIMIT</span> <span class="sql-number">12</span> <span class="sql-keyword">OFFSET</span> <span class="sql-number">24</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:40%">Lista de <strong>bairros</strong> que têm imóvel, <strong>sem repetir</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT DISTINCT</span> bairro
+<span class="sql-keyword">FROM</span> imovel;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>mais caros = ORDER BY DESC + LIMIT; página 3 pula (3 - 1) × 12 = 24 linhas; DISTINCT tira as repetições.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>para paginar, calcule o OFFSET antes: <strong>(página - 1) × tamanho da página</strong>.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">📐</div>
+  <span class="sec-kicker">Atalhos</span>
+  <h1>IN e BETWEEN</h1>
+  <p>Escrevendo menos, entendendo mais</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>IN e BETWEEN</h1>
+  <div class="comparison">
+    <div class="comparison-before"><h4>COM OR</h4><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">WHERE</span> curso_id = <span class="sql-number">1</span>
+   <span class="sql-keyword">OR</span> curso_id = <span class="sql-number">3</span>
+   <span class="sql-keyword">OR</span> curso_id = <span class="sql-number">5</span></div></div>
+    <div class="comparison-after"><h4>COM IN</h4><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">IN</span> (<span class="sql-number">1</span>, <span class="sql-number">3</span>, <span class="sql-number">5</span>)</div></div>
+  </div>
+  <p><strong>IN</strong> testa se o valor está em uma lista. <code>NOT IN</code> é o contrário. <strong>BETWEEN</strong> testa uma faixa:</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> titulo <span class="sql-keyword">FROM</span> filme <span class="sql-keyword">WHERE</span> ano <span class="sql-keyword">BETWEEN</span> <span class="sql-number">2015</span> <span class="sql-keyword">AND</span> <span class="sql-number">2020</span>;
+<span class="sql-comment">-- equivale a: ano &gt;= 2015 AND ano &lt;= 2020</span>
+
+<span class="sql-keyword">SELECT</span> titulo <span class="sql-keyword">FROM</span> filme <span class="sql-keyword">WHERE</span> data_estreia <span class="sql-keyword">BETWEEN</span> <span class="sql-string">'<span class="sql-number">2023</span>-01-01'</span> <span class="sql-keyword">AND</span> <span class="sql-string">'<span class="sql-number">2023</span>-12-31'</span>;</div>
+  <div class="alert alert-warning">O BETWEEN <strong>inclui os dois limites</strong>, vale para números e datas, e exige o <strong>menor valor primeiro</strong>: <code>BETWEEN 10 AND 5</code> não traz nada.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 21 e 22</span></div>
+  <h1>IN e BETWEEN</h1>
+  <div class="sv-task">Em uma <strong>concessionária</strong>, a tabela é <code>carro (id, modelo, ano_fabricacao, filial_id)</code>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Carros das filiais <strong>2, 4 ou 6</strong>, usando <strong>IN</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> carro
+<span class="sql-keyword">WHERE</span> filial_id <span class="sql-keyword">IN</span> (<span class="sql-number">2</span>, <span class="sql-number">4</span>, <span class="sql-number">6</span>);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Carros fabricados <strong>entre 2018 e 2022</strong> (inclusive), usando <strong>BETWEEN</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> carro
+<span class="sql-keyword">WHERE</span> ano_fabricacao <span class="sql-keyword">BETWEEN</span> <span class="sql-number">2018</span> <span class="sql-keyword">AND</span> <span class="sql-number">2022</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>IN é uma lista de OR sobre a mesma coluna; BETWEEN é "maior ou igual e menor ou igual" com o menor valor primeiro.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>se a condição repete a mesma coluna com OR, é candidata a <strong>IN</strong>; se é uma faixa, a <strong>BETWEEN</strong>.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🧮</div>
+  <span class="sec-kicker">Funções</span>
+  <h1>Funções e Colunas Calculadas</h1>
+  <p>Transformando os dados na própria consulta</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Funções e Cálculos no SELECT</h1>
+  <p>O SELECT pode devolver <strong>colunas calculadas</strong>. A tabela original não muda: só a saída.</p>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;font-size:0.85em"><span class="sql-keyword">SELECT</span> id,
+       <span class="sql-keyword">UPPER</span>(nome)           <span class="sql-keyword">AS</span> nome_maiusculo,   <span class="sql-comment">-- texto em maiúsculas</span>
+       carga_horaria * <span class="sql-number">1</span>.<span class="sql-number">1</span>   <span class="sql-keyword">AS</span> carga_ajustada,   <span class="sql-comment">-- cálculo</span>
+       <span class="sql-keyword">ROUND</span>(carga_horaria / <span class="sql-number">7</span>.<span class="sql-number">0</span>, <span class="sql-number">1</span>) <span class="sql-keyword">AS</span> por_dia   <span class="sql-comment">-- arredonda em 1 casa</span>
+<span class="sql-keyword">FROM</span> curso;</div>
+  <table class="table-visual" style="font-size:0.85em">
+    <tr><th>Função</th><th>O que faz</th></tr>
+    <tr><td><code>UPPER(x)</code> / <code>LOWER(x)</code></td><td>maiúsculas / minúsculas</td></tr>
+    <tr><td><code>LENGTH(x)</code></td><td>quantidade de caracteres</td></tr>
+    <tr><td><code>ROUND(x, n)</code></td><td>arredonda para n casas decimais</td></tr>
+  </table>
+  <div class="alert alert-info">Dê sempre um <strong>AS</strong> à coluna calculada; sem ele o banco inventa um nome pouco útil (como <code>upper</code> ou <code>?column?</code>).</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 25, 26 e 27</span></div>
+  <h1>Funções no SELECT</h1>
+  <div class="sv-task">Em uma <strong>padaria online</strong>, a tabela é <code>item (id, nome, preco NUMERIC)</code>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%"><strong>id</strong> e <strong>nome em letras maiúsculas</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> id, <span class="sql-keyword">UPPER</span>(nome)
+<span class="sql-keyword">FROM</span> item;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%"><strong>nome</strong>, <strong>preco</strong> e uma terceira coluna <strong>preco_reajustado</strong> com <strong>+ 5</strong> no preço</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome, preco,
+       preco + <span class="sql-number">5</span> <span class="sql-keyword">AS</span> preco_reajustado
+<span class="sql-keyword">FROM</span> item;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">O <strong>preco</strong> com apenas <strong>1 casa decimal</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> <span class="sql-keyword">ROUND</span>(preco, <span class="sql-number">1</span>)
+<span class="sql-keyword">FROM</span> item;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>funções e cálculos ficam na lista do SELECT; o AS nomeia a coluna nova; ROUND recebe o valor e as casas.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pense em colunas separadas por vírgula: cada uma é uma expressão, e o <strong>AS</strong> vem no final dela.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">📋</div>
+  <span class="sec-kicker">Resumo</span>
+  <h1>A Ordem das Cláusulas</h1>
+  <p>O que vai antes de quê</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Ordem das Cláusulas</h1>
+  <p>As cláusulas têm uma ordem <strong>fixa</strong> de escrita:</p>
+  <div class="flow-steps" style="flex-wrap:wrap">
+    <div class="flow-step"><h4>1. SELECT</h4><p>colunas</p></div><span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>2. FROM</h4><p>tabela</p></div><span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>3. WHERE</h4><p>filtro</p></div><span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>4. ORDER BY</h4><p>ordem</p></div><span class="flow-arrow">&#8594;</span>
+    <div class="flow-step"><h4>5. LIMIT</h4><p>corte</p></div>
+  </div>
+  <div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;"><span class="sql-keyword">SELECT</span>   nome, carga_horaria
+<span class="sql-keyword">FROM</span>     curso
+<span class="sql-keyword">WHERE</span>    carga_horaria &gt;= <span class="sql-number">3000</span>
+<span class="sql-keyword">ORDER BY</span> carga_horaria <span class="sql-keyword">DESC</span>
+<span class="sql-keyword">LIMIT</span>    <span class="sql-number">2</span>;</div>
+  <div class="alert alert-danger">Trocar a ordem (por exemplo, ORDER BY antes do WHERE) gera <strong>erro de sintaxe</strong>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 2, 23 e 24</span></div>
+  <h1>Verdadeiro ou Falso?</h1>
+  <div class="sv-task">Julgue cada afirmação sobre <strong>SELECT</strong>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Afirmação</th><th>Resposta</th></tr>
+    <tr><td style="width:56%">O asterisco no SELECT <strong>substitui a lista</strong> de todas as colunas.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Verdadeiro</span> mas, em sistemas, preferimos listar as colunas.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%">Sem JOIN, <code>SELECT *</code> traz também colunas de <strong>outras tabelas</strong>.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> só as da tabela do FROM.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%">O BETWEEN <strong>inclui</strong> os dois limites.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Verdadeiro</span> equivale a <code>&gt;= AND &lt;=</code>.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%"><code>BETWEEN 10 AND 5</code> funciona igual a <code>BETWEEN 5 AND 10</code>.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> o menor valor deve vir primeiro.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:56%">A ordem correta é: SELECT, FROM, ORDER BY, WHERE, LIMIT.</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Falso</span> é SELECT, FROM, <strong>WHERE</strong>, ORDER BY, LIMIT.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>quase tudo é regra de escrita: o que o asterisco faz, os limites do BETWEEN e a ordem fixa das cláusulas.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>releia o slide da ordem das cláusulas e o do BETWEEN antes de responder.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🕵️</div>
+  <span class="sec-kicker">Missão</span>
+  <h1>Detetive de Dados</h1>
+  <p>Responda perguntas sobre a universidade com SELECT</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Missão: Parte 1</span></div>
+  <h1>Detetive de Dados</h1>
+  <div class="sv-task">No pgAdmin, escreva e rode uma consulta para cada pergunta sobre a <strong>universidade</strong> (docente, curso, aluno).</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Quais são os <strong>nomes dos alunos do curso 1</strong>?</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id = <span class="sql-number">1</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Quais cursos têm carga <strong>entre 3000 e 3800</strong>? Mostre nome e carga, do <strong>maior para o menor</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome, carga_horaria
+<span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">WHERE</span> carga_horaria <span class="sql-keyword">BETWEEN</span> <span class="sql-number">3000</span> <span class="sql-keyword">AND</span> <span class="sql-number">3800</span>
+<span class="sql-keyword">ORDER BY</span> carga_horaria <span class="sql-keyword">DESC</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Quais docentes têm nome começando com <strong>A</strong> <strong>ou</strong> com <strong>C</strong>?</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> docente
+<span class="sql-keyword">WHERE</span> nome <span class="sql-keyword">LIKE</span> <span class="sql-string">'A%'</span> <span class="sql-keyword">OR</span> nome <span class="sql-keyword">LIKE</span> <span class="sql-string">'C%'</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>esperado: João, Alice e Camila; depois Engenharia de Software (3600) e Sistemas de Informação (3200); por fim Carlos e Alice. Confira no pgAdmin.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>identifique em cada pergunta: a <strong>tabela</strong>, o <strong>filtro</strong> e se há <strong>ordem</strong> a aplicar.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Missão: Parte 2</span></div>
+  <h1>Detetive de Dados</h1>
+  <div class="sv-task">Mais três perguntas sobre a <strong>universidade</strong>:</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%">Qual curso <strong>ainda não tem docente</strong> responsável?</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> curso
+<span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NULL</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Quais são os <strong>3 primeiros alunos</strong> em ordem alfabética?</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">ORDER BY</span> nome
+<span class="sql-keyword">LIMIT</span> <span class="sql-number">3</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:44%">Quais <strong>cursos têm aluno matriculado</strong> (ids, sem repetir)?</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT DISTINCT</span> curso_id
+<span class="sql-keyword">FROM</span> aluno;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>esperado: Análise de Dados; Alice Costa, Camila Dias e João Pereira; e os cursos 1, 2 e 3 (o 4 não tem aluno).</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>o primeiro é um caso de NULL; o segundo pede ORDER BY antes do LIMIT; o terceiro, DISTINCT.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 30</span></div>
+  <h1>O Relatório Completo</h1>
+  <div class="sv-task">Em um <strong>clube esportivo</strong>, a tabela é <code>atleta (id, nome, modalidade_id, cidade)</code>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Tarefa</th><th>Seu comando</th></tr>
+    <tr><td style="width:44%"><strong>id</strong> e <strong>nome</strong> dos atletas das modalidades <strong>1 ou 3</strong> (use IN), cujo nome <strong>não contenha</strong> 'Santos' (ignorando caixa), em ordem <strong>A a Z</strong>, só os <strong>5 primeiros</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" data-highlighted="true" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">SELECT</span> id, nome
+<span class="sql-keyword">FROM</span> atleta
+<span class="sql-keyword">WHERE</span> modalidade_id <span class="sql-keyword">IN</span> (<span class="sql-number">1</span>, <span class="sql-number">3</span>)
+  <span class="sql-keyword">AND</span> nome <span class="sql-keyword">NOT</span> <span class="sql-keyword">ILIKE</span> <span class="sql-string">'%santos%'</span>
+<span class="sql-keyword">ORDER BY</span> nome
+<span class="sql-keyword">LIMIT</span> <span class="sql-number">5</span>;</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>uma frase do pedido vira uma cláusula: "modalidades 1 ou 3" é o IN, "não contenha" é o NOT ILIKE, "A a Z" é o ORDER BY e "5 primeiros" é o LIMIT, tudo na ordem fixa.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>liste as cláusulas na ordem fixa (SELECT, FROM, WHERE, ORDER BY, LIMIT) e preencha uma de cada vez.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Resumo do Dia 6</h1>
+  <ul>
+    <li><strong>SELECT ... FROM:</strong> escolhe colunas e tabela; <code>*</code> traz tudo; <strong>AS</strong> apelida a coluna na saída.</li>
+    <li><strong>WHERE:</strong> filtra linhas com <code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code>, <strong>AND/OR/NOT</strong>; AND vem antes de OR, e parênteses mandam.</li>
+    <li><strong>NULL:</strong> use <strong>IS NULL / IS NOT NULL</strong>, nunca <code>= NULL</code>.</li>
+    <li><strong>LIKE / ILIKE:</strong> <code>%</code> (qualquer coisa) e <code>_</code> (um caractere); ILIKE ignora a caixa.</li>
+    <li><strong>ORDER BY, LIMIT, OFFSET, DISTINCT:</strong> ordenar, cortar, paginar e tirar repetições.</li>
+    <li><strong>IN e BETWEEN:</strong> lista de valores e faixa com limites inclusos.</li>
+    <li><strong>Funções:</strong> UPPER, LOWER, ROUND e colunas calculadas, sempre com AS.</li>
+    <li><strong>Ordem:</strong> SELECT, FROM, WHERE, ORDER BY, LIMIT.</li>
+  </ul>
+  <div class="alert alert-info"><strong>Amanhã (sexta):</strong> consultas em <strong>mais de uma tabela</strong>: o <strong>JOIN</strong>, que usa as chaves estrangeiras que criamos no Dia 4.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Pratique no Sistema: Lista do Dia 6</h1>
+  <p class="muted" style="margin:4px 0">As 30 questões da lista online usam o que vimos. Os "Sua vez" são <strong>treinos</strong>; a lista é a avaliação.</p>
+  <table class="table-visual" style="font-size:0.78em">
+    <tr><th>Questões</th><th>Assunto</th><th>Onde praticamos</th></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q1</span> <span class="sv-q">Q2</span></td><td>DQL, SELECT e o asterisco</td><td class="where">Slides 4, 5 e 38</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q3</span> <span class="sv-q">Q4</span></td><td>Colunas e apelidos</td><td class="where">Slides 5, 6 e 7</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q5</span> <span class="sv-q">Q6</span> <span class="sv-q">Q7</span> <span class="sv-q">Q8</span></td><td>WHERE e operadores</td><td class="where">Slides 9, 10 e 11</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q9</span> <span class="sv-q">Q10</span> <span class="sv-q">Q11</span></td><td>AND, OR e precedência</td><td class="where">Slides 12, 13, 14 e 15</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q12</span> <span class="sv-q">Q13</span></td><td>NULL</td><td class="where">Slides 18 e 19</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q14</span> <span class="sv-q">Q15</span> <span class="sv-q">Q28</span></td><td>LIKE, ILIKE e NOT LIKE</td><td class="where">Slides 21, 22 e 23</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q16</span> <span class="sv-q">Q17</span> <span class="sv-q">Q29</span></td><td>ORDER BY</td><td class="where">Slides 25 e 28</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q18</span> <span class="sv-q">Q19</span> <span class="sv-q">Q20</span></td><td>LIMIT, OFFSET e DISTINCT</td><td class="where">Slides 26, 27 e 29</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q21</span> <span class="sv-q">Q22</span> <span class="sv-q">Q23</span></td><td>IN e BETWEEN</td><td class="where">Slides 31, 32 e 38</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q24</span></td><td>Ordem das cláusulas</td><td class="where">Slides 37 e 38</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q25</span> <span class="sv-q">Q26</span> <span class="sv-q">Q27</span></td><td>Funções e colunas calculadas</td><td class="where">Slides 34 e 35</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q30</span></td><td>Relatório com vários filtros</td><td class="where">Slides 40, 41 e 42</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>

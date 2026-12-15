@@ -1,5 +1,4 @@
 <!-- DIA 3 - DDL: Criando o Banco de Dados -->
-
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 3</div>
@@ -7,14 +6,50 @@
   <h2>Do modelo lógico ao SQL: CREATE DATABASE, CREATE TABLE, tipos de dados e constraints</h2>
 </section>
 
-<!-- SLIDE 2 — Ponte com o Dia 2 -->
-<section class="slide">
+<section class="slide compact">
+  <h1>Roteiro de Hoje</h1>
+  <p>Nos dias 1 e 2 desenhamos o banco no papel. Hoje <strong>ele vira realidade</strong>: escrevemos SQL e criamos as tabelas no PostgreSQL.</p>
+  <div class="two-columns">
+    <div class="column">
+      <ol>
+        <li>Do modelo ao SQL: o que é a <strong>modelagem física</strong></li>
+        <li><strong>DDL</strong> e o banco de dados: CREATE e DROP DATABASE, e como executar no <strong>pgAdmin</strong></li>
+        <li><strong>Tipos de dados</strong> do PostgreSQL</li>
+        <li><strong>CREATE TABLE</strong> e as <strong>constraints</strong></li>
+        <li><strong>DEFAULT, NOT NULL</strong> e o valor <strong>NULL</strong></li>
+      </ol>
+    </div>
+    <div class="column">
+      <ol start="6">
+        <li><strong>DROP TABLE</strong>, IF EXISTS e TRUNCATE</li>
+        <li><strong>Erros comuns</strong> e o que o PostgreSQL responde</li>
+        <li><strong>ALTER TABLE</strong>: evoluir tabelas que já existem</li>
+        <li>Mini-projeto: o schema de uma clínica</li>
+      </ol>
+    </div>
+  </div>
+  <div class="alert alert-info">
+    Depois de cada bloco há um <strong>Sua vez</strong>: a prática vem logo depois da explicação. As respostas aparecem <strong>no próprio slide</strong>, a cada clique.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Do modelo ao SQL -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🧭</div>
+  <span class="sec-kicker">Modelo físico</span>
+  <h1>Do modelo ao SQL</h1>
+  <p>Cada tabela do nosso desenho vira um comando</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
   <h1>Do Modelo ao SQL</h1>
   <p>Nos dias 1 e 2 passamos por dois dos três níveis de modelagem:</p>
   <div class="flow-steps">
     <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
       <h4>Conceitual ✓</h4>
-      <p>DER — entidades, atributos, relacionamentos</p>
+      <p>DER: entidades, atributos, relacionamentos</p>
     </div>
     <span class="flow-arrow">&#8594;</span>
     <div class="flow-step" style="border-color:var(--accent-secondary); opacity:0.6">
@@ -27,311 +62,626 @@
       <p>SQL real rodando no PostgreSQL</p>
     </div>
   </div>
-  <div class="alert alert-info" style="margin-top:20px">
-    Hoje escrevemos os primeiros comandos SQL reais. Cada tabela que desenhamos no DER vira um <strong>CREATE TABLE</strong>.
+  <div class="alert alert-info">
+    Hoje escrevemos os primeiros comandos SQL de verdade. O modelo lógico é o <strong>projeto</strong>; o SQL é a <strong>obra</strong>: cada tabela que desenhamos vira um <strong>CREATE TABLE</strong>.
+  </div>
+  <div class="alert alert-warning">
+    O objetivo de hoje é só a <strong>estrutura</strong> (tabelas e regras). Colocar dados nelas e consultá-los vem nos próximos dias.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 3 — Fluxo no pgAdmin (ANTES dos comandos) -->
-<section class="slide">
-  <h1>Fluxo de Criação de BD no pgAdmin</h1>
-  <p>Antes de escrever qualquer SQL, vamos entender onde e como executar os comandos:</p>
-  <div class="flow-steps" style="flex-direction:column; align-items:stretch; max-width:500px; margin:10px auto;">
-    <div class="flow-step"><h4>1</h4><p>Abrir o pgAdmin e conectar ao servidor (inserir senha do postgres)</p></div>
-    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
-    <div class="flow-step"><h4>2</h4><p>Criar um novo banco de dados: botão direito em <strong>Databases → Create → Database</strong></p></div>
-    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
-    <div class="flow-step"><h4>3</h4><p>Selecionar o banco e abrir o <strong>Query Tool</strong> (ícone de raio ou Ctrl+Shift+Q)</p></div>
-    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
-    <div class="flow-step"><h4>4</h4><p>Digitar os comandos SQL e executar com <strong>F5</strong> (ou botão Play)</p></div>
-    <div style="text-align:center"><span class="flow-arrow">&#8595;</span></div>
-    <div class="flow-step"><h4>5</h4><p>Verificar as tabelas criadas em <strong>Schemas → public → Tables</strong></p></div>
+<section class="slide compact">
+  <h1>Do Desenho ao Código</h1>
+  <p>A tradução do modelo lógico para o SQL segue sempre as mesmas regras:</p>
+  <div class="two-columns">
+    <div class="column">
+      <table class="table-visual">
+        <tr><th>No modelo lógico</th><th>No SQL</th></tr>
+        <tr><td>Entidade</td><td><strong>CREATE TABLE</strong></td></tr>
+        <tr><td>Atributo</td><td>Uma <strong>coluna</strong> (nome + tipo)</td></tr>
+        <tr><td>Identificador</td><td><strong>PRIMARY KEY</strong></td></tr>
+        <tr><td>Atributo obrigatório</td><td><strong>NOT NULL</strong></td></tr>
+        <tr><td>Atributo que não repete</td><td><strong>UNIQUE</strong></td></tr>
+        <tr><td>Relacionamento</td><td><strong>FOREIGN KEY</strong> (Dia 4)</td></tr>
+      </table>
+    </div>
+    <div class="column">
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- Entidade Aluno virou tabela</span>
+<span class="sql-keyword">CREATE TABLE</span> aluno (
+  id    <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome  <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  email <span class="sql-keyword">VARCHAR</span>(150) <span class="sql-keyword">UNIQUE</span>
+);</div>
+    </div>
   </div>
+  <div class="alert alert-info">Cada coluna tem <strong>nome</strong>, <strong>tipo de dado</strong> e, se preciso, <strong>restrições</strong>. É isso que vamos aprender, bloco a bloco.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 4 — Comandos DDL -->
-<section class="slide">
+<!-- TÍTULO: DDL e o banco de dados -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🗄️</div>
+  <span class="sec-kicker">DDL</span>
+  <h1>DDL e o banco de dados</h1>
+  <p>Comandos que definem a estrutura, e como executá-los no pgAdmin</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
   <h1>Comandos DDL</h1>
-  <p>DDL (<strong>Data Definition Language</strong>) é o conjunto de comandos SQL que <strong>define a estrutura</strong> do banco — não os dados em si, mas as tabelas que vão contê-los.</p>
-  <div class="concept-grid">
+  <p>Os comandos SQL se organizam em famílias. Hoje vemos a primeira: a <strong>DDL</strong>.</p>
+  <div class="concept-grid cols-3">
     <div class="concept-card">
-      <h3>CREATE</h3>
-      <p>Criar bancos, tabelas, índices</p>
+      <h3>DDL</h3>
+      <p><strong>Data Definition Language</strong></p>
+      <p>Define a <strong>estrutura</strong>: CREATE, ALTER, DROP. É o assunto de hoje.</p>
     </div>
     <div class="concept-card">
-      <h3>ALTER</h3>
-      <p>Modificar estruturas existentes</p>
+      <h3>DML</h3>
+      <p><strong>Data Manipulation Language</strong></p>
+      <p>Mexe nos <strong>dados</strong> dentro das tabelas: INSERT, UPDATE, DELETE.</p>
     </div>
     <div class="concept-card">
-      <h3>DROP</h3>
-      <p>Remover (excluir) estruturas</p>
+      <h3>DQL</h3>
+      <p><strong>Data Query Language</strong></p>
+      <p><strong>Consulta</strong> os dados: SELECT.</p>
     </div>
   </div>
-  <div class="alert alert-warning" style="margin-top:15px">
-    Comandos DDL alteram a <strong>estrutura</strong>, não os dados em si. São permanentes e não têm "desfazer"!
-  </div>
+  <div class="alert alert-info">Uma analogia: a <strong>DDL</strong> monta a estante, a <strong>DML</strong> guarda e tira os livros dela, a <strong>DQL</strong> procura um livro na estante.</div>
+  <div class="alert alert-warning">Os comandos DDL mudam a <strong>estrutura</strong>, não os dados em si. No pgAdmin <strong>não há "desfazer"</strong>: cada comando vale na hora!</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 5 — Criando um Banco de Dados -->
-<section class="slide">
-  <h1>Criando um Banco de Dados</h1>
-  <div class="code-block"><span class="sql-comment">-- Criar um novo banco de dados</span>
+<section class="slide compact">
+  <h1>Criando e Excluindo um Banco de Dados</h1>
+  <p>O <strong>banco de dados</strong> é o contêiner de tudo: as tabelas, os dados e as regras ficam dentro dele.</p>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- Criar um novo banco de dados</span>
 <span class="sql-keyword">CREATE DATABASE</span> universidade;
 
-<span class="sql-comment">-- Para excluir um banco de dados:</span>
+<span class="sql-comment">-- Excluir um banco de dados</span>
 <span class="sql-keyword">DROP DATABASE</span> universidade;</div>
-  <div class="alert alert-info" style="margin-top:15px">
-    No pgAdmin: botão direito em <strong>Databases > Create > Database</strong>. Nome: <strong>universidade</strong>
+  <div class="alert alert-info">
+    No pgAdmin também dá para criar com o botão direito em <strong>Databases &gt; Create &gt; Database</strong>. Para <strong>executar</strong> um DROP DATABASE, abra o Query Tool em <strong>outro</strong> banco: o PostgreSQL não apaga o banco em que você está conectado.
   </div>
-  <div class="alert alert-danger" style="margin-top:10px">
-    <strong>CUIDADO!</strong> DROP DATABASE apaga TUDO: tabelas, dados, índices. Não tem "desfazer"!
+  <div class="alert alert-warning">
+    <strong>Atenção:</strong> <code style="font-variant-ligatures:none">CREATE DATABASE IF NOT EXISTS</code> <strong>não existe</strong> no PostgreSQL (o IF NOT EXISTS vale para tabelas). Se o banco já existe, o <strong>CREATE DATABASE</strong> dá erro.
+  </div>
+  <div class="alert alert-danger">
+    <strong>CUIDADO!</strong> DROP DATABASE apaga <strong>TUDO</strong>: tabelas, dados, índices. No pgAdmin não há "desfazer"!
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 6 — Tipos de Dados no PostgreSQL -->
-<section class="slide">
-  <h1>Tipos de Dados no PostgreSQL</h1>
-  <p>Cada coluna de uma tabela precisa ter um <strong>tipo de dado</strong> definido. O PostgreSQL garante que os dados inseridos respeitem esse tipo.</p>
-  <table class="table-visual">
-    <tr><th>Tipo</th><th>Descrição</th><th>Exemplo</th></tr>
-    <tr><td><strong>SERIAL</strong></td><td>Inteiro auto-incremento (para IDs)</td><td>1, 2, 3, 4...</td></tr>
-    <tr><td><strong>INT / INTEGER</strong></td><td>Número inteiro</td><td>42, -10, 0</td></tr>
-    <tr><td><strong>VARCHAR(n)</strong></td><td>Texto com tamanho máximo n</td><td>'Alice Silva'</td></tr>
-    <tr><td><strong>CHAR(n)</strong></td><td>Texto com tamanho fixo n</td><td>'SP'</td></tr>
-    <tr><td><strong>TEXT</strong></td><td>Texto sem limite de tamanho</td><td>'Descrição longa...'</td></tr>
-    <tr><td><strong>DECIMAL(p,s) / NUMERIC</strong></td><td>Número decimal (precisão, escala)</td><td>199.99, 1500.00</td></tr>
-    <tr><td><strong>DATE</strong></td><td>Data (sem hora)</td><td>'2025-03-15'</td></tr>
-    <tr><td><strong>TIMESTAMP</strong></td><td>Data e hora</td><td>'2025-03-15 14:30:00'</td></tr>
-    <tr><td><strong>BOOLEAN</strong></td><td>Verdadeiro ou Falso</td><td>TRUE, FALSE</td></tr>
+<section class="slide compact">
+  <h1>Fluxo de Criação no pgAdmin</h1>
+  <p>Antes de escrever SQL, vamos entender <strong>onde</strong> e <strong>como</strong> executar os comandos:</p>
+  <div class="flow-steps" style="flex-direction:column; align-items:stretch; max-width:760px; margin:6px auto; gap:4px">
+    <div class="flow-step" style="padding:8px 16px"><h4>1</h4><p>Abrir o pgAdmin e conectar ao servidor (senha do <strong>postgres</strong>)</p></div>
+    <div class="flow-step" style="padding:8px 16px"><h4>2</h4><p>Criar o banco: botão direito em <strong>Databases &gt; Create &gt; Database</strong></p></div>
+    <div class="flow-step" style="padding:8px 16px"><h4>3</h4><p>Selecionar o banco e abrir o <strong>Query Tool</strong> (menu <strong>Tools &gt; Query Tool</strong>)</p></div>
+    <div class="flow-step" style="padding:8px 16px"><h4>4</h4><p>Digitar os comandos SQL e executar com <strong>F5</strong></p></div>
+    <div class="flow-step" style="padding:8px 16px"><h4>5</h4><p>Conferir as tabelas em <strong>Schemas &gt; public &gt; Tables</strong></p></div>
+  </div>
+  <div class="alert alert-info">O <strong>Query Tool</strong> é o editor onde escrevemos o SQL. Ele sempre trabalha no banco que estava selecionado quando foi aberto.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- MÃO NA MASSA: pgAdmin -->
+<section class="slide compact">
+  <div class="sv-bar sv-demo"><span class="sv-tag">Mão na massa</span></div>
+  <h1>Mão na Massa no pgAdmin: Executando um Script</h1>
+  <div class="two-columns">
+    <div class="column">
+      <ol class="sv-steps sv-tight">
+        <li>No navegador de objetos (à esquerda), clique no banco <strong>universidade</strong>.</li>
+        <li>Abra o editor: <strong>Tools &gt; Query Tool</strong>.</li>
+        <li><strong>Cole</strong> (ou digite) o script ao lado.</li>
+        <li>Execute com <strong>F5</strong>.</li>
+        <li>Leia o resultado que aparece <strong>abaixo do editor</strong>. Se houver erro, a mensagem indica a linha.</li>
+        <li>Confira: <strong>Schemas &gt; public &gt; Tables</strong>, botão direito em <strong>Tables &gt; Refresh</strong>.</li>
+      </ol>
+    </div>
+    <div class="column">
+<div class="code-block" style="font-variant-ligatures:none;margin-top:0"><span class="sql-comment">-- script que pode rodar várias vezes</span>
+<span class="sql-keyword">DROP TABLE IF EXISTS</span> curso;
+
+<span class="sql-keyword">CREATE TABLE</span> curso (
+  id            <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome          <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  carga_horaria <span class="sql-keyword">INT</span> <span class="sql-keyword">NOT NULL</span>
+);</div>
+    </div>
+  </div>
+  <div class="alert alert-info">Um script pode ter <strong>vários comandos</strong>, cada um terminado em <strong>;</strong>. Se um comando depende de outro (veremos no Dia 4), a <strong>ordem</strong> importa: a tabela referenciada é criada primeiro.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Classifique os Comandos -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 1</span></div>
+  <h1>Classifique os Comandos</h1>
+  <div class="sv-task">Cada comando abaixo pertence a uma família. Diga se é <strong>DDL</strong>, <strong>DML</strong> ou <strong>DQL</strong>.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando</th><th>Sua resposta</th></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">CREATE TABLE cliente (...);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DDL</span> cria uma <strong>estrutura</strong> (tabela).</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">INSERT INTO cliente (nome) VALUES ('Ana');</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DML</span> coloca um <strong>dado</strong> na tabela.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">SELECT * FROM cliente;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DQL</span> <strong>consulta</strong> dados.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">ALTER TABLE cliente ADD COLUMN cidade VARCHAR(50);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DDL</span> muda a <strong>estrutura</strong> (nova coluna).</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">DELETE FROM cliente WHERE id = 1;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DML</span> remove um <strong>dado</strong> (uma linha).</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">DROP TABLE cliente;</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DDL</span> remove a <strong>estrutura</strong> inteira.</div><div class="sv-ph">?</div></div></td></tr>
   </table>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 7 — Pare e Pense: Tipos de Dados -->
-<section class="slide">
-  <h1>Pare e Pense: Tipos de Dados</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Qual tipo de dado do PostgreSQL você usaria para cada cenário?</strong>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> O <strong>nome</strong> de um aluno (max 100 caracteres)
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ VARCHAR(100)</strong> <span style="color:var(--text-secondary)">— Texto com tamanho variável e limite</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> O <strong>preço</strong> de um produto (ex: 199.99)
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ DECIMAL(10,2)</strong> <span style="color:var(--text-secondary)">— Precisão exata para valores monetários</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> A <strong>data de nascimento</strong> de um cliente
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ DATE</strong> <span style="color:var(--text-secondary)">— Armazena data sem hora</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>4.</strong> Se o aluno está <strong>ativo ou inativo</strong>
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ BOOLEAN</strong> <span style="color:var(--text-secondary)">— TRUE ou FALSE</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>5.</strong> O <strong>ID</strong> de uma tabela (auto-incremento)
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ SERIAL</strong> <span style="color:var(--text-secondary)">— Inteiro auto-incremento, ideal para PKs</span>
-    </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>DDL é <strong>CREATE, ALTER e DROP</strong>: define a estrutura. Quem trabalha com os dados é DML (INSERT, UPDATE, DELETE) e DQL (SELECT).</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pergunte: o comando mexe na <strong>forma</strong> do banco (tabelas, colunas) ou no <strong>conteúdo</strong> (linhas)? Se só lê, é consulta.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 8 — Criando Tabelas -->
-<section class="slide">
-  <h1>Criando Tabelas — CREATE TABLE</h1>
+<!-- SUA VEZ + RESPOSTA: Criando um Banco -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 19</span></div>
+  <h1>Criando um Banco</h1>
+  <div class="sv-task">Uma academia vai ter o seu sistema. Escreva os comandos e responda.</div>
+  <div class="concept-grid cols-3">
+    <div class="concept-card sv-qcard"><h3>a)</h3><p>Crie o banco <strong>academia</strong>.</p><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:8px 8px"><span class="sql-keyword">CREATE DATABASE</span> academia;</div></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card sv-qcard"><h3>b)</h3><p>Agora exclua o banco <strong>academia</strong>.</p><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:8px 8px"><span class="sql-keyword">DROP DATABASE</span> academia;</div></div><div class="sv-ph">?</div></div></div>
+    <div class="concept-card sv-qcard"><h3>c)</h3><p>Um colega escreveu <code style="font-variant-ligatures:none;">CREATE DATABASE IF NOT EXISTS academia;</code>. Funciona no PostgreSQL?</p><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small"><strong>Não.</strong> O PostgreSQL não aceita IF NOT EXISTS no CREATE DATABASE (só em tabelas). Se o banco já existir, é erro.</p></div><div class="sv-ph">?</div></div></div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o nome do banco vem logo depois de CREATE DATABASE / DROP DATABASE, e cada comando termina em <strong>;</strong>. O "dialeto" muda de banco para banco: esse IF NOT EXISTS é de outros sistemas.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>lembre da apostila: <strong>CREATE DATABASE nome;</strong> e <strong>DROP DATABASE nome;</strong>. Para o item c), pense em quais comandos aceitam o IF NOT EXISTS.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Tipos de dados -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔢</div>
+  <span class="sec-kicker">Colunas</span>
+  <h1>Tipos de dados</h1>
+  <p>Cada coluna guarda um tipo de informação</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Tipos de Dados: Números e Textos</h1>
+  <p>Cada coluna precisa de um <strong>tipo de dado</strong>. O PostgreSQL só aceita valores que respeitem esse tipo.</p>
+  <table class="table-visual">
+    <tr><th>Tipo</th><th>Para quê</th><th>Exemplo de valor</th></tr>
+    <tr><td><strong>SERIAL</strong></td><td>Inteiro que o <strong>banco numera sozinho</strong> (ideal para o id)</td><td>1, 2, 3, 4...</td></tr>
+    <tr><td><strong>INT</strong> / INTEGER</td><td>Número inteiro</td><td>42, -10, 0</td></tr>
+    <tr><td><strong>DECIMAL(p,s)</strong> / NUMERIC</td><td>Decimal <strong>exato</strong>: <em>p</em> dígitos no total, <em>s</em> depois da vírgula. Ex.: <strong>DECIMAL(10,2)</strong></td><td>199.99</td></tr>
+    <tr><td><strong>VARCHAR(n)</strong></td><td>Texto com <strong>no máximo</strong> n caracteres</td><td>'Alice Silva'</td></tr>
+    <tr><td><strong>CHAR(n)</strong></td><td>Texto de tamanho <strong>fixo</strong> n</td><td>'SP'</td></tr>
+    <tr><td><strong>TEXT</strong></td><td>Texto <strong>sem limite</strong> de tamanho</td><td>'Descrição longa...'</td></tr>
+  </table>
+  <div class="alert alert-info">Dinheiro e medidas com casas decimais pedem <strong>DECIMAL/NUMERIC</strong>: eles guardam o valor exato. Texto vai sempre entre <strong>aspas simples</strong>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Tipos de Dados: Datas e Verdadeiro/Falso</h1>
+  <table class="table-visual">
+    <tr><th>Tipo</th><th>Para quê</th><th>Exemplo de valor</th></tr>
+    <tr><td><strong>DATE</strong></td><td>Só a <strong>data</strong> (sem hora)</td><td>'2025-03-15'</td></tr>
+    <tr><td><strong>TIMESTAMP</strong></td><td><strong>Data e hora</strong> juntas</td><td>'2025-03-15 14:30:00'</td></tr>
+    <tr><td><strong>BOOLEAN</strong></td><td>Dois estados: verdadeiro ou falso</td><td>TRUE, FALSE</td></tr>
+  </table>
+  <p>Na dúvida sobre qual tipo usar, faça estas perguntas sobre a informação:</p>
+  <div class="concept-grid cols-4">
+    <div class="concept-card"><h3>É texto?</h3><p>VARCHAR(n), CHAR(n) ou TEXT. Há limite de tamanho?</p></div>
+    <div class="concept-card"><h3>É número?</h3><p>Inteiro (INT) ou com casas decimais (DECIMAL)? É um id (SERIAL)?</p></div>
+    <div class="concept-card"><h3>É data?</h3><p>Só o dia (DATE) ou dia e hora (TIMESTAMP)?</p></div>
+    <div class="concept-card"><h3>É sim ou não?</h3><p>BOOLEAN: TRUE ou FALSE.</p></div>
+  </div>
+  <div class="alert alert-info">Um número de documento (CPF, telefone) não é para somar nem comparar: costuma ser guardado como <strong>texto</strong>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Escolha o Tipo de Cada Coluna -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 2 e 3</span></div>
+  <h1>Escolha o Tipo de Cada Coluna</h1>
+  <div class="sv-task">Uma <strong>escola de idiomas</strong> vai guardar informações dos cursos. Escolha o tipo de dado mais adequado para cada coluna.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Coluna</th><th>Seu tipo</th></tr>
+    <tr><td style="width:38%"><strong>nome_instrutor</strong> (até 80 caracteres)</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">VARCHAR(80)</span> texto variável com limite.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><strong>mensalidade</strong> (ex.: 249.90)</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DECIMAL(8,2)</span> (ou NUMERIC) valor exato com 2 casas.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><strong>data_inicio</strong> do curso</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">DATE</span> só a data, sem hora.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><strong>aula_experimental</strong> (dia e horário)</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">TIMESTAMP</span> data e hora juntas.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><strong>trancada</strong> (sim ou não)</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">BOOLEAN</span> TRUE ou FALSE.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><strong>codigo</strong> gerado pelo banco</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">SERIAL</span> o banco numera sozinho.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>escolher bem o tipo faz o banco <strong>recusar dados errados</strong> (um texto onde deveria haver uma data, por exemplo) e economiza espaço.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>olhe o <strong>formato</strong> da informação: texto, número, data, data e hora, sim/não. Depois pergunte se há limite de tamanho ou de casas decimais.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Criando tabelas e constraints -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🏗️</div>
+  <span class="sec-kicker">CREATE TABLE</span>
+  <h1>Criando tabelas e constraints</h1>
+  <p>Regras para os dados já nascerem corretos</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Anatomia do CREATE TABLE</h1>
+  <p>Toda tabela é criada com o mesmo formato:</p>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-keyword">CREATE TABLE</span> nome_da_tabela (
+  coluna1  TIPO  restrições,
+  coluna2  TIPO  restrições,
+  coluna3  TIPO  restrições
+);</div>
+  <div class="concept-grid cols-4">
+    <div class="concept-card"><h3>Nome</h3><p>Em minúsculas, sem espaços nem acentos; use <strong>_</strong> para separar palavras (<strong>carga_horaria</strong>).</p></div>
+    <div class="concept-card"><h3>Colunas</h3><p>Uma por linha: <strong>nome</strong>, <strong>tipo</strong> e as <strong>restrições</strong>, se houver.</p></div>
+    <div class="concept-card"><h3>Vírgulas</h3><p><strong>Entre</strong> as colunas, mas <strong>não</strong> depois da última.</p></div>
+    <div class="concept-card"><h3>Parênteses e ;</h3><p>Os parênteses abrem e fecham a lista de colunas; o comando termina em <strong>;</strong></p></div>
+  </div>
+  <div class="alert alert-info">A tabela nasce <strong>vazia</strong>: só a estrutura existe. Se ela já existir, o PostgreSQL responde com erro (veremos como evitar).</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>CREATE TABLE na Prática: Universidade</h1>
   <p>Transformamos as entidades do nosso modelo lógico em tabelas reais:</p>
-  <div class="code-block"><span class="sql-keyword">CREATE TABLE</span> curso (
-  id             <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-keyword">CREATE TABLE</span> curso (
+  id             <span class="sql-keyword">SERIAL</span>       <span class="sql-keyword">PRIMARY KEY</span>,
   nome           <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
-  carga_horaria  <span class="sql-keyword">INT          NOT NULL</span>
+  carga_horaria  <span class="sql-keyword">INT</span>          <span class="sql-keyword">NOT NULL</span>
 );
 
 <span class="sql-keyword">CREATE TABLE</span> docente (
-  id        <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
-  nome      <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
-  titulacao <span class="sql-keyword">VARCHAR</span>(50)  <span class="sql-keyword">NOT NULL</span>
+  id         <span class="sql-keyword">SERIAL</span>       <span class="sql-keyword">PRIMARY KEY</span>,
+  nome       <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  titulacao  <span class="sql-keyword">VARCHAR</span>(50)  <span class="sql-keyword">NOT NULL</span>
 );
 
 <span class="sql-keyword">CREATE TABLE</span> aluno (
-  id       <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
-  nome     <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
-  curso_id <span class="sql-keyword">INT          NOT NULL</span>
+  id        <span class="sql-keyword">SERIAL</span>       <span class="sql-keyword">PRIMARY KEY</span>,
+  nome      <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  curso_id  <span class="sql-keyword">INT</span>          <span class="sql-keyword">NOT NULL</span>
 );</div>
-  <div class="alert alert-info" style="margin-top:10px">
-    <strong>SERIAL</strong> = auto-incremento (o banco gera o id sozinho). <strong>PRIMARY KEY</strong> = identificador único da linha.
-  </div>
+  <div class="alert alert-info"><strong>SERIAL PRIMARY KEY</strong>: o banco gera o id sozinho e ele identifica cada linha. <strong>NOT NULL</strong>: o campo é obrigatório. A coluna <strong>curso_id</strong> vira uma FOREIGN KEY no Dia 4.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 9 — Constraints -->
-<section class="slide">
+<section class="slide compact">
   <h1>Constraints (Restrições)</h1>
-  <p>Constraints são regras que o banco aplica automaticamente para garantir a integridade dos dados:</p>
+  <p>Constraints são <strong>regras</strong> que o banco aplica automaticamente, para os dados nascerem corretos:</p>
   <table class="table-visual">
     <tr><th>Constraint</th><th>O que faz</th></tr>
-    <tr><td><strong>PRIMARY KEY</strong></td><td>Identificador único da linha (não repete, não pode ser nulo)</td></tr>
-    <tr><td><strong>NOT NULL</strong></td><td>Campo obrigatório (não aceita valor vazio)</td></tr>
-    <tr><td><strong>UNIQUE</strong></td><td>Valor não pode se repetir na tabela</td></tr>
-    <tr><td><strong>DEFAULT</strong></td><td>Valor padrão se nenhum for informado</td></tr>
-    <tr><td><strong>CHECK</strong></td><td>Validação customizada (ex: carga_horaria > 0)</td></tr>
-    <tr><td><strong>FOREIGN KEY</strong></td><td>Referência a outra tabela — veremos no Dia 4!</td></tr>
+    <tr><td><strong>PRIMARY KEY</strong></td><td>Identifica cada linha: não repete e não pode ser nulo</td></tr>
+    <tr><td><strong>NOT NULL</strong></td><td>Campo <strong>obrigatório</strong>: não aceita ficar vazio</td></tr>
+    <tr><td><strong>UNIQUE</strong></td><td>O valor <strong>não pode se repetir</strong> na tabela</td></tr>
+    <tr><td><strong>DEFAULT</strong></td><td>Valor padrão, usado quando nenhum for informado</td></tr>
+    <tr><td><strong>CHECK</strong></td><td>Validação própria; a condição vai <strong>entre parênteses</strong>: <code style="font-variant-ligatures:none">CHECK (carga_horaria &gt; 0)</code>. Para uma <strong>faixa</strong>, combine com AND: <code style="font-variant-ligatures:none">CHECK (desconto &gt;= 0 AND desconto &lt;= 100)</code> (ou <code style="font-variant-ligatures:none">BETWEEN 0 AND 100</code>)</td></tr>
+    <tr><td><strong>FOREIGN KEY</strong></td><td>Referência a outra tabela: veremos no Dia 4</td></tr>
   </table>
-  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- Exemplo com várias constraints</span>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- várias constraints na mesma coluna, uma depois da outra</span>
 <span class="sql-keyword">CREATE TABLE</span> curso (
-  id            <span class="sql-keyword">SERIAL       PRIMARY KEY</span>,
-  nome          <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL UNIQUE</span>,
-  carga_horaria <span class="sql-keyword">INT          NOT NULL CHECK</span> (carga_horaria > 0)
+  id             <span class="sql-keyword">SERIAL</span>       <span class="sql-keyword">PRIMARY KEY</span>,
+  nome           <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span> <span class="sql-keyword">UNIQUE</span>,
+  carga_horaria  <span class="sql-keyword">INT</span>          <span class="sql-keyword">NOT NULL</span> <span class="sql-keyword">CHECK</span> (carga_horaria &gt; 0)
 );</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 10 — Pare e Pense: Constraints -->
-<section class="slide">
-  <h1>Pare e Pense: Constraints</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Qual constraint você usaria em cada situação?</strong>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> O <strong>CPF</strong> de cada cliente deve ser diferente
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ UNIQUE</strong> <span style="color:var(--text-secondary)">— Garante que o valor não se repete</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> O <strong>nome</strong> do aluno é obrigatório
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ NOT NULL</strong> <span style="color:var(--text-secondary)">— Impede valores vazios</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> A <strong>carga horária</strong> deve ser maior que zero
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ CHECK (carga_horaria > 0)</strong> <span style="color:var(--text-secondary)">— Validação customizada</span>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>4.</strong> O campo <strong>status</strong> deve ter valor 'ativo' se não for informado
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ DEFAULT 'ativo'</strong> <span style="color:var(--text-secondary)">— Valor padrão automático</span>
-    </div>
+<section class="slide compact">
+  <h1>Quando o Banco Recusa um Dado</h1>
+  <p>Se um dado quebra uma constraint, o PostgreSQL <strong>recusa o comando</strong> e explica o motivo. Com a tabela <strong>curso</strong> do slide anterior:</p>
+  <table class="table-visual">
+    <tr><th>O que tentamos gravar</th><th>Constraint</th><th>Resposta do PostgreSQL (resumo)</th></tr>
+    <tr><td>Um curso <strong>sem nome</strong></td><td>NOT NULL</td><td><code style="font-variant-ligatures:none">null value in column "nome" ... violates not-null constraint</code></td></tr>
+    <tr><td>Dois cursos com o <strong>mesmo nome</strong></td><td>UNIQUE</td><td><code style="font-variant-ligatures:none">duplicate key value violates unique constraint "curso_nome_key"</code></td></tr>
+    <tr><td>Carga horária <strong>-10</strong></td><td>CHECK</td><td><code style="font-variant-ligatures:none">new row for relation "curso" violates check constraint "curso_carga_horaria_check"</code></td></tr>
+    <tr><td>Dois cursos com o <strong>mesmo id</strong></td><td>PRIMARY KEY</td><td><code style="font-variant-ligatures:none">duplicate key value violates unique constraint "curso_pkey"</code></td></tr>
+  </table>
+  <div class="alert alert-info">A mensagem mostra o <strong>nome da constraint</strong> violada. Quando você não dá um nome, o PostgreSQL cria um (como <strong>curso_nome_key</strong>). O texto pode variar com a versão e o idioma, mas a ideia é a mesma.</div>
+  <div class="alert alert-warning">O <strong>INSERT</strong> que gera esses erros é assunto do Dia 5. Aqui ele só mostra por que as constraints existem: o erro protege o banco de dados ruins.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Escreva a Constraint -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 4</span></div>
+  <h1>Escreva a Constraint</h1>
+  <div class="sv-task">Uma <strong>pet shop</strong> está montando a tabela <strong>animal</strong>. Para cada regra, escreva o <strong>trecho SQL</strong> que vai depois do tipo da coluna.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Regra</th><th>Seu trecho</th></tr>
+    <tr><td style="width:38%">O <strong>id</strong> identifica cada animal</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px">id  <span class="sql-keyword">SERIAL</span>  <span class="sql-keyword">PRIMARY KEY</span></div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">O <strong>nome do tutor</strong> é obrigatório</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px">tutor  <span class="sql-keyword">VARCHAR</span>(80)  <span class="sql-keyword">NOT NULL</span></div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">O <strong>microchip</strong> não pode repetir</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px">microchip  <span class="sql-keyword">CHAR</span>(15)  <span class="sql-keyword">UNIQUE</span></div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">O <strong>peso</strong> deve ser maior que zero</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px">peso  <span class="sql-keyword">NUMERIC</span>(5,2)  <span class="sql-keyword">CHECK</span> (peso &gt; 0)</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">A <strong>especie</strong> é 'cachorro' se não informada</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px">especie  <span class="sql-keyword">VARCHAR</span>(20)  <span class="sql-keyword">DEFAULT</span> 'cachorro'</div></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>cada regra de negócio vira <strong>uma constraint</strong> na coluna. Lembre: CHECK leva a condição entre <strong>parênteses</strong> e o DEFAULT de texto usa <strong>aspas simples</strong>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>ligue cada regra a uma palavra: <em>identifica</em> (PRIMARY KEY), <em>obrigatório</em> (NOT NULL), <em>não repete</em> (UNIQUE), <em>condição</em> (CHECK), <em>valor padrão</em> (DEFAULT).</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 11 — DROP TABLE -->
-<section class="slide">
+<!-- SUA VEZ + RESPOSTA: Leia o CREATE TABLE -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 5</span></div>
+  <h1>Leia o CREATE TABLE</h1>
+  <div class="sv-task">Leia o comando de um <strong>cinema</strong> e responda.</div>
+  <div class="sv-2col">
+    <div><div class="code-block" style="font-variant-ligatures:none;margin:0"><span class="sql-keyword">CREATE TABLE</span> sessao (
+  id        <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  filme     <span class="sql-keyword">VARCHAR</span>(120) <span class="sql-keyword">NOT NULL</span>,
+  sala      <span class="sql-keyword">INT</span> <span class="sql-keyword">NOT NULL</span>,
+  ingresso  <span class="sql-keyword">NUMERIC</span>(6,2) <span class="sql-keyword">NOT NULL</span>
+            <span class="sql-keyword">CHECK</span> (ingresso &gt;= 0),
+  codigo    <span class="sql-keyword">CHAR</span>(6) <span class="sql-keyword">UNIQUE</span>,
+  legendado <span class="sql-keyword">BOOLEAN</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-keyword">FALSE</span>
+);</div></div>
+    <div class="sv-ents">
+      <div class="concept-card sv-qcard"><h3>a) Quais colunas são <strong>obrigatórias</strong> (além do id)?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small"><strong>filme, sala e ingresso:</strong> têm NOT NULL.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>b) Qual coluna <strong>não pode repetir</strong>, mas pode ficar vazia?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small"><strong>codigo:</strong> tem UNIQUE e não tem NOT NULL.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>c) O que acontece com <strong>ingresso = -10</strong>?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">O banco <strong>recusa</strong>: viola o CHECK (ingresso &gt;= 0).</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>d) E se <strong>legendado</strong> for omitido?</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">Fica <strong>FALSE</strong>: é o DEFAULT.</p></div><div class="sv-ph">?</div></div></div>
+    </div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>ler um CREATE TABLE é ler <strong>uma regra por coluna</strong>. Quem escreve SQL lê muito mais código do que escreve.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>leia <strong>coluna por coluna</strong>: o que vem depois do tipo é a constraint. Pergunte a cada uma: obrigatória? única? tem condição? tem padrão?</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Escreva o CREATE TABLE -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 7, 13, 15 e 17</span></div>
+  <h1>Escreva o CREATE TABLE</h1>
+  <div class="sv-task">Uma <strong>loja de games</strong> precisa da tabela <strong>jogo</strong>: <strong>id</strong> automático (chave primária); <strong>titulo</strong>, texto obrigatório de até 150 caracteres; <strong>preco</strong>, decimal maior que zero; <strong>data_lancamento</strong>, só a data; <strong>ativo</strong>, verdadeiro ou falso, padrão verdadeiro.</div>
+  <div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:14px 8px"><span class="sql-keyword">CREATE TABLE</span> jogo (
+  id               <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  titulo           <span class="sql-keyword">VARCHAR</span>(150) <span class="sql-keyword">NOT NULL</span>,
+  preco            <span class="sql-keyword">NUMERIC</span>(10,2) <span class="sql-keyword">CHECK</span> (preco &gt; 0),
+  data_lancamento  <span class="sql-keyword">DATE</span>,
+  ativo            <span class="sql-keyword">BOOLEAN</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-keyword">TRUE</span>
+);</div></div><div class="sv-ph">?</div></div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o preço não foi dito obrigatório, então fica sem NOT NULL. Cada requisito do enunciado virou <strong>um tipo ou uma constraint</strong>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>faça <strong>uma linha por coluna</strong>: nome, tipo e depois as constraints que o enunciado pede. Atenção: só é <strong>NOT NULL</strong> o que o texto diz "obrigatório".</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: DEFAULT, NOT NULL e NULL -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">⚙️</div>
+  <span class="sec-kicker">Valores</span>
+  <h1>DEFAULT, NOT NULL e NULL</h1>
+  <p>O que acontece quando o valor não é informado</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>DEFAULT: o Valor Padrão</h1>
+  <p>O <strong>DEFAULT</strong> só entra em ação quando o campo é <strong>omitido</strong> no INSERT. <span class="muted">(O INSERT é assunto do Dia 5; aqui ele só mostra o efeito.)</span></p>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- status tem valor padrão; data_cadastro usa a função NOW() (data e hora de agora)</span>
+<span class="sql-keyword">CREATE TABLE</span> cliente (
+  id             <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome           <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  status         <span class="sql-keyword">VARCHAR</span>(20)  <span class="sql-keyword">DEFAULT</span> 'ativo',
+  data_cadastro  <span class="sql-keyword">TIMESTAMP</span>    <span class="sql-keyword">DEFAULT</span> <span class="sql-keyword">NOW</span>()
+);
+
+<span class="sql-comment">-- o INSERT informa só o nome; o banco completa o resto</span>
+<span class="sql-keyword">INSERT INTO</span> cliente (nome) <span class="sql-keyword">VALUES</span> ('Ana');</div>
+  <div class="alert alert-info">Resultado gravado: <strong>nome = 'Ana'</strong>, <strong>status = 'ativo'</strong> e <strong>data_cadastro</strong> = a data e hora do momento. O <strong>id</strong> também foi gerado (SERIAL).</div>
+  <div class="alert alert-warning">Valores de DEFAULT comuns: <strong>'ativo'</strong> (texto), <strong>TRUE</strong> (booleano), <strong>0</strong> (número) e <strong>NOW()</strong> (momento atual). Sem sinal de igual: <code style="font-variant-ligatures:none">DEFAULT 0</code>, e não <code style="font-variant-ligatures:none">DEFAULT = 0</code>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>NOT NULL, NULL e UNIQUE</h1>
+  <p><strong>NULL</strong> significa <strong>"sem valor"</strong>: não é zero nem texto vazio. Veja o que acontece com a coluna <code style="font-variant-ligatures:none">status</code> do slide anterior:</p>
+  <table class="table-visual">
+    <tr><th>Situação</th><th>O que fica gravado em status</th></tr>
+    <tr><td>Campo <strong>omitido</strong> no INSERT</td><td>'ativo': o DEFAULT entra</td></tr>
+    <tr><td><strong>NULL</strong> informado, coluna <strong>sem</strong> NOT NULL</td><td>NULL: o banco aceita, o DEFAULT <strong>não</strong> entra</td></tr>
+    <tr><td><strong>NULL</strong> informado, coluna <strong>com</strong> NOT NULL</td><td>Erro: o banco rejeita</td></tr>
+  </table>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- NULL informado de propósito: o DEFAULT não é usado</span>
+<span class="sql-keyword">INSERT INTO</span> cliente (nome, status) <span class="sql-keyword">VALUES</span> ('Bia', <span class="sql-keyword">NULL</span>);</div>
+  <div class="alert alert-info">Para exigir um valor <strong>e</strong> ter padrão: <strong>VARCHAR(20) NOT NULL DEFAULT 'ativo'</strong>. Na <strong>UNIQUE</strong> vale a mesma ideia: vários NULL são permitidos, porque NULL não é igual a NULL.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: DEFAULT e NULL -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 9</span></div>
+  <h1>DEFAULT e NULL</h1>
+  <div class="sv-task">A tabela <strong>tarefa</strong> tem a coluna <code style="font-variant-ligatures:none">situacao VARCHAR(15) DEFAULT 'pendente'</code> (sem NOT NULL). O que fica gravado em <strong>situacao</strong> em cada INSERT?</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando</th><th>Sua resposta</th></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">INSERT INTO tarefa (titulo) VALUES ('Estudar');</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">'pendente'</span> o campo foi omitido: o DEFAULT entra.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">INSERT INTO tarefa (titulo, situacao) VALUES ('Revisar', 'concluida');</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">'concluida'</span> o valor informado vale mais que o padrão.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">INSERT INTO tarefa (titulo, situacao) VALUES ('Ler', NULL);</code></td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">NULL</span> informado de propósito: o banco aceita e o DEFAULT <strong>não</strong> entra.</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">E se a coluna fosse <code style="font-variant-ligatures:none">NOT NULL DEFAULT 'pendente'</code>, o 3º INSERT?</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Erro</span> o NOT NULL <strong>rejeita</strong> o NULL.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>DEFAULT preenche o que <strong>faltou</strong>; não corrige o que foi enviado. Para proibir o NULL de verdade, o que vale é o <strong>NOT NULL</strong>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pergunte, para cada INSERT: o campo foi <strong>omitido</strong> ou foi enviado um valor (mesmo NULL)? O DEFAULT só vale no primeiro caso.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Removendo tabelas -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🗑️</div>
+  <span class="sec-kicker">DROP e TRUNCATE</span>
+  <h1>Removendo tabelas</h1>
+  <p>Apagar a estrutura ou só os dados</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
   <h1>DROP TABLE</h1>
-  <p>Remove uma tabela <strong>permanentemente</strong> (estrutura + dados).</p>
-  <div class="code-block"><span class="sql-comment">-- Remove a tabela (erro se não existir)</span>
+  <p>Remove uma tabela <strong>permanentemente</strong>: a estrutura <strong>e</strong> todos os dados dela.</p>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- Remove a tabela (dá erro se ela não existir)</span>
 <span class="sql-keyword">DROP TABLE</span> curso;
 
-<span class="sql-comment">-- Remove apenas se existir (mais seguro)</span>
+<span class="sql-comment">-- Remove só se existir (não dá erro se já tiver sumido)</span>
 <span class="sql-keyword">DROP TABLE IF EXISTS</span> curso;</div>
-  <div class="alert alert-danger" style="margin-top:20px">
-    <strong>CUIDADO!</strong> DROP TABLE apaga TUDO: estrutura, dados, índices. Não tem "desfazer"! Sempre use <strong>IF EXISTS</strong> para evitar erros.
-  </div>
-  <div class="alert alert-warning" style="margin-top:10px">
-    No Dia 4 aprenderemos a usar <strong>FOREIGN KEY</strong> para conectar as tabelas que criamos hoje.
-  </div>
+  <table class="table-visual">
+    <tr><th>Situação</th><th>Resposta do PostgreSQL (resumo)</th></tr>
+    <tr><td><code style="font-variant-ligatures:none">DROP TABLE curso;</code> e a tabela <strong>não existe</strong></td><td><code style="font-variant-ligatures:none">ERROR: table "curso" does not exist</code></td></tr>
+    <tr><td><code style="font-variant-ligatures:none">DROP TABLE IF EXISTS curso;</code> e a tabela <strong>não existe</strong></td><td><code style="font-variant-ligatures:none">NOTICE: table "curso" does not exist, skipping</code> (só um aviso)</td></tr>
+  </table>
+  <div class="alert alert-danger"><strong>CUIDADO!</strong> DROP TABLE apaga estrutura, dados e índices. No pgAdmin não há "desfazer"! O <strong>IF EXISTS</strong> evita só o erro de tabela inexistente, não protege os dados.</div>
+  <div class="alert alert-warning">No Dia 4 aprenderemos a usar <strong>FOREIGN KEY</strong> para conectar as tabelas, e veremos o que muda ao apagar uma tabela que outras usam.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 11.5 — Pare e Pense: Criar Tabela -->
-<section class="slide">
-  <h1>Pare e Pense: Criar Tabela</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Imagine um sistema para uma Loja de Games. Escreva o SQL para criar a tabela "jogo".</strong>
-  </div>
-  <p>Ela deve ter: <strong>id</strong> (automático), <strong>titulo</strong> (texto obrigatório), <strong>preco</strong> (decimal ou numeric), <strong>data_lancamento</strong> e <strong>ativo</strong> (verdadeiro/falso, com padrão verdadeiro).</p>
-  <div class="fragment" style="margin-top:15px">
-    <div class="code-block"><span class="sql-keyword">CREATE TABLE</span> jogo (
-  id              <span class="sql-keyword">SERIAL PRIMARY KEY</span>,
-  titulo          <span class="sql-keyword">VARCHAR</span>(150) <span class="sql-keyword">NOT NULL</span>,
-  preco           <span class="sql-keyword">NUMERIC</span>(10,2),
-  data_lancamento <span class="sql-keyword">DATE</span>,
-  ativo           <span class="sql-keyword">BOOLEAN DEFAULT TRUE</span>
-);</div>
-  </div>
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
-</section>
-
-<!-- SLIDE 12 — CREATE TABLE IF NOT EXISTS + TRUNCATE -->
-<section class="slide">
-  <h1>Variações Importantes</h1>
-  <p>Dois comandos que evitam erros comuns no dia a dia:</p>
-  <div class="code-block"><span class="sql-comment">-- Cria a tabela SÓ SE ela ainda não existir (sem erro)</span>
+<section class="slide compact">
+  <h1>IF NOT EXISTS e TRUNCATE</h1>
+  <p>Dois recursos que evitam problemas no dia a dia:</p>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-comment">-- Cria a tabela SÓ SE ela ainda não existir (sem erro)</span>
 <span class="sql-keyword">CREATE TABLE IF NOT EXISTS</span> curso (
-  id   <span class="sql-keyword">SERIAL PRIMARY KEY</span>,
-  nome <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>
+  id    <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome  <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>
 );
 
 <span class="sql-comment">-- Apaga TODOS os dados, mas mantém a estrutura da tabela</span>
 <span class="sql-keyword">TRUNCATE TABLE</span> curso;</div>
-  <table class="table-visual" style="margin-top:18px">
+  <table class="table-visual">
     <tr><th>Comando</th><th>Remove estrutura?</th><th>Remove dados?</th></tr>
     <tr><td><strong>DROP TABLE</strong></td><td>Sim</td><td>Sim</td></tr>
-    <tr><td><strong>TRUNCATE TABLE</strong></td><td>Não</td><td>Sim</td></tr>
-    <tr><td><strong>DELETE</strong> (veremos depois)</td><td>Não</td><td>Parcialmente</td></tr>
+    <tr><td><strong>TRUNCATE TABLE</strong></td><td>Não</td><td>Sim, todos</td></tr>
+    <tr><td><strong>DELETE</strong> (veremos depois)</td><td>Não</td><td>Os que escolhermos</td></tr>
   </table>
+  <div class="alert alert-info">O <strong>IF NOT EXISTS</strong> deixa o script rodar várias vezes: se a tabela já existe, o comando é <strong>ignorado</strong> (um aviso, não um erro) e a tabela existente <strong>não é alterada</strong>. Lembre: ele vale para <strong>CREATE TABLE</strong>, não para CREATE DATABASE.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 13 — ALTER TABLE introdução -->
-<section class="slide">
-  <h1>ALTER TABLE — Modificando Tabelas</h1>
-  <p>E se precisarmos mudar uma tabela que já existe? Usamos <strong>ALTER TABLE</strong> — sem precisar recriar do zero.</p>
-  <div class="concept-grid">
-    <div class="concept-card">
-      <h3>ADD COLUMN</h3>
-      <p>Adiciona uma nova coluna à tabela</p>
-    </div>
-    <div class="concept-card">
-      <h3>DROP COLUMN</h3>
-      <p>Remove uma coluna existente</p>
-    </div>
-    <div class="concept-card">
-      <h3>RENAME COLUMN</h3>
-      <p>Renomeia uma coluna</p>
-    </div>
-    <div class="concept-card">
-      <h3>ALTER COLUMN</h3>
-      <p>Muda o tipo de dado de uma coluna</p>
-    </div>
-  </div>
-  <div class="alert alert-info" style="margin-top:15px">
-    ALTER TABLE é muito usado na vida real: sistemas evoluem e as tabelas precisam acompanhar!
+<!-- SUA VEZ + RESPOSTA: Remover, Esvaziar ou Recriar? -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 6 e 8</span></div>
+  <h1>Remover, Esvaziar ou Recriar?</h1>
+  <div class="sv-task">Uma <strong>oficina</strong> tem a tabela <strong>peca</strong>. Para cada situação, escolha o comando.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Situação</th><th>Seu comando</th></tr>
+    <tr><td style="width:38%">Quero <strong>apagar todas as linhas</strong>, mas manter a tabela para recarregar os dados</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">TRUNCATE TABLE</span> peca;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">Não preciso mais da tabela, e o script <strong>não pode falhar</strong> se ela já tiver sido apagada</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">DROP TABLE IF EXISTS</span> peca;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">O script de criação deve poder rodar <strong>duas vezes</strong> sem erro</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">CREATE TABLE IF NOT EXISTS</span> peca (...);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">A tabela <strong>peca</strong> existe e tem dados. O que faz <code style="font-variant-ligatures:none;">DROP TABLE IF EXISTS peca;</code>?</td><td><div class="sv-slot"><div class="fragment sv-fill "><span class="sv-chip">Apaga tudo</span> estrutura <strong>e</strong> dados. O IF EXISTS só evita o erro se a tabela não existir.</div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o <strong>IF [NOT] EXISTS</strong> evita o erro quando o script roda mais de uma vez, e o TRUNCATE esvazia sem perder as colunas e constraints.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pergunte primeiro: eu quero a <strong>tabela de volta</strong> (vazia) ou quero que ela <strong>deixe de existir</strong>? Depois: o script pode rodar de novo sem quebrar?</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 14 — ALTER TABLE exemplos -->
-<section class="slide">
-  <h1>ALTER TABLE — Na Prática</h1>
-  <div class="code-block"><span class="sql-comment">-- Adicionar coluna email à tabela aluno</span>
+<!-- TÍTULO: Erros comuns -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">⚠️</div>
+  <span class="sec-kicker">Cuidado</span>
+  <h1>Erros comuns</h1>
+  <p>Como ler e evitar mensagens de erro do PostgreSQL</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Erros Comuns ao Escrever DDL no PostgreSQL</h1>
+  <p>Cada banco tem o seu "dialeto". Estes escorregões aparecem o tempo todo:</p>
+  <table class="table-visual">
+    <tr><th>Escrito assim</th><th>Por que dá erro</th><th>Correto no PostgreSQL</th></tr>
+    <tr><td><code style="font-variant-ligatures:none">id AUTO_INCREMENT PRIMARY KEY</code></td><td>AUTO_INCREMENT é do MySQL</td><td><code style="font-variant-ligatures:none">id SERIAL PRIMARY KEY</code></td></tr>
+    <tr><td><code style="font-variant-ligatures:none">CREATE DATABASE IF NOT EXISTS loja;</code></td><td>O PostgreSQL não aceita IF NOT EXISTS no CREATE DATABASE (só em tabelas)</td><td><code style="font-variant-ligatures:none">CREATE DATABASE loja;</code></td></tr>
+    <tr><td><code style="font-variant-ligatures:none">nome VARCHAR(50)</code> ⏎ <code style="font-variant-ligatures:none">idade INT</code></td><td>Faltou a vírgula entre as colunas</td><td>Vírgula depois de cada coluna, menos da última</td></tr>
+    <tr><td><code style="font-variant-ligatures:none">idade INT CHECK idade &gt;= 18</code></td><td>O CHECK exige parênteses</td><td><code style="font-variant-ligatures:none">CHECK (idade &gt;= 18)</code></td></tr>
+    <tr><td><code style="font-variant-ligatures:none">status VARCHAR(20) DEFAULT "ativo"</code></td><td>Aspas duplas são para nomes de objetos, não para texto</td><td><code style="font-variant-ligatures:none">DEFAULT 'ativo'</code> (aspas simples)</td></tr>
+    <tr><td><code style="font-variant-ligatures:none">preco INT DEFAULT = 0</code></td><td>O DEFAULT não leva sinal de igual</td><td><code style="font-variant-ligatures:none">DEFAULT 0</code></td></tr>
+  </table>
+  <div class="alert alert-info">Em dúvida, compare com o que vimos: o PostgreSQL usa <strong>SERIAL</strong>, <strong>aspas simples</strong> para texto e <strong>parênteses</strong> no CHECK.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>O que o PostgreSQL Responde</h1>
+  <p>Ao executar, o pgAdmin mostra o resultado abaixo do editor. Saber ler a mensagem poupa muito tempo:</p>
+  <table class="table-visual">
+    <tr><th>O que aconteceu</th><th>Mensagem (resumo)</th><th>Como resolver</th></tr>
+    <tr><td>Erro de escrita (vírgula, parênteses, palavra errada)</td><td><code style="font-variant-ligatures:none">ERROR: syntax error at or near "..."</code></td><td>Olhe a <strong>linha e a posição</strong> indicadas: o problema está nelas ou logo antes</td></tr>
+    <tr><td>CREATE TABLE de uma tabela que já existe</td><td><code style="font-variant-ligatures:none">ERROR: relation "curso" already exists</code></td><td>Apagar antes (DROP) ou usar <strong>IF NOT EXISTS</strong></td></tr>
+    <tr><td>Mesmo comando, com IF NOT EXISTS</td><td><code style="font-variant-ligatures:none">NOTICE: relation "curso" already exists, skipping</code></td><td>Só um aviso: o comando foi ignorado</td></tr>
+    <tr><td>Tipo escrito errado</td><td><code style="font-variant-ligatures:none">ERROR: type "varchr" does not exist</code></td><td>Corrigir o nome do tipo</td></tr>
+  </table>
+  <div class="alert alert-info">Os comandos de um script rodam <strong>um depois do outro</strong>. Se um deles falha, leia a mensagem, corrija e execute de novo.</div>
+  <div class="alert alert-warning">O texto exato pode variar (versão e idioma do servidor), mas <strong>ERROR</strong> e <strong>NOTICE</strong> significam sempre a mesma coisa: erro (o comando não funcionou) e aviso.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SUA VEZ + RESPOSTA: Encontre os Erros -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 16</span></div>
+  <h1>Encontre os Erros</h1>
+  <div class="sv-task">O script de uma <strong>loja</strong> tem <strong>4 erros</strong> de PostgreSQL. Encontre e corrija cada um.</div>
+  <div class="sv-2col">
+    <div><div class="code-block" style="font-variant-ligatures:none;margin:0"><span class="sql-keyword">CREATE TABLE</span> produto (
+  id        <span class="sql-keyword">INT</span> <span class="sql-keyword">AUTO_INCREMENT</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome      <span class="sql-keyword">VARCHAR</span>(80) <span class="sql-keyword">NOT NULL</span>
+  preco     <span class="sql-keyword">NUMERIC</span>(8,2) <span class="sql-keyword">CHECK</span> (preco &gt; 0),
+  situacao  <span class="sql-keyword">VARCHAR</span>(10) <span class="sql-keyword">DEFAULT</span> "ativo",
+  estoque   <span class="sql-keyword">INT</span> <span class="sql-keyword">CHECK</span> estoque &gt;= 0
+);</div></div>
+    <div class="sv-ents">
+      <div class="concept-card sv-qcard"><h3>Erro 1 (linha 2)</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small"><code style="font-variant-ligatures:none;">AUTO_INCREMENT</code> é do MySQL. Correto: <strong>id SERIAL PRIMARY KEY</strong>.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>Erro 2 (linha 3)</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small"><strong>Faltou a vírgula</strong> depois de NOT NULL.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>Erro 3 (linha 5)</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">Texto com aspas duplas. Correto: <code style="font-variant-ligatures:none;">DEFAULT 'ativo'</code>.</p></div><div class="sv-ph">?</div></div></div>
+      <div class="concept-card sv-qcard"><h3>Erro 4 (linha 6)</h3><div class="sv-slot"><div class="fragment sv-fill "><p class="sv-small">CHECK sem parênteses. Correto: <code style="font-variant-ligatures:none;">CHECK (estoque &gt;= 0)</code>.</p></div><div class="sv-ph">?</div></div></div>
+    </div>
+  </div>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>quase todo erro de DDL é de <strong>dialeto ou pontuação</strong>. A mensagem do PostgreSQL aponta a linha e a posição: comece por elas.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>leia <strong>linha por linha</strong>: tipo existe no PostgreSQL? Há vírgula entre as colunas? Aspas simples no texto? Parênteses no CHECK?</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Modificando tabelas -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🔧</div>
+  <span class="sec-kicker">ALTER TABLE</span>
+  <h1>Modificando tabelas</h1>
+  <p>Evoluir a estrutura sem recriar do zero</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>ALTER TABLE: Modificando Tabelas</h1>
+  <p>E se precisarmos mudar uma tabela que <strong>já existe</strong> e já tem dados? Usamos <strong>ALTER TABLE</strong>, sem recriar do zero.</p>
+  <div class="concept-grid cols-4">
+    <div class="concept-card"><h3>ADD COLUMN</h3><p>Adiciona uma nova coluna à tabela</p></div>
+    <div class="concept-card"><h3>DROP COLUMN</h3><p>Remove uma coluna existente</p></div>
+    <div class="concept-card"><h3>RENAME COLUMN</h3><p>Renomeia uma coluna</p></div>
+    <div class="concept-card"><h3>ALTER COLUMN ... TYPE</h3><p>Muda o tipo de dado de uma coluna</p></div>
+  </div>
+  <div class="alert alert-info">Sistemas <strong>evoluem</strong>: surge um campo novo, um nome muda, um tipo precisa de mais espaço. O ALTER TABLE acompanha essas mudanças <strong>sem perder as linhas</strong>.</div>
+  <div class="alert alert-warning">A forma geral é sempre <strong>ALTER TABLE nome_da_tabela</strong> seguido da alteração. Como no CREATE TABLE, o comando termina em <strong>;</strong>.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>ALTER TABLE na Prática</h1>
+<div class="code-block" style="font-variant-ligatures:none;margin-top:0"><span class="sql-comment">-- Adicionar a coluna email à tabela aluno</span>
 <span class="sql-keyword">ALTER TABLE</span> aluno
   <span class="sql-keyword">ADD COLUMN</span> email <span class="sql-keyword">VARCHAR</span>(150);
 
 <span class="sql-comment">-- Adicionar coluna com valor padrão</span>
 <span class="sql-keyword">ALTER TABLE</span> aluno
-  <span class="sql-keyword">ADD COLUMN</span> ativo <span class="sql-keyword">BOOLEAN DEFAULT TRUE</span>;
+  <span class="sql-keyword">ADD COLUMN</span> ativo <span class="sql-keyword">BOOLEAN</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-keyword">TRUE</span>;
 
 <span class="sql-comment">-- Remover uma coluna</span>
 <span class="sql-keyword">ALTER TABLE</span> aluno
@@ -344,88 +694,87 @@
 <span class="sql-comment">-- Mudar o tipo de uma coluna</span>
 <span class="sql-keyword">ALTER TABLE</span> curso
   <span class="sql-keyword">ALTER COLUMN</span> carga_horaria <span class="sql-keyword">TYPE</span> <span class="sql-keyword">DECIMAL</span>(5,1);</div>
+  <div class="alert alert-info">Para mudar o tipo, a sintaxe do PostgreSQL é <strong>ALTER COLUMN ... TYPE</strong> (o <code style="font-variant-ligatures:none">MODIFY</code> do MySQL não existe aqui).</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 15 — Pare e Pense: ALTER TABLE -->
-<section class="slide">
-  <h1>Pare e Pense: ALTER TABLE</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>O sistema da universidade evoluiu. Escreva os comandos ALTER TABLE para cada situação:</strong>
+<section class="slide compact">
+  <h1>ALTER TABLE: Vários Ajustes e os Dados Existentes</h1>
+  <p>Dá para juntar várias alterações em <strong>um</strong> ALTER TABLE, separadas por <strong>vírgula</strong>:</p>
+<div class="code-block" style="font-variant-ligatures:none;"><span class="sql-keyword">ALTER TABLE</span> aluno
+  <span class="sql-keyword">ADD COLUMN</span> telefone <span class="sql-keyword">VARCHAR</span>(20),
+  <span class="sql-keyword">ADD COLUMN</span> data_nascimento <span class="sql-keyword">DATE</span>,
+  <span class="sql-keyword">DROP COLUMN</span> email;</div>
+  <p>E os dados que já estão na tabela?</p>
+  <div class="concept-grid cols-3">
+    <div class="concept-card"><h3>ADD COLUMN</h3><p>As linhas existentes ganham a coluna nova com <strong>NULL</strong> (ou com o <strong>DEFAULT</strong>, se houver). Com NOT NULL e sem DEFAULT, o comando <strong>falha</strong> se a tabela já tiver linhas.</p></div>
+    <div class="concept-card"><h3>RENAME / TYPE</h3><p>Os dados continuam lá. Ao mudar o tipo, os valores são convertidos; se algum não couber, o comando <strong>falha</strong>.</p></div>
+    <div class="concept-card"><h3>DROP COLUMN</h3><p>Apaga a coluna <strong>e todos os valores</strong> que estavam nela.</p></div>
   </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> Adicione o campo <strong>telefone</strong> (VARCHAR 20) na tabela <strong>docente</strong>
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ ALTER TABLE docente ADD COLUMN telefone VARCHAR(20);</strong>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> Renomeie a coluna <strong>titulacao</strong> para <strong>grau_academico</strong>
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ ALTER TABLE docente RENAME COLUMN titulacao TO grau_academico;</strong>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> Remova o campo <strong>telefone</strong> que acabou de ser adicionado
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ ALTER TABLE docente DROP COLUMN telefone;</strong>
-    </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>4.</strong> Mude o tipo da coluna <strong>carga_horaria</strong> de INT para DECIMAL(5,1)
-    </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ ALTER TABLE curso ALTER COLUMN carga_horaria TYPE DECIMAL(5,1);</strong>
-    </div>
-  </div>
+  <div class="alert alert-info">O ALTER TABLE <strong>nunca apaga linhas</strong>: ele só muda a estrutura da tabela.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 16 — Mini-Projeto: Schema completo -->
-<section class="slide">
-  <h1>Mini-Projeto: Sistema de Clínica</h1>
-  <div class="alert alert-warning" style="padding:15px; margin-bottom:15px">
-    <strong>Crie o schema completo de uma clínica médica no pgAdmin. Use tudo que aprendemos hoje!</strong>
-  </div>
-  <p>O sistema precisa das seguintes tabelas:</p>
-  <table class="table-visual">
-    <tr><th>Tabela</th><th>Campos obrigatórios</th><th>Regras</th></tr>
-    <tr>
-      <td><strong>medico</strong></td>
-      <td>id, nome, crm, especialidade</td>
-      <td>crm deve ser único</td>
-    </tr>
-    <tr>
-      <td><strong>paciente</strong></td>
-      <td>id, nome, data_nascimento, cpf</td>
-      <td>cpf deve ser único e obrigatório</td>
-    </tr>
-    <tr>
-      <td><strong>consulta</strong></td>
-      <td>id, data_consulta, valor, status</td>
-      <td>valor > 0; status com padrão 'agendada'</td>
-    </tr>
+<!-- SUA VEZ + RESPOSTA: Escreva o ALTER TABLE -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino das Questões 10, 11 e 14</span></div>
+  <h1>Escreva o ALTER TABLE</h1>
+  <div class="sv-task">Um <strong>cinema</strong> tem a tabela <strong>filme</strong> (id, titulo, duracao, classificacao, nota). Escreva o comando para cada mudança.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Mudança</th><th>Seu comando</th></tr>
+    <tr><td style="width:38%">Adicionar a coluna <strong>diretor</strong> (texto, até 100 caracteres)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">ALTER TABLE</span> filme <span class="sql-keyword">ADD COLUMN</span> diretor <span class="sql-keyword">VARCHAR</span>(100);</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">Renomear <strong>duracao</strong> para <strong>duracao_min</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">ALTER TABLE</span> filme <span class="sql-keyword">RENAME COLUMN</span> duracao <span class="sql-keyword">TO</span> duracao_min;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">Remover a coluna <strong>classificacao</strong></td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">ALTER TABLE</span> filme <span class="sql-keyword">DROP COLUMN</span> classificacao;</div></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%">Mudar o tipo de <strong>nota</strong> para NUMERIC(3,1)</td><td><div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:0;border:0"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:4px 14px"><span class="sql-keyword">ALTER TABLE</span> filme <span class="sql-keyword">ALTER COLUMN</span> nota <span class="sql-keyword">TYPE</span> <span class="sql-keyword">NUMERIC</span>(3,1);</div></div><div class="sv-ph">?</div></div></td></tr>
   </table>
-  <div class="alert alert-info" style="margin-top:12px">
-    Bônus: após criar as tabelas, use <strong>ALTER TABLE</strong> para adicionar o campo <strong>email</strong> na tabela <strong>paciente</strong>.
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>cada mudança tem a sua variação: <strong>ADD COLUMN</strong>, <strong>RENAME COLUMN ... TO</strong>, <strong>DROP COLUMN</strong> e <strong>ALTER COLUMN ... TYPE</strong>.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>pense no <strong>verbo</strong> da mudança (adicionar, renomear, remover, mudar o tipo) e escreva o comando completo: <strong>ALTER TABLE</strong> + tabela + a alteração.</span></div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 17 — Prática -->
-<section class="slide">
-  <h1>Vamos praticar?</h1>
-  <div class="concept-grid">
+<!-- SUA VEZ + RESPOSTA: Leia os ALTER TABLE -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Treino da Questão 12</span></div>
+  <h1>Leia os ALTER TABLE</h1>
+  <div class="sv-task">A tabela <strong>cliente</strong> começa com as colunas <strong>id, nome, telefone, cidade, ativo</strong>. Acompanhe os comandos, na ordem, e diga como ficam as colunas depois de cada um.</div>
+  <table class="table-visual sv-ans">
+    <tr><th>Comando executado</th><th>Colunas depois</th></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">ALTER TABLE cliente ADD COLUMN email VARCHAR(150);</code></td><td><div class="sv-slot"><div class="fragment sv-fill ">id, nome, telefone, cidade, ativo, <strong>email</strong></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">ALTER TABLE cliente DROP COLUMN telefone;</code></td><td><div class="sv-slot"><div class="fragment sv-fill ">id, nome, cidade, ativo, email <span class="muted">(telefone saiu)</span></div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">ALTER TABLE cliente RENAME COLUMN cidade TO municipio;</code></td><td><div class="sv-slot"><div class="fragment sv-fill ">id, nome, <strong>municipio</strong>, ativo, email</div><div class="sv-ph">?</div></div></td></tr>
+    <tr><td style="width:38%"><code style="font-variant-ligatures:none;">ALTER TABLE cliente ADD COLUMN criado_em TIMESTAMP DEFAULT NOW();</code></td><td><div class="sv-slot"><div class="fragment sv-fill ">id, nome, municipio, ativo, email, <strong>criado_em</strong></div><div class="sv-ph">?</div></div></td></tr>
+  </table>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>o resultado final é a soma de todos os comandos em sequência: <strong>id, nome, municipio, ativo, email, criado_em</strong>. Os dados das colunas que sobraram continuam lá.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>aplique os comandos <strong>um por vez</strong>, na ordem, e atualize a lista de colunas depois de cada um. Colunas novas entram no <strong>fim</strong>.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- TÍTULO: Exercícios -->
+<section class="slide slide-section sec-tema">
+  <div class="section-icon">🏁</div>
+  <span class="sec-kicker">Prática</span>
+  <h1>Exercícios</h1>
+  <p>Mini-projeto e lista online</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Vamos Praticar no pgAdmin</h1>
+  <p>Agora é com vocês, no <strong>Query Tool</strong>:</p>
+  <div class="concept-grid cols-2">
     <div class="concept-card">
       <div class="card-icon">1️⃣</div>
       <h3>Criar o Banco</h3>
-      <p>Crie o banco <strong>universidade</strong> usando a interface do pgAdmin ou via Query Tool.</p>
+      <p>Crie o banco <strong>universidade</strong> pela interface do pgAdmin ou pelo Query Tool.</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">2️⃣</div>
       <h3>Tabelas Básicas</h3>
-      <p>Escreva o SQL para criar as tabelas <strong>curso</strong> e <strong>docente</strong> mostradas hoje.</p>
+      <p>Escreva o SQL das tabelas <strong>curso</strong> e <strong>docente</strong> mostradas hoje.</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">3️⃣</div>
@@ -441,20 +790,98 @@
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE 18 — Resumo -->
-<section class="slide slide-title">
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <h1>Resumo do Dia 3</h1>
-  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.2rem">
-    <ul>
-      <li><strong>DDL:</strong> Comandos para criar e modificar estruturas (não os dados).</li>
-      <li><strong>CREATE DATABASE:</strong> Cria o contêiner principal.</li>
-      <li><strong>Tipos de Dados:</strong> SERIAL, VARCHAR, INT, NUMERIC, DATE, TIMESTAMP, BOOLEAN.</li>
-      <li><strong>CREATE TABLE / IF NOT EXISTS:</strong> Define a estrutura de cada entidade com segurança.</li>
-      <li><strong>Constraints:</strong> PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT garantem a integridade dos dados.</li>
-      <li><strong>ALTER TABLE:</strong> Evolui tabelas existentes sem recriar do zero (ADD, DROP, RENAME, ALTER COLUMN).</li>
-      <li><strong>DROP TABLE / TRUNCATE:</strong> Removem estrutura ou apenas dados — irreversíveis!</li>
-    </ul>
+<section class="slide compact">
+  <h1>Mini-Projeto: Sistema de Clínica</h1>
+  <div class="alert alert-warning"><strong>Crie o schema de uma clínica médica no pgAdmin. Use tudo que aprendemos hoje!</strong></div>
+  <p>O sistema precisa das seguintes tabelas:</p>
+  <table class="table-visual">
+    <tr><th>Tabela</th><th>Campos</th><th>Regras</th></tr>
+    <tr><td><strong>medico</strong></td><td>id, nome, crm, especialidade</td><td>crm deve ser único</td></tr>
+    <tr><td><strong>paciente</strong></td><td>id, nome, data_nascimento, cpf</td><td>cpf deve ser único e obrigatório</td></tr>
+    <tr><td><strong>consulta</strong></td><td>id, data_consulta, valor, status</td><td>valor &gt; 0; status com padrão 'agendada'</td></tr>
+  </table>
+  <div class="alert alert-info">Bônus: depois de criar as tabelas, use <strong>ALTER TABLE</strong> para adicionar o campo <strong>email</strong> na tabela <strong>paciente</strong>.</div>
+  <div class="alert alert-info">Dica: escreva um <strong>script</strong> no Query Tool, com <strong>DROP TABLE IF EXISTS</strong> antes de cada CREATE TABLE, para poder rodá-lo de novo se errar.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- MINI-PROJETO: solução (revelar) -->
+<section class="slide compact">
+  <div class="sv-bar"><span class="sv-tag sv-tag-q">Sua vez</span><span class="sv-tag sv-tag-a">Resposta</span><span class="sv-q">Mini-projeto</span></div>
+  <h1>Mini-Projeto: uma Possível Solução</h1>
+  <div class="sv-task">Compare com o seu script. Há outras soluções corretas: o importante é cada regra do enunciado ter virado um tipo ou uma constraint.</div>
+  <div class="sv-row2">
+    <div>
+      <div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:14px 8px"><span class="sql-keyword">CREATE TABLE</span> medico (
+  id             <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome           <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  crm            <span class="sql-keyword">VARCHAR</span>(20)  <span class="sql-keyword">NOT NULL</span> <span class="sql-keyword">UNIQUE</span>,
+  especialidade  <span class="sql-keyword">VARCHAR</span>(60)  <span class="sql-keyword">NOT NULL</span>
+);</div></div><div class="sv-ph">?</div></div>
+      <div style="height:8px"></div>
+      <div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:14px 8px"><span class="sql-keyword">CREATE TABLE</span> paciente (
+  id               <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  nome             <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,
+  data_nascimento  <span class="sql-keyword">DATE</span> <span class="sql-keyword">NOT NULL</span>,
+  cpf              <span class="sql-keyword">CHAR</span>(14) <span class="sql-keyword">NOT NULL</span> <span class="sql-keyword">UNIQUE</span>
+);</div></div><div class="sv-ph">?</div></div>
+    </div>
+    <div>
+      <div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:14px 8px"><span class="sql-keyword">CREATE TABLE</span> consulta (
+  id             <span class="sql-keyword">SERIAL</span> <span class="sql-keyword">PRIMARY KEY</span>,
+  data_consulta  <span class="sql-keyword">TIMESTAMP</span> <span class="sql-keyword">NOT NULL</span>,
+  valor          <span class="sql-keyword">NUMERIC</span>(8,2) <span class="sql-keyword">NOT NULL</span>
+                 <span class="sql-keyword">CHECK</span> (valor &gt; 0),
+  status         <span class="sql-keyword">VARCHAR</span>(20) <span class="sql-keyword">NOT NULL</span>
+                 <span class="sql-keyword">DEFAULT</span> 'agendada'
+);</div></div><div class="sv-ph">?</div></div>
+      <div style="height:8px"></div>
+      <div class="sv-slot"><div class="fragment sv-fill " style="display:block;padding:4px"><div class="code-block" style="font-variant-ligatures:none;margin:0;padding:14px 8px"><span class="sql-comment">-- Bônus</span>
+<span class="sql-keyword">ALTER TABLE</span> paciente
+  <span class="sql-keyword">ADD COLUMN</span> email <span class="sql-keyword">VARCHAR</span>(150);</div></div><div class="sv-ph">?</div></div>
+    </div>
   </div>
-  <p style="margin-top:25px; color:var(--text-secondary); font-size:1.1rem; font-weight:bold;">Amanhã: Relacionamentos com FOREIGN KEY! 🔗</p>
+  <div class="sv-slot sv-swap">
+    <div class="sv-why fragment"><b class="lbl">Por quê</b><span>cpf e crm levam <strong>UNIQUE</strong>; valor leva <strong>CHECK (valor &gt; 0)</strong>; status leva <strong>DEFAULT 'agendada'</strong>. As ligações entre consulta, médico e paciente (FOREIGN KEY) ficam para o Dia 4.</span></div>
+    <div class="sv-dica"><b class="lbl">Por onde começar</b><span>uma tabela por vez: nome, tipo e depois as constraints de cada regra.</span></div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Resumo -->
+<section class="slide compact">
+  <h1>Resumo do Dia 3</h1>
+  <ul>
+    <li><strong>DDL:</strong> CREATE, ALTER e DROP definem a estrutura (não os dados). No pgAdmin, cada comando vale na hora.</li>
+    <li><strong>CREATE / DROP DATABASE:</strong> criam e apagam o contêiner principal (não existe IF NOT EXISTS no CREATE DATABASE).</li>
+    <li><strong>Tipos de dados:</strong> SERIAL, INT, VARCHAR, CHAR, TEXT, DECIMAL/NUMERIC, DATE, TIMESTAMP, BOOLEAN.</li>
+    <li><strong>CREATE TABLE:</strong> uma linha por coluna, com nome, tipo e constraints.</li>
+    <li><strong>Constraints:</strong> PRIMARY KEY, NOT NULL, UNIQUE, CHECK (com parênteses), DEFAULT. O padrão só vale quando o campo é omitido.</li>
+    <li><strong>DROP TABLE, TRUNCATE e IF [NOT] EXISTS:</strong> remover tudo, esvaziar, ou evitar erro em scripts repetidos.</li>
+    <li><strong>ALTER TABLE:</strong> ADD, DROP, RENAME e ALTER COLUMN ... TYPE, sem recriar a tabela e sem apagar linhas.</li>
+  </ul>
+  <div class="alert alert-info"><strong>Amanhã:</strong> relacionamentos com <strong>FOREIGN KEY</strong>, para conectar as tabelas que criamos hoje.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- Pratique no Sistema -->
+<section class="slide compact">
+  <h1>Pratique no Sistema: Lista do Dia 3</h1>
+  <p class="muted">As 20 questões da lista online (<strong>exercicios.levelfy.com.br</strong>) usam o que vimos hoje. Os "Sua vez" são <strong>treinos</strong>; a lista é a avaliação.</p>
+  <table class="table-visual">
+    <tr><th>Questões</th><th>Assunto</th><th>Onde praticamos hoje</th></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q1</span></td><td>Comandos DDL</td><td class="where">Slides 7 e 11</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q2</span> <span class="sv-q">Q3</span></td><td>Tipos de dados</td><td class="where">Slides 14, 15 e 16</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q4</span></td><td>Constraints</td><td class="where">Slides 20, 21 e 22</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q5</span></td><td>Leitura de CREATE TABLE</td><td class="where">Slides 18, 19 e 23</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q7</span> <span class="sv-q">Q13</span> <span class="sv-q">Q15</span> <span class="sv-q">Q17</span></td><td>Escrever CREATE TABLE (livro, autor, membro, empréstimo)</td><td class="where">Slides 18, 19, 20 e 24</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q6</span> <span class="sv-q">Q8</span></td><td>DROP, TRUNCATE e IF NOT EXISTS</td><td class="where">Slides 30, 31 e 32</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q9</span></td><td>DEFAULT, NOT NULL e NULL</td><td class="where">Slides 26, 27 e 28</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q10</span> <span class="sv-q">Q11</span> <span class="sv-q">Q12</span> <span class="sv-q">Q14</span></td><td>ALTER TABLE: escrever e ler os comandos</td><td class="where">Slides 39, 40, 41 e 42</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q16</span></td><td>Encontrar erros em um CREATE TABLE</td><td class="where">Slides 34, 35 e 36</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q18</span></td><td>Verdadeiro ou falso sobre DDL e ALTER TABLE</td><td class="where">Slides 14, 27, 31 e 40</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q19</span></td><td>Script de setup: IF NOT EXISTS e ordem das tabelas</td><td class="where">Slides 8, 10, 12 e 31</td></tr>
+    <tr><td class="sv-q-wrap"><span class="sv-q">Q20</span></td><td>Schema completo: delivery</td><td class="where">Slides 19, 20, 45 e 46</td></tr>
+  </table>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
