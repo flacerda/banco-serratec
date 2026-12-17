@@ -9854,5 +9854,156 @@ WHERE e.devolvido = FALSE
 
   <div id="pacing-dot" style="position:fixed;bottom:14px;left:14px;width:14px;height:14px;border-radius:50%;background:#aaa;opacity:0.85;z-index:99999;pointer-events:none;transition:background 0.5s;box-shadow:0 0 0 2px rgba(255,255,255,0.15);"></div>
 
+  <!-- Sorteio de aluno nos exercicios (so aparece para o professor logado; usa a chamada da aula) -->
+  <style>
+    #sa-btn { position: fixed; right: 22px; bottom: 108px; z-index: 9000; display: none; align-items: center; gap: 8px;
+      padding: 12px 20px; border: 0; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 1.05rem; line-height: 1; font-family: inherit; color: #0d1117;
+      background: var(--accent, #58a6ff); box-shadow: 0 6px 22px rgba(0,0,0,.45); }
+    #sa-btn.on { display: inline-flex; }
+    #sa-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    #sa-overlay { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center;
+      background: rgba(5,8,14,.86); backdrop-filter: blur(4px); }
+    #sa-overlay.on { display: flex; }
+    #sa-card { width: min(820px, 92vw); padding: 38px 40px 30px; border-radius: 22px; text-align: center;
+      background: #161b22; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 80px rgba(0,0,0,.6); }
+    #sa-kicker { font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; color: #8b949e; margin-bottom: 18px; }
+    #sa-nome { min-height: 1.3em; font-size: clamp(2.2rem, 6.4vw, 4.4rem); font-weight: 800; line-height: 1.12; color: #e6edf3; word-break: break-word; }
+    #sa-nome.roda { color: #8b949e; }
+    #sa-nome.fim { color: #3fb950; animation: sa-pop .5s ease-out; }
+    @keyframes sa-pop { 0% { transform: scale(.7); opacity: .3; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+    #sa-msg { min-height: 1.5em; margin-top: 16px; font-size: 1.1rem; color: #8b949e; }
+    #sa-acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+    #sa-acoes button { padding: 12px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); cursor: pointer;
+      font-weight: 700; font-size: 1.05rem; line-height: 1; font-family: inherit; color: #e6edf3; background: rgba(255,255,255,.07); }
+    #sa-acoes button.main { background: var(--accent, #58a6ff); color: #0d1117; border-color: transparent; }
+    #sa-acoes button:disabled { opacity: .45; cursor: default; }
+    #sa-rodape { margin-top: 20px; font-size: .95rem; color: #6e7681; }
+    #sa-rodape a { color: #8b949e; cursor: pointer; text-decoration: underline; }
+    @media print { #sa-btn, #sa-overlay { display: none !important; } }
+  </style>
+  <button id="sa-btn" type="button" title="Sortear um aluno presente (S)">🎲 Sortear aluno</button>
+  <div id="sa-overlay" role="dialog" aria-modal="true" aria-label="Sorteio de aluno">
+    <div id="sa-card">
+      <div id="sa-kicker">Quem responde?</div>
+      <div id="sa-nome">—</div>
+      <div id="sa-msg"></div>
+      <div id="sa-acoes">
+        <button type="button" id="sa-outro" class="main">Sortear outro</button>
+        <button type="button" id="sa-fechar">Fechar</button>
+      </div>
+      <div id="sa-rodape"></div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('sa-btn'), ov = document.getElementById('sa-overlay');
+    var elNome = document.getElementById('sa-nome'), elMsg = document.getElementById('sa-msg');
+    var elRod = document.getElementById('sa-rodape'), btnOutro = document.getElementById('sa-outro');
+    var liberado = null, girando = false, cache = [];
+    var MINUSC = { de: 1, da: 1, do: 1, das: 1, dos: 1, e: 1 };
+
+    function aulaDoHash() { var m = /^#day(\d+)s/.exec(location.hash); return m ? parseInt(m[1], 10) : null; }
+    function bonito(n) {
+      return String(n).toLowerCase().split(/\s+/).map(function (p, i) {
+        return i > 0 && MINUSC[p] ? p : p.charAt(0).toUpperCase() + p.slice(1);
+      }).join(' ');
+    }
+    function exercicio(s) {
+      if (!s) return false;
+      if (s.querySelector('.sv-tag-q')) return true;
+      var h = s.querySelector('h1'); var t = h ? h.textContent.trim() : '';
+      return /^(Pare e Pense|Miss[aã]o)/i.test(t);
+    }
+    function chave(aula) { return 'sorteio-aluno-aula' + aula; }
+    function lerSorteados(aula) { try { return JSON.parse(sessionStorage.getItem(chave(aula)) || '[]'); } catch (e) { return []; } }
+    function gravarSorteados(aula, ids) { try { sessionStorage.setItem(chave(aula), JSON.stringify(ids)); } catch (e) {} }
+    function aleatorio(n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+
+    function buscar(aula) {
+      return fetch('/api/professor/chamada?aula=' + aula, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('sem acesso'); return r.json(); })
+        .then(function (d) { return (d.alunos || []).filter(function (a) { return a.presente; }); });
+    }
+
+    function atualizarBotao() {
+      var ativo = document.querySelector('.slide.active');
+      var aula = aulaDoHash();
+      btn.classList.toggle('on', !!(liberado && aula && exercicio(ativo)));
+    }
+    function testarAcesso() {
+      var aula = aulaDoHash();
+      if (!aula || liberado !== null) return atualizarBotao();
+      buscar(aula).then(function () { liberado = true; atualizarBotao(); }, function () { liberado = false; atualizarBotao(); });
+    }
+
+    function abrir() { ov.classList.add('on'); sortear(); }
+    function fechar() { ov.classList.remove('on'); girando = false; }
+
+    function sortear() {
+      if (girando) return;
+      var aula = aulaDoHash(); if (!aula) return;
+      girando = true; btnOutro.disabled = true;
+      elNome.className = 'roda'; elNome.textContent = '…'; elMsg.textContent = ''; elRod.textContent = '';
+      buscar(aula).then(function (presentes) {
+        cache = presentes;
+        if (!presentes.length) {
+          elNome.className = ''; elNome.textContent = 'Ninguém presente';
+          elMsg.textContent = 'Faça a chamada da aula ' + aula + ' no painel do professor (aba Chamada) e tente de novo.';
+          girando = false; btnOutro.disabled = false; return;
+        }
+        var feitos = lerSorteados(aula);
+        var ids = presentes.map(function (a) { return a.id; });
+        var pool = presentes.filter(function (a) { return feitos.indexOf(a.id) < 0; });
+        var nova = false;
+        if (!pool.length) { feitos = []; pool = presentes.slice(); nova = true; }
+        var vencedor = pool[aleatorio(pool.length)];
+        feitos = feitos.filter(function (id) { return ids.indexOf(id) >= 0; }); feitos.push(vencedor.id);
+        gravarSorteados(aula, feitos);
+        var passos = 20, i = 0;
+        (function tick() {
+          if (!ov.classList.contains('on')) { girando = false; return; }
+          if (i < passos) {
+            elNome.textContent = bonito(presentes[aleatorio(presentes.length)].nome);
+            i++; setTimeout(tick, 45 + i * i * 0.6);
+          } else {
+            elNome.className = 'fim'; elNome.textContent = bonito(vencedor.nome);
+            elMsg.textContent = nova ? 'Todos já foram sorteados: começou uma nova rodada.' : '';
+            elRod.innerHTML = feitos.length + ' de ' + presentes.length + ' presentes já sorteados nesta aula · <a id="sa-zerar">zerar rodada</a>';
+            var z = document.getElementById('sa-zerar');
+            if (z) z.onclick = function () { gravarSorteados(aula, []); elRod.textContent = 'Rodada zerada.'; };
+            girando = false; btnOutro.disabled = false;
+          }
+        })();
+      }, function () {
+        if (cache.length) { elMsg.textContent = 'Sem conexão: usando a lista da última busca.'; }
+        elNome.className = ''; elNome.textContent = 'Sem acesso à chamada';
+        elMsg.textContent = 'Entre como professor em /professor e abra os slides de lá.';
+        girando = false; btnOutro.disabled = false;
+      });
+    }
+
+    btn.addEventListener('click', abrir);
+    btnOutro.addEventListener('click', sortear);
+    document.getElementById('sa-fechar').addEventListener('click', fechar);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fechar(); });
+    window.addEventListener('keydown', function (e) {
+      if (ov.classList.contains('on')) {
+        if (e.key === 'Escape') fechar();
+        else if (e.key === 'Enter' || e.key === ' ') sortear();
+        e.stopImmediatePropagation(); e.preventDefault(); return;
+      }
+      if ((e.key === 's' || e.key === 'S') && btn.classList.contains('on') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) {
+        e.preventDefault(); e.stopImmediatePropagation(); abrir();
+      }
+    }, true);
+
+    var alvo = document.querySelector('.slide-container');
+    if (alvo) new MutationObserver(atualizarBotao).observe(alvo, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('hashchange', function () { atualizarBotao(); });
+    testarAcesso();
+    setInterval(function () { testarAcesso(); atualizarBotao(); }, 1500);
+  })();
+  </script>
+
 </body>
 </html>
