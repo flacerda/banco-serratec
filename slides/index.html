@@ -7653,27 +7653,42 @@ COMMIT;</div>
 <!-- SLIDE 8 — Pare e Pense: JOINs -->
 <section class="slide">
   <h1>Pare e Pense: JOINs</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Qual tipo de JOIN usar em cada cenário?</strong>
+  <div class="alert alert-warning" style="padding:14px 20px; margin-bottom:10px">
+    <strong style="font-size:1.25rem">Qual tipo de JOIN usar em cada cenário?</strong>
   </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> Listar <strong>todos os cursos</strong>, mesmo os que não têm alunos
+  <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px">
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.3rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+      <span>Listar <strong>todos os cursos</strong>, mesmo os que não têm alunos</span>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ LEFT JOIN</strong> <span style="color:var(--text-secondary)">— Traz todos da tabela da esquerda (curso), mesmo sem correspondência</span>
+    <div class="fragment" style="padding:8px 20px 8px 28px; display:flex; align-items:center; gap:18px; margin-bottom:10px">
+      <svg viewBox="0 0 114 64" width="104" height="58" aria-hidden="true" style="flex-shrink:0"><defs><clipPath id="cA-left"><circle cx="42" cy="32" r="26"/></clipPath></defs><circle cx="42" cy="32" r="26" fill="#50fa7b"/><circle cx="72" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="42" cy="32" r="26" fill="none" stroke="#50fa7b" stroke-width="2"/></svg>
+      <div>
+        <div style="color:#50fa7b; font-weight:800; font-size:1.3rem; font-family:'Consolas','Courier New',monospace">→ LEFT JOIN</div>
+        <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Traz <strong>todos</strong> da tabela da esquerda (curso), mesmo sem correspondência</div>
+      </div>
     </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> Listar apenas alunos que <strong>têm curso</strong> vinculado
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.3rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+      <span>Listar apenas alunos que <strong>têm curso</strong> vinculado</span>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ INNER JOIN</strong> <span style="color:var(--text-secondary)">— Retorna apenas registros com correspondência em ambas as tabelas</span>
+    <div class="fragment" style="padding:8px 20px 8px 28px; display:flex; align-items:center; gap:18px; margin-bottom:10px">
+      <svg viewBox="0 0 114 64" width="104" height="58" aria-hidden="true" style="flex-shrink:0"><defs><clipPath id="cA-inner"><circle cx="42" cy="32" r="26"/></clipPath></defs><circle cx="42" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="72" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="72" cy="32" r="26" fill="#50fa7b" clip-path="url(#cA-inner)"/></svg>
+      <div>
+        <div style="color:#50fa7b; font-weight:800; font-size:1.3rem; font-family:'Consolas','Courier New',monospace">→ INNER JOIN</div>
+        <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Retorna apenas registros com <strong>correspondência</strong> em ambas as tabelas</div>
+      </div>
     </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> Encontrar cursos que <strong>não têm nenhum aluno</strong>
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.3rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+      <span>Encontrar cursos que <strong>não têm nenhum aluno</strong></span>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ LEFT JOIN + WHERE ... IS NULL</strong> <span style="color:var(--text-secondary)">— Filtra os que não tiveram correspondência</span>
+    <div class="fragment" style="padding:8px 20px 8px 28px; display:flex; align-items:center; gap:18px; margin-bottom:10px">
+      <svg viewBox="0 0 114 64" width="104" height="58" aria-hidden="true" style="flex-shrink:0"><defs><clipPath id="cA-leftnull"><circle cx="42" cy="32" r="26"/></clipPath></defs><circle cx="42" cy="32" r="26" fill="#50fa7b"/><circle cx="72" cy="32" r="26" fill="#1a1a2e" clip-path="url(#cA-leftnull)"/><circle cx="72" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="42" cy="32" r="26" fill="none" stroke="#50fa7b" stroke-width="2"/></svg>
+      <div>
+        <div style="color:#50fa7b; font-weight:800; font-size:1.3rem; font-family:'Consolas','Courier New',monospace">→ LEFT JOIN + WHERE ... IS NULL</div>
+        <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Traz a esquerda e <strong>filtra</strong> os que não tiveram correspondência</div>
+      </div>
     </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
@@ -7791,22 +7806,28 @@ COMMIT;</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE — Lista de Exercícios Dia 7 (para download) -->
-<section class="slide slide-title">
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <div class="day-badge">Dia 7</div>
-  <h1>Lista de Exercícios</h1>
-  <h2>20 questões práticas sobre JOINs e Subconsultas</h2>
-  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
-    <a href="../exercises/day07-exercicios.pdf" target="_blank"
-       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
-      📄 Abrir Exercícios
-    </a>
-    <a href="../exercises/day07-gabarito.pdf" target="_blank"
-       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
-      🔒 Abrir Gabarito
-    </a>
+<!-- Lista de Exercícios (sistema online) -->
+<section class="slide compact">
+  <h1>Lista de Exercícios — Aula 6</h1>
+  <p class="muted">Pratiquem o que vimos hoje respondendo a lista da Aula 6 no sistema online: <strong>exercicios.levelfy.com.br</strong></p>
+  <div class="concept-grid cols-3">
+    <div class="concept-card">
+      <h3>DQL</h3>
+      <p>SELECT, WHERE, LIKE, ORDER BY, funções (Q1 a Q30)</p>
+    </div>
+    <div class="concept-card">
+      <h3>JOINs</h3>
+      <p>INNER, LEFT, RIGHT, aliases e multi-JOIN (J1 a J14, J18 a J20)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Subconsultas</h3>
+      <p>Ideia da subconsulta (J14). A prática fica para amanhã</p>
+    </div>
   </div>
+  <div class="alert alert-info">
+    🌐 Acessem <strong>exercicios.levelfy.com.br</strong> e abram a lista da <strong>Aula 6</strong>: são 47 questões, que cobrem DQL e JOINs.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <!-- SLIDE 16 — Resumo -->
@@ -8036,27 +8057,42 @@ COMMIT;</div>
 <!-- SLIDE 8 — Pare e Pense: JOINs -->
 <section class="slide">
   <h1>Pare e Pense: JOINs</h1>
-  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
-    <strong>Qual tipo de JOIN usar em cada cenário?</strong>
+  <div class="alert alert-warning" style="padding:14px 20px; margin-bottom:10px">
+    <strong style="font-size:1.25rem">Qual tipo de JOIN usar em cada cenário?</strong>
   </div>
-  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>1.</strong> Listar <strong>todos os cursos</strong>, mesmo os que não têm alunos
+  <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px">
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.3rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+      <span>Listar <strong>todos os cursos</strong>, mesmo os que não têm alunos</span>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ LEFT JOIN</strong> <span style="color:var(--text-secondary)">— Traz todos da tabela da esquerda (curso), mesmo sem correspondência</span>
+    <div class="fragment" style="padding:8px 20px 8px 28px; display:flex; align-items:center; gap:18px; margin-bottom:10px">
+      <svg viewBox="0 0 114 64" width="104" height="58" aria-hidden="true" style="flex-shrink:0"><defs><clipPath id="cA-left"><circle cx="42" cy="32" r="26"/></clipPath></defs><circle cx="42" cy="32" r="26" fill="#50fa7b"/><circle cx="72" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="42" cy="32" r="26" fill="none" stroke="#50fa7b" stroke-width="2"/></svg>
+      <div>
+        <div style="color:#50fa7b; font-weight:800; font-size:1.3rem; font-family:'Consolas','Courier New',monospace">→ LEFT JOIN</div>
+        <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Traz <strong>todos</strong> da tabela da esquerda (curso), mesmo sem correspondência</div>
+      </div>
     </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>2.</strong> Listar apenas alunos que <strong>têm curso</strong> vinculado
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.3rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+      <span>Listar apenas alunos que <strong>têm curso</strong> vinculado</span>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ INNER JOIN</strong> <span style="color:var(--text-secondary)">— Retorna apenas registros com correspondência em ambas as tabelas</span>
+    <div class="fragment" style="padding:8px 20px 8px 28px; display:flex; align-items:center; gap:18px; margin-bottom:10px">
+      <svg viewBox="0 0 114 64" width="104" height="58" aria-hidden="true" style="flex-shrink:0"><defs><clipPath id="cA-inner"><circle cx="42" cy="32" r="26"/></clipPath></defs><circle cx="42" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="72" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="72" cy="32" r="26" fill="#50fa7b" clip-path="url(#cA-inner)"/></svg>
+      <div>
+        <div style="color:#50fa7b; font-weight:800; font-size:1.3rem; font-family:'Consolas','Courier New',monospace">→ INNER JOIN</div>
+        <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Retorna apenas registros com <strong>correspondência</strong> em ambas as tabelas</div>
+      </div>
     </div>
-    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
-      <strong>3.</strong> Encontrar cursos que <strong>não têm nenhum aluno</strong>
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.3rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+      <span>Encontrar cursos que <strong>não têm nenhum aluno</strong></span>
     </div>
-    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
-      <strong style="color:#50fa7b">→ LEFT JOIN + WHERE ... IS NULL</strong> <span style="color:var(--text-secondary)">— Filtra os que não tiveram correspondência</span>
+    <div class="fragment" style="padding:8px 20px 8px 28px; display:flex; align-items:center; gap:18px; margin-bottom:10px">
+      <svg viewBox="0 0 114 64" width="104" height="58" aria-hidden="true" style="flex-shrink:0"><defs><clipPath id="cA-leftnull"><circle cx="42" cy="32" r="26"/></clipPath></defs><circle cx="42" cy="32" r="26" fill="#50fa7b"/><circle cx="72" cy="32" r="26" fill="#1a1a2e" clip-path="url(#cA-leftnull)"/><circle cx="72" cy="32" r="26" fill="none" stroke="#a8a8b3" stroke-width="2"/><circle cx="42" cy="32" r="26" fill="none" stroke="#50fa7b" stroke-width="2"/></svg>
+      <div>
+        <div style="color:#50fa7b; font-weight:800; font-size:1.3rem; font-family:'Consolas','Courier New',monospace">→ LEFT JOIN + WHERE ... IS NULL</div>
+        <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Traz a esquerda e <strong>filtra</strong> os que não tiveram correspondência</div>
+      </div>
     </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
@@ -8174,22 +8210,28 @@ COMMIT;</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE — Lista de Exercícios Dia 7 (para download) -->
-<section class="slide slide-title">
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <div class="day-badge">Dia 7</div>
-  <h1>Lista de Exercícios</h1>
-  <h2>20 questões práticas sobre JOINs e Subconsultas</h2>
-  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
-    <a href="../exercises/day07-exercicios.pdf" target="_blank"
-       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
-      📄 Abrir Exercícios
-    </a>
-    <a href="../exercises/day07-gabarito.pdf" target="_blank"
-       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
-      🔒 Abrir Gabarito
-    </a>
+<!-- Lista de Exercícios (sistema online) -->
+<section class="slide compact">
+  <h1>Lista de Exercícios — Aula 6</h1>
+  <p class="muted">Pratiquem o que vimos hoje respondendo a lista da Aula 6 no sistema online: <strong>exercicios.levelfy.com.br</strong></p>
+  <div class="concept-grid cols-3">
+    <div class="concept-card">
+      <h3>DQL</h3>
+      <p>SELECT, WHERE, LIKE, ORDER BY, funções (Q1 a Q30)</p>
+    </div>
+    <div class="concept-card">
+      <h3>JOINs</h3>
+      <p>INNER, LEFT, RIGHT, aliases e multi-JOIN (J1 a J14, J18 a J20)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Subconsultas</h3>
+      <p>Ideia da subconsulta (J14). A prática fica para amanhã</p>
+    </div>
   </div>
+  <div class="alert alert-info">
+    🌐 Acessem <strong>exercicios.levelfy.com.br</strong> e abram a lista da <strong>Aula 6</strong>: são 47 questões, que cobrem DQL e JOINs.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <!-- SLIDE 16 — Resumo -->
@@ -8632,22 +8674,32 @@ COMMIT;</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
-<!-- SLIDE — Lista de Exercícios Dia 8 (para download) -->
-<section class="slide slide-title">
-  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <div class="day-badge">Dia 8</div>
-  <h1>Lista de Exercícios</h1>
-  <h2>20 questões sobre Agregação, CASE e Views</h2>
-  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
-    <a href="../exercises/day08-exercicios.pdf" target="_blank"
-       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
-      📄 Abrir Exercícios
-    </a>
-    <a href="../exercises/day08-gabarito.pdf" target="_blank"
-       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
-      🔒 Abrir Gabarito
-    </a>
+<!-- Lista de Exercícios (sistema online) -->
+<section class="slide compact">
+  <h1>Lista de Exercícios — Aula 8</h1>
+  <p class="muted">Pratiquem o que vimos hoje respondendo a lista da Aula 8 no sistema online: <strong>exercicios.levelfy.com.br</strong></p>
+  <div class="concept-grid cols-4">
+    <div class="concept-card">
+      <h3>Subconsultas</h3>
+      <p>IN, NOT IN e valor único com MAX (S1 a S3)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Agregação</h3>
+      <p>COUNT, SUM, AVG, MIN, MAX, GROUP BY e HAVING (Q1 a Q13)</p>
+    </div>
+    <div class="concept-card">
+      <h3>CASE e COALESCE</h3>
+      <p>Lógica condicional e tratamento de NULL (Q14 e Q15)</p>
+    </div>
+    <div class="concept-card">
+      <h3>Índices e Views</h3>
+      <p>CREATE INDEX e CREATE VIEW (Q17 a Q19)</p>
+    </div>
   </div>
+  <div class="alert alert-info">
+    🌐 Acessem <strong>exercicios.levelfy.com.br</strong> e abram a lista da <strong>Aula 8</strong>: são 23 questões sobre o que vimos hoje.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <!-- SLIDE 18 — Resumo -->
