@@ -8795,6 +8795,121 @@ COMMIT;</div>
 </section>
 
 <section class="slide">
+  <h1>Transações: Tudo ou Nada</h1>
+  <p>Alguns trabalhos precisam de <strong>mais de um comando</strong>. Se o banco cair no meio, o resultado fica pela metade.</p>
+  <div class="code-block">-- Transferir R$ 100 da conta 1 para a conta 2
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+-- (e se o sistema cair aqui?)
+UPDATE conta SET saldo = saldo + 100 WHERE id = 2;</div>
+  <div class="alert alert-warning" style="margin-top:12px">
+    Sem transação, os R$ 100 saem da conta 1 e <strong>nunca chegam</strong> na conta 2.
+  </div>
+  <p>Uma <strong>transação</strong> junta os comandos num bloco só: ou <strong>todos</strong> valem, ou <strong>nenhum</strong> vale.</p>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>BEGIN, COMMIT e ROLLBACK</h1>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">▶️</div>
+      <h3>BEGIN</h3>
+      <p>Abre a transação. Daqui em diante, nada é definitivo.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">✅</div>
+      <h3>COMMIT</h3>
+      <p>Confirma tudo o que foi feito desde o BEGIN. Agora vale para todo mundo.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">↩️</div>
+      <h3>ROLLBACK</h3>
+      <p>Desfaz tudo o que foi feito desde o BEGIN, como se nunca tivesse acontecido.</p>
+    </div>
+  </div>
+  <div class="code-block">BEGIN;
+  -- comandos INSERT, UPDATE, DELETE...
+COMMIT;      -- ou ROLLBACK; para desistir</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Demonstração: O DELETE Errado</h1>
+  <p>O <code>ROLLBACK</code> é a rede de segurança dos comandos da aula de DML:</p>
+  <div class="code-block">BEGIN;
+
+DELETE FROM aluno WHERE curso_id = 4;
+
+SELECT COUNT(*) FROM aluno;   -- confere: sumiram os alunos do curso 4
+
+ROLLBACK;                     -- foi engano, desfaz
+
+SELECT COUNT(*) FROM aluno;   -- voltaram todos</div>
+  <div class="alert alert-success" style="margin-top:12px">
+    Rotina segura: <strong>BEGIN → comando → SELECT para conferir → COMMIT se estiver certo, ROLLBACK se não.</strong>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Exemplo Clássico: Transferência</h1>
+  <div class="code-block">BEGIN;
+
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+UPDATE conta SET saldo = saldo + 100 WHERE id = 2;
+
+COMMIT;</div>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Os dois valem</h3>
+      <p>O COMMIT confirma os dois UPDATEs juntos.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Se um falhar</h3>
+      <p>Se der erro em qualquer um, o ROLLBACK desfaz o outro também.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Ninguém vê o meio</h3>
+      <p>Quem consulta durante a transação só enxerga o antes ou o depois.</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Cuidados com Transações</h1>
+  <div class="concept-grid cols-2">
+    <div class="concept-card">
+      <div class="card-icon" style="font-size:1.6rem;margin:0">⚠️</div>
+      <h3>Erro trava a transação</h3>
+      <p>Após um erro, o PostgreSQL ignora tudo até o <code>ROLLBACK</code>.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon" style="font-size:1.6rem;margin:0">🔓</div>
+      <h3>Não deixe aberta</h3>
+      <p>Esquecida, ela segura bloqueios e atrapalha os outros. Sempre termine com COMMIT ou ROLLBACK.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon" style="font-size:1.6rem;margin:0">🔢</div>
+      <h3>O ID não volta</h3>
+      <p>Num INSERT desfeito o contador (SERIAL) já andou: o próximo id pula um número.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon" style="font-size:1.6rem;margin:0">🏗️</div>
+      <h3>DDL também desfaz</h3>
+      <p>No PostgreSQL até um <code>DROP TABLE</code> dentro de BEGIN se desfaz. Em outros bancos, não.</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:10px">
+    No pgAdmin cada comando confirma sozinho. Para ter a rede de segurança, abra com <strong>BEGIN</strong> e termine com <strong>COMMIT</strong> ou <strong>ROLLBACK</strong>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
   <h1>Missão Prática: O Analista de Dados</h1>
   <p>Vamos gerar relatórios agrupados e otimizar nosso banco de dados:</p>
   <div class="concept-grid">
@@ -8827,23 +8942,23 @@ COMMIT;</div>
   <div class="concept-grid cols-4">
     <div class="concept-card">
       <h3>Subconsultas</h3>
-      <p>IN, NOT IN e valor único com MAX (S1 a S3)</p>
+      <p>IN, NOT IN e valor único com MAX (3 questões)</p>
     </div>
     <div class="concept-card">
       <h3>Agregação</h3>
-      <p>COUNT, SUM, AVG, MIN, MAX, GROUP BY e HAVING (Q1 a Q13)</p>
+      <p>COUNT, SUM, AVG, MIN, MAX, GROUP BY e HAVING</p>
     </div>
     <div class="concept-card">
       <h3>CASE e COALESCE</h3>
-      <p>Lógica condicional e tratamento de NULL (Q14 e Q15)</p>
+      <p>Lógica condicional e tratamento de NULL</p>
     </div>
     <div class="concept-card">
-      <h3>Índices e Views</h3>
-      <p>CREATE INDEX e CREATE VIEW (Q17 a Q19)</p>
+      <h3>Índices, Views e Transação</h3>
+      <p>CREATE INDEX, CREATE VIEW e ROLLBACK</p>
     </div>
   </div>
   <div class="alert alert-info">
-    🌐 Acessem <strong>exercicios.levelfy.com.br</strong> e abram a lista da <strong>Aula 8</strong>: são 23 questões sobre o que vimos hoje.
+    🌐 Acessem <strong>exercicios.levelfy.com.br</strong> e abram a lista da <strong>Aula 8</strong>: são 19 questões sobre o que vimos hoje.
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
@@ -8860,9 +8975,10 @@ COMMIT;</div>
       <li><strong>GROUP BY:</strong> Divide os resultados em grupos para agregação.</li>
       <li><strong>HAVING:</strong> Filtra os <strong>grupos</strong> resultantes (ao contrário do WHERE, que filtra as linhas).</li>
       <li><strong>Views:</strong> Salvam subconsultas complexas como tabelas virtuais.</li>
+      <li><strong>Transações:</strong> BEGIN abre, COMMIT confirma e ROLLBACK desfaz tudo o que veio desde o BEGIN.</li>
     </ul>
   </div>
-  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Aprofundando no PostgreSQL (Dias 9 e 10 serão revisões e práticas)! 🚀</p>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Próximo encontro: prova online (04/01) e apresentação do trabalho final (05/01). Bom recesso! 🚀</p>
 </section>
 
 </div>
