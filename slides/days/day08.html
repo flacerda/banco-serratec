@@ -4,13 +4,40 @@
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 8</div>
   <h1>Subconsultas, Agregação, CASE e Views</h1>
-  <h2>Fim das subconsultas, COUNT, SUM, AVG, GROUP BY, HAVING, COALESCE, CASE WHEN, Índices e Views</h2>
+  <h2>Subconsultas, agregação, CASE, índices, Views e transações</h2>
+</section>
+
+<section class="slide compact">
+  <h1>Roteiro do Dia 8</h1>
+  <p>Fechamos as <strong>subconsultas</strong>, aprendemos a <strong>calcular</strong> sobre os dados e a <strong>proteger e organizar</strong> o banco.</p>
+  <div class="two-columns">
+    <div class="column">
+      <h3>Consultar e calcular</h3>
+      <ol>
+        <li><strong>Subconsultas</strong>: IN, NOT IN e valor único</li>
+        <li><strong>COALESCE</strong> e <strong>CASE WHEN</strong></li>
+        <li><strong>COUNT, SUM, AVG, MIN, MAX</strong></li>
+        <li><strong>GROUP BY</strong> e <strong>HAVING</strong></li>
+      </ol>
+    </div>
+    <div class="column">
+      <h3>Organizar e proteger</h3>
+      <ol start="5">
+        <li><strong>Índices</strong> e <strong>EXPLAIN ANALYZE</strong></li>
+        <li><strong>Views</strong>: consultas salvas</li>
+        <li><strong>Transações</strong>: BEGIN, COMMIT e ROLLBACK</li>
+        <li><strong>Missão</strong>: o analista de dados</li>
+      </ol>
+    </div>
+  </div>
+  <div class="alert alert-info">Depois de cada bloco há um <strong>Pare e Pense</strong>, com a resposta a cada clique.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <!-- SLIDE 1.1 — Subconsultas: continuação (início na aula 7) -->
 <section class="slide">
   <h1>Subconsultas: Escolha o Operador Certo</h1>
-  <p>Ontem vimos que uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. O que decide o operador é <strong>quantos valores</strong> a consulta interna devolve:</p>
+  <p>Vimos que uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. O que decide o operador é <strong>quantos valores</strong> a consulta interna devolve:</p>
   <div class="concept-grid" style="margin-top:12px">
     <div class="concept-card" style="border-left:3px solid var(--accent)">
       <h3>Um valor só</h3>
@@ -30,6 +57,40 @@
 <span class="sql-keyword">SELECT</span> nome
 <span class="sql-keyword">FROM</span> aluno
 <span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">IN</span> (<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> carga_horaria = 2400);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide">
+  <h1>Pare e Pense: Subconsultas</h1>
+  <div class="alert alert-warning" style="padding:14px 20px; margin-bottom:10px">
+    <strong style="font-size:1.25rem">Qual operador usar em cada pergunta?</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px">
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.25rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+      <span>Alunos dos cursos que têm <strong>2400 horas</strong> (a consulta interna devolve vários cursos)</span>
+    </div>
+    <div class="fragment" style="padding:2px 20px 2px 28px; margin-bottom:4px">
+      <div style="color:#50fa7b; font-weight:800; font-size:1.25rem; font-family:'Consolas','Courier New',monospace">→ IN</div>
+      <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">A subconsulta devolve uma <strong>lista</strong> de ids; o filtro pergunta "o curso do aluno está nessa lista?"</div>
+    </div>
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.25rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+      <span>O <strong>produto mais caro</strong> da tabela</span>
+    </div>
+    <div class="fragment" style="padding:2px 20px 2px 28px; margin-bottom:4px">
+      <div style="color:#50fa7b; font-weight:800; font-size:1.25rem; font-family:'Consolas','Courier New',monospace">→ = (SELECT MAX(preco) ...)</div>
+      <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">O MAX devolve <strong>um valor só</strong>, então basta comparar com <code>=</code></div>
+    </div>
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.25rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+      <span>Docentes que <strong>não coordenam nenhum curso</strong></span>
+    </div>
+    <div class="fragment" style="padding:2px 20px 2px 28px; margin-bottom:4px">
+      <div style="color:#50fa7b; font-weight:800; font-size:1.25rem; font-family:'Consolas','Courier New',monospace">→ NOT IN + IS NOT NULL</div>
+      <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Exclui a lista de coordenadores. Sem o filtro de NULL na subconsulta, <strong>nenhuma</strong> linha volta</div>
+    </div>
+  </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
@@ -69,10 +130,21 @@
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
+<section class="slide compact">
+  <h1>Ponto de Parada: Subconsultas Fechadas</h1>
+  <div class="concept-grid">
+    <div class="concept-card" style="border-left:3px solid var(--success)"><h3>Já sabemos</h3><p>Subconsulta com valor único (<code>=</code>, <code>&gt;</code>), com lista (<code>IN</code>, <code>NOT IN</code>) e quando preferir JOIN.</p></div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)"><h3>Falta</h3><p>Calcular com agregação, agrupar com GROUP BY, índices, Views e transações.</p></div>
+  </div>
+  <div class="alert alert-info">Questões da lista online que já dá para resolver: <strong>S1 a S3</strong>.</div>
+  <div class="alert alert-success">Se sobrar tempo: rodar no pgAdmin a consulta dos docentes sem curso <strong>com e sem</strong> o <code>IS NOT NULL</code> na subconsulta e comparar.</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
 <!-- SLIDE 2 — Ponte com o Dia 7 -->
 <section class="slide">
   <h1>Combinamos Tabelas. Agora Vamos Calcular.</h1>
-  <p>Nos dias 6 e 7 aprendemos a <strong>consultar e combinar</strong> dados. Hoje vamos um passo além — <strong>calcular</strong> sobre esses dados e organizar o banco para crescer:</p>
+  <p>Até aqui aprendemos a <strong>consultar e combinar</strong> dados. Hoje vamos um passo além — <strong>calcular</strong> sobre esses dados e organizar o banco para crescer:</p>
   <div class="concept-grid" style="margin-top:15px">
     <div class="concept-card" style="border-left:3px solid var(--accent)">
       <h3>Funções de Agregação</h3>
@@ -277,6 +349,17 @@
       <strong>Macete:</strong> O filtro fala de <strong>uma linha</strong>? → <strong>WHERE</strong>. O filtro fala de um <strong>resultado de COUNT/SUM/AVG</strong>? → <strong>HAVING</strong>
     </div>
   </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
+  <h1>Ponto de Parada: Já Dá Para Fazer Relatórios</h1>
+  <div class="concept-grid">
+    <div class="concept-card" style="border-left:3px solid var(--success)"><h3>Já sabemos</h3><p>COALESCE, CASE WHEN, COUNT, SUM, AVG, MIN, MAX, GROUP BY e HAVING (a diferença entre WHERE e HAVING).</p></div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)"><h3>Falta</h3><p>Índices, Views, transações e a missão final.</p></div>
+  </div>
+  <div class="alert alert-info">Questões da lista online que já dá para resolver: <strong>S1 a S3 e Q1 a Q15</strong>, exceto as de índice e view.</div>
+  <div class="alert alert-success">Se sobrar tempo: rodar um <code>GROUP BY curso_id</code> com e sem <code>HAVING COUNT(*) &gt; 2</code> e comparar as linhas.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
@@ -509,23 +592,62 @@ COMMIT;</div>
 </section>
 
 <section class="slide">
+  <h1>Pare e Pense: Transações</h1>
+  <div class="alert alert-warning" style="padding:14px 20px; margin-bottom:10px">
+    <strong style="font-size:1.25rem">O que sobra no banco depois de cada bloco?</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px">
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.25rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+      <span><code>BEGIN;</code> + <code>UPDATE</code> em um aluno + <code>ROLLBACK;</code></span>
+    </div>
+    <div class="fragment" style="padding:2px 20px 2px 28px; margin-bottom:4px">
+      <div style="color:#50fa7b; font-weight:800; font-size:1.25rem; font-family:'Consolas','Courier New',monospace">→ Nada mudou</div>
+      <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">O ROLLBACK desfaz tudo o que veio depois do BEGIN</div>
+    </div>
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.25rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+      <span><code>BEGIN;</code> + <code>UPDATE</code> em um aluno + <code>COMMIT;</code></span>
+    </div>
+    <div class="fragment" style="padding:2px 20px 2px 28px; margin-bottom:4px">
+      <div style="color:#50fa7b; font-weight:800; font-size:1.25rem; font-family:'Consolas','Courier New',monospace">→ A alteração vale</div>
+      <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">O COMMIT confirma. Agora é definitivo e visível para todos</div>
+    </div>
+    <div class="fragment" style="padding:12px 20px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.25rem; display:flex; align-items:center; gap:14px">
+      <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+      <span><code>BEGIN;</code> + <code>UPDATE</code> certo + <code>UPDATE</code> com erro + <code>COMMIT;</code></span>
+    </div>
+    <div class="fragment" style="padding:2px 20px 2px 28px; margin-bottom:4px">
+      <div style="color:#50fa7b; font-weight:800; font-size:1.25rem; font-family:'Consolas','Courier New',monospace">→ Nada mudou</div>
+      <div style="color:var(--text-secondary); font-size:1.05rem; margin-top:3px">Depois do erro a transação está abortada: o <code>COMMIT</code> vira <code>ROLLBACK</code>. O primeiro UPDATE também é desfeito</div>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<section class="slide compact">
   <h1>Missão Prática: O Analista de Dados</h1>
   <p>Vamos gerar relatórios agrupados e otimizar nosso banco de dados:</p>
-  <div class="concept-grid">
+  <div class="concept-grid cols-2">
     <div class="concept-card">
       <div class="card-icon">1️⃣</div>
       <h3>Agrupamento e Filtro</h3>
-      <p>Use `GROUP BY` e `COUNT` para descobrir quantos alunos existem por curso. Depois use `HAVING` para mostrar só os cursos com mais de 2 alunos.</p>
+      <p>Use <code>GROUP BY</code> e <code>COUNT</code> para descobrir quantos alunos existem por curso. Depois use <code>HAVING</code> para mostrar só os cursos com mais de 2 alunos.</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">2️⃣</div>
       <h3>Painel Executivo</h3>
-      <p>Crie uma `VIEW` chamada <strong>view_resumo_carga</strong> que usa `CASE WHEN` para classificar os cursos como "Intensivo" (>3000h) ou "Regular".</p>
+      <p>Crie uma <code>VIEW</code> chamada <strong>view_resumo_carga</strong> que usa <code>CASE WHEN</code> para classificar os cursos como "Intensivo" (>3000h) ou "Regular".</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">3️⃣</div>
       <h3>Teste de Stress</h3>
-      <p>Use `generate_series` para inserir 100.000 cursos falsos. Em seguida, crie um `INDEX` no nome e use `EXPLAIN ANALYZE` para ver a diferença de velocidade!</p>
+      <p>Use <code>generate_series</code> para inserir 100.000 cursos falsos. Em seguida, crie um <code>INDEX</code> no nome e use <code>EXPLAIN ANALYZE</code> para ver a diferença de velocidade!</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">4️⃣</div>
+      <h3>Rede de Segurança</h3>
+      <p>Dentro de um <code>BEGIN</code>, apague um curso, confira com um <code>SELECT</code> e desfaça com <code>ROLLBACK</code>.</p>
     </div>
   </div>
   <div class="alert alert-success" style="margin-top:10px">
@@ -538,16 +660,18 @@ COMMIT;</div>
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <h1>Resumo do Dia 8</h1>
-  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
+  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.1rem">
     <ul>
-      <li><strong>COALESCE:</strong> Substitui `NULL` por um valor padrão.</li>
+      <li><strong>Subconsultas:</strong> <code>=</code> para um valor, <code>IN</code> e <code>NOT IN</code> para uma lista.</li>
+      <li><strong>COALESCE:</strong> Substitui <code>NULL</code> por um valor padrão.</li>
       <li><strong>CASE WHEN:</strong> Cria colunas lógicas condicionais (IF/ELSE).</li>
       <li><strong>Agregação:</strong> COUNT, SUM, AVG calculam sobre múltiplos registros.</li>
       <li><strong>GROUP BY:</strong> Divide os resultados em grupos para agregação.</li>
       <li><strong>HAVING:</strong> Filtra os <strong>grupos</strong> resultantes (ao contrário do WHERE, que filtra as linhas).</li>
+      <li><strong>Índices:</strong> Aceleram buscas em tabelas grandes, mas encarecem INSERT e UPDATE.</li>
       <li><strong>Views:</strong> Salvam subconsultas complexas como tabelas virtuais.</li>
       <li><strong>Transações:</strong> BEGIN abre, COMMIT confirma e ROLLBACK desfaz tudo o que veio desde o BEGIN.</li>
     </ul>
   </div>
-  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Próximos encontros: Prova Online (seg 04/01) e Projeto Final (ter 05/01)! 🚀</p>
+  <p style="margin-top:14px; color:var(--text-secondary); font-size:1.05rem; font-weight:bold;">Próximos encontros: Prova Online (seg 04/01) e Projeto Final (ter 05/01)! 🚀</p>
 </section>
