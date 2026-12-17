@@ -7420,7 +7420,7 @@ COMMIT;</div>
     <li><strong>Funções:</strong> UPPER, LOWER, ROUND e colunas calculadas, sempre com AS.</li>
     <li><strong>Ordem:</strong> SELECT, FROM, WHERE, ORDER BY, LIMIT.</li>
   </ul>
-  <div class="alert alert-info"><strong>Amanhã (sexta):</strong> consultas em <strong>mais de uma tabela</strong>: o <strong>JOIN</strong>, que usa as chaves estrangeiras que criamos no Dia 4.</div>
+  <div class="alert alert-info"><strong>A seguir:</strong> consultas em <strong>mais de uma tabela</strong>: o <strong>JOIN</strong>, que usa as chaves estrangeiras que criamos no Dia 4.</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
@@ -7443,6 +7443,386 @@ COMMIT;</div>
     <tr><td class="sv-q-wrap"><span class="sv-q">Q30</span></td><td>Relatório com vários filtros</td><td class="where">Slides 40, 41 e 42</td></tr>
   </table>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- DIA 7 - JOINs e Subconsultas -->
+
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Parte 2</div>
+  <h1>JOINs e Subconsultas</h1>
+  <h2>INNER JOIN, LEFT JOIN, RIGHT JOIN, aliases e subconsultas</h2>
+</section>
+
+<!-- SLIDE 1.5 — Funções Básicas -->
+<section class="slide">
+  <h1>Aquece: Funções Básicas SQL</h1>
+  <p>Antes de combinarmos tabelas, vale revisar algumas funções nativas muito úteis para formatar e tratar os dados diretamente no <code>SELECT</code>:</p>
+  
+  <div class="two-columns">
+    <div class="column">
+      <h3 style="color:var(--accent)">Texto (Strings)</h3>
+      <div class="code-block" style="font-size:0.8rem">
+<span class="sql-keyword">SELECT</span> <span class="sql-function">UPPER</span>(nome) <span class="sql-keyword">FROM</span> aluno; <span class="sql-comment">-- Tudo Maiúsculo</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">LOWER</span>(nome) <span class="sql-keyword">FROM</span> aluno; <span class="sql-comment">-- Tudo Minúsculo</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">SUBSTRING</span>(nome, 1, 3) <span class="sql-keyword">FROM</span> aluno; <span class="sql-comment">-- 3 letras iniciais</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">REPLACE</span>(nome, 'a', '@') <span class="sql-keyword">FROM</span> aluno;</div>
+    </div>
+    <div class="column">
+      <h3 style="color:var(--orange)">Números e Datas</h3>
+      <div class="code-block" style="font-size:0.8rem">
+<span class="sql-keyword">SELECT</span> <span class="sql-function">ROUND</span>(3.14159, 2); <span class="sql-comment">-- Arredonda p/ 3.14</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">CURRENT_DATE</span>; <span class="sql-comment">-- Retorna a data de hoje</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">EXTRACT</span>(YEAR <span class="sql-keyword">FROM</span> CURRENT_DATE); <span class="sql-comment">-- Apenas o Ano</span>
+<span class="sql-keyword">SELECT</span> <span class="sql-function">EXTRACT</span>(MONTH <span class="sql-keyword">FROM</span> data_matricula) <span class="sql-keyword">FROM</span> matricula;</div>
+    </div>
+  </div>
+  
+  <div class="alert alert-success" style="margin-top:15px">
+    Lembre-se: Essas funções também podem ser atreladas ao <strong>WHERE</strong> para criar filtros inteligentes! (Ex: <code>WHERE EXTRACT(YEAR FROM data) = 2023</code>)
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 2 — Ponte com o Dia 6 -->
+<section class="slide">
+  <h1>Consultamos uma Tabela. E Agora Várias?</h1>
+  <p>No Dia 6 consultamos cada tabela separadamente com SELECT, WHERE, ORDER BY. Mas os dados do sistema estão distribuídos em múltiplas tabelas:</p>
+  <div class="concept-grid" style="margin-top:15px">
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>aluno</h3>
+      <p>nome, <strong>curso_id</strong></p>
+      <p style="font-size:0.8rem; color:var(--text-secondary)">Sabe qual curso, mas não sabe o nome</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>curso</h3>
+      <p>nome, carga_horaria, <strong>docente_id</strong></p>
+      <p style="font-size:0.8rem; color:var(--text-secondary)">Sabe qual docente, mas não sabe o nome</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>docente</h3>
+      <p>nome, titulacao</p>
+      <p style="font-size:0.8rem; color:var(--text-secondary)">Tem o nome, mas está desconectado</p>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    Para responder <em>"Qual o nome do curso do aluno João?"</em> precisamos <strong>combinar</strong> as tabelas. É para isso que serve o <strong>JOIN</strong>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 3 — Aliases de Tabela (ANTES dos exemplos de código) -->
+<section class="slide">
+  <h1>Aliases de Tabela</h1>
+  <p>Antes de ver o código dos JOINs, precisamos entender os <strong>aliases</strong> (apelidos) — eles aparecem em todos os exemplos:</p>
+  <div class="comparison">
+    <div class="comparison-before">
+      <h4>Sem Alias</h4>
+      <div class="code-block" style="font-size:0.8rem"><span class="sql-keyword">SELECT</span> aluno.nome,
+       curso.nome
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">INNER JOIN</span> curso
+  <span class="sql-keyword">ON</span> aluno.curso_id
+   = curso.id;</div>
+    </div>
+    <div class="comparison-after">
+      <h4>Com Alias</h4>
+      <div class="code-block" style="font-size:0.8rem"><span class="sql-keyword">SELECT</span> d.nome,
+       c.nome
+<span class="sql-keyword">FROM</span> aluno d
+<span class="sql-keyword">INNER JOIN</span> curso c
+  <span class="sql-keyword">ON</span> d.curso_id = c.id;</div>
+    </div>
+  </div>
+  <div class="alert alert-info" style="margin-top:15px">
+    O alias é definido logo após o nome da tabela: <code>FROM aluno <strong>d</strong></code>. A partir daí, use <code>d.</code> para referenciar colunas de aluno.<br>
+    Convenção: primeira letra ou abreviação da tabela (<code>d</code> = aluno, <code>c</code> = curso, <code>doc</code> = docente).
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 4 — Tipos de JOIN -->
+<section class="slide">
+  <h1>Tipos de JOIN</h1>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h3>INNER JOIN</h3>
+      <p>Retorna apenas as correspondências entre as tabelas</p>
+    </div>
+    <div class="concept-card">
+      <h3>LEFT JOIN</h3>
+      <p>Todos de A + correspondentes de B</p>
+    </div>
+    <div class="concept-card">
+      <h3>RIGHT JOIN</h3>
+      <p>Todos de B + correspondentes de A</p>
+    </div>
+    <div class="concept-card" style="grid-column: span 1.5;">
+      <h3>FULL OUTER JOIN</h3>
+      <p>Todos os registros de A e de B (com ou sem correspondência)</p>
+    </div>
+    <div class="concept-card" style="grid-column: span 1.5;">
+      <h3>CROSS JOIN</h3>
+      <p>Produto cartesiano: todas as combinações possíveis (raro)</p>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 5 — INNER JOIN -->
+<section class="slide">
+  <h1>INNER JOIN</h1>
+  <p>Retorna apenas registros que tem <strong>correspondência em ambas</strong> as tabelas:</p>
+  <div class="join-diagram">
+    <div class="join-circle left">Tabela A</div>
+    <div class="join-circle right">Tabela B</div>
+  </div>
+  <p style="text-align:center; color:var(--accent); font-weight:600; margin-top:10px">Apenas a interseção</p>
+  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- Busca todos os alunos com informações de cursos</span>
+<span class="sql-keyword">SELECT</span>
+  d.nome <span class="sql-keyword">AS</span> nome_discente,
+  c.nome <span class="sql-keyword">AS</span> nome_curso
+<span class="sql-keyword">FROM</span> aluno d
+<span class="sql-keyword">INNER JOIN</span> curso c <span class="sql-keyword">ON</span> d.curso_id = c.id;</div>
+  <div class="alert alert-info" style="margin-top:10px">
+    O <strong>ON</strong> define a condição de ligação: qual coluna de uma tabela corresponde à outra. Aqui: a FK <code>d.curso_id</code> corresponde à PK <code>c.id</code>.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 6 — LEFT JOIN -->
+<section class="slide">
+  <h1>LEFT JOIN</h1>
+  <p>Retorna <strong>todos</strong> os registros da tabela da esquerda, mesmo sem correspondência:</p>
+  <div class="join-diagram">
+    <div class="join-circle left highlight">Tabela A</div>
+    <div class="join-circle right">Tabela B</div>
+  </div>
+  <p style="text-align:center; color:var(--accent); font-weight:600; margin-top:10px">Todos de A + correspondências em B (NULL se não existir)</p>
+  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- Mostra todos os cursos, mesmo sem alunos</span>
+<span class="sql-keyword">SELECT</span>
+  c.nome <span class="sql-keyword">AS</span> nome_curso,
+  d.nome <span class="sql-keyword">AS</span> nome_discente
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">LEFT JOIN</span> aluno d <span class="sql-keyword">ON</span> c.id = d.curso_id;</div>
+  <div class="alert alert-info" style="margin-top:10px">
+    Cursos sem alunos aparecem com <code>nome_discente = NULL</code>. Com INNER JOIN eles seriam omitidos.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 7 — RIGHT JOIN -->
+<section class="slide">
+  <h1>RIGHT JOIN</h1>
+  <p>Retorna <strong>todos</strong> os registros da tabela da direita, mesmo sem correspondência:</p>
+  <div class="join-diagram">
+    <div class="join-circle left">Tabela A</div>
+    <div class="join-circle right highlight">Tabela B</div>
+  </div>
+  <p style="text-align:center; color:var(--accent-secondary); font-weight:600; margin-top:10px">Correspondências em A + todos de B</p>
+  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- Mostra todos os alunos, mesmo sem cursos</span>
+<span class="sql-keyword">SELECT</span>
+  d.nome <span class="sql-keyword">AS</span> nome_discente,
+  c.nome <span class="sql-keyword">AS</span> nome_curso
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">RIGHT JOIN</span> aluno d <span class="sql-keyword">ON</span> d.curso_id = c.id;</div>
+  <div class="alert alert-info" style="margin-top:10px">
+    Na prática, RIGHT JOIN é pouco usado. Prefira inverter as tabelas e usar <strong>LEFT JOIN</strong> — é mais legível.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 7.5 — FULL OUTER JOIN -->
+<section class="slide">
+  <h1>FULL OUTER JOIN</h1>
+  <p>Retorna <strong>todos</strong> os registros de <strong>ambas</strong> as tabelas:</p>
+  <div class="join-diagram">
+    <div class="join-circle left highlight">Tabela A</div>
+    <div class="join-circle right highlight">Tabela B</div>
+  </div>
+  <p style="text-align:center; color:var(--accent); font-weight:600; margin-top:10px">Todos de A + Todos de B</p>
+  <div class="code-block" style="margin-top:15px"><span class="sql-comment">-- Mostra alunos sem curso E cursos sem alunos</span>
+<span class="sql-keyword">SELECT</span>
+  d.nome <span class="sql-keyword">AS</span> nome_discente,
+  c.nome <span class="sql-keyword">AS</span> nome_curso
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">FULL OUTER JOIN</span> aluno d <span class="sql-keyword">ON</span> d.curso_id = c.id;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 8 — Pare e Pense: JOINs -->
+<section class="slide">
+  <h1>Pare e Pense: JOINs</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Qual tipo de JOIN usar em cada cenário?</strong>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:3px; margin-top:12px">
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>1.</strong> Listar <strong>todos os cursos</strong>, mesmo os que não têm alunos
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ LEFT JOIN</strong> <span style="color:var(--text-secondary)">— Traz todos da tabela da esquerda (curso), mesmo sem correspondência</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>2.</strong> Listar apenas alunos que <strong>têm curso</strong> vinculado
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ INNER JOIN</strong> <span style="color:var(--text-secondary)">— Retorna apenas registros com correspondência em ambas as tabelas</span>
+    </div>
+    <div class="fragment" style="padding:7px 14px; background:var(--bg-card); border-radius:6px; border-left:3px solid var(--accent); font-size:0.95rem">
+      <strong>3.</strong> Encontrar cursos que <strong>não têm nenhum aluno</strong>
+    </div>
+    <div class="fragment" style="padding:5px 14px 5px 28px; font-size:0.88rem; margin-bottom:4px">
+      <strong style="color:#50fa7b">→ LEFT JOIN + WHERE ... IS NULL</strong> <span style="color:var(--text-secondary)">— Filtra os que não tiveram correspondência</span>
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 9 — JOIN Completo - Exemplos -->
+<section class="slide">
+  <h1>Revisão: os três JOINs em ação</h1>
+  <div class="code-block"><span class="sql-comment">-- INNER JOIN: alunos com seus cursos</span>
+<span class="sql-keyword">SELECT</span> d.nome <span class="sql-keyword">AS</span> nome_discente, c.nome <span class="sql-keyword">AS</span> nome_curso
+<span class="sql-keyword">FROM</span> aluno d
+<span class="sql-keyword">INNER JOIN</span> curso c <span class="sql-keyword">ON</span> d.curso_id = c.id;
+
+<span class="sql-comment">-- LEFT JOIN: todos os cursos, mesmo sem alunos</span>
+<span class="sql-keyword">SELECT</span> c.nome <span class="sql-keyword">AS</span> nome_curso, d.nome <span class="sql-keyword">AS</span> nome_discente
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">LEFT JOIN</span> aluno d <span class="sql-keyword">ON</span> c.id = d.curso_id;
+
+<span class="sql-comment">-- RIGHT JOIN: todos os alunos, mesmo sem cursos</span>
+<span class="sql-keyword">SELECT</span> d.nome <span class="sql-keyword">AS</span> nome_discente, c.nome <span class="sql-keyword">AS</span> nome_curso
+<span class="sql-keyword">FROM</span> curso c
+<span class="sql-keyword">RIGHT JOIN</span> aluno d <span class="sql-keyword">ON</span> d.curso_id = c.id;</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 10 — JOIN com Múltiplas Tabelas -->
+<section class="slide">
+  <h1>JOIN com Múltiplas Tabelas</h1>
+  <p>Podemos juntar <strong>3 ou mais tabelas</strong> encadeando JOINs. Para N tabelas, precisamos de N-1 JOINs:</p>
+  <div class="code-block"><span class="sql-comment">-- Alunos com curso e docente responsável</span>
+<span class="sql-keyword">SELECT</span>
+  d.nome   <span class="sql-keyword">AS</span> aluno,
+  c.nome   <span class="sql-keyword">AS</span> curso,
+  doc.nome <span class="sql-keyword">AS</span> docente,
+  doc.titulacao
+<span class="sql-keyword">FROM</span> aluno d
+<span class="sql-keyword">INNER JOIN</span> curso c   <span class="sql-keyword">ON</span> d.curso_id  = c.id
+<span class="sql-keyword">INNER JOIN</span> docente doc <span class="sql-keyword">ON</span> c.docente_id = doc.id
+<span class="sql-keyword">ORDER BY</span> c.nome, d.nome;</div>
+  <div class="alert alert-success" style="margin-top:10px">
+    O segredo é <strong>seguir as Foreign Keys</strong>: aluno tem curso_id → curso tem docente_id → docente. Cada JOIN conecta duas tabelas usando a FK.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 11 — Pare e Pense: Multi-JOIN -->
+<section class="slide">
+  <h1>Pare e Pense: Multi-JOIN</h1>
+  <div class="alert alert-warning" style="padding:20px; margin-bottom:15px">
+    <strong>Monte uma query que mostre: nome do aluno, nome do curso e nome do docente.</strong>
+  </div>
+  <p>Tabelas: <code>aluno</code> (curso_id), <code>curso</code> (docente_id), <code>docente</code></p>
+  <div class="fragment" style="margin-top:15px">
+    <div class="code-block"><span class="sql-keyword">SELECT</span>
+  d.nome   <span class="sql-keyword">AS</span> aluno,
+  c.nome   <span class="sql-keyword">AS</span> curso,
+  doc.nome <span class="sql-keyword">AS</span> docente
+<span class="sql-keyword">FROM</span> aluno d
+<span class="sql-keyword">INNER JOIN</span> curso c    <span class="sql-keyword">ON</span> d.curso_id   = c.id
+<span class="sql-keyword">INNER JOIN</span> docente doc <span class="sql-keyword">ON</span> c.docente_id = doc.id;</div>
+    <div class="alert alert-info" style="margin-top:10px">
+      Para 3 tabelas, precisamos de <strong>2 JOINs</strong>. O segredo é seguir as <strong>Foreign Keys</strong>!
+    </div>
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 12 — Subconsultas -->
+<section class="slide">
+  <h1>Subconsultas (Subqueries)</h1>
+  <p>Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar:</p>
+  <div class="code-block"><span class="sql-comment">-- Docentes que ministram cursos com carga > 3500</span>
+<span class="sql-keyword">SELECT</span> d.nome
+<span class="sql-keyword">FROM</span> docente d
+<span class="sql-keyword">WHERE</span> d.id <span class="sql-keyword">IN</span> (
+  <span class="sql-keyword">SELECT</span> c.docente_id
+  <span class="sql-keyword">FROM</span> curso c
+  <span class="sql-keyword">WHERE</span> c.carga_horaria > 3500
+    <span class="sql-keyword">AND</span> c.carga_horaria < 4000
+);
+
+<span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
+<span class="sql-keyword">SELECT</span> d.nome <span class="sql-keyword">FROM</span> aluno d
+<span class="sql-keyword">WHERE</span> d.curso_id <span class="sql-keyword">IN</span> (
+  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
+  <span class="sql-keyword">WHERE</span> c.carga_horaria > (<span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso)
+);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 13 — Missão Prática -->
+<section class="slide">
+  <h1>Missão Prática: Ligações Multi-Tabela</h1>
+  <p>Vamos conectar nossos dados para responder perguntas de negócio:</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Cruzando Dados Básicos</h3>
+      <p>Escreva um `INNER JOIN` para listar o nome de todos os Alunos ao lado do <strong>Nome e Carga Horária</strong> de seus Cursos.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Auditoria e Lacunas</h3>
+      <p>Descubra quais Cursos ainda <strong>não têm alunos</strong> usando `LEFT JOIN` onde o id do aluno `IS NULL`.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Consultas Complexas</h3>
+      <p>Faça um JOIN de 3 tabelas (Aluno + Curso + Docente) e depois reescreva a mesma lógica usando uma <strong>Subconsulta</strong>.</p>
+    </div>
+  </div>
+  <div class="alert alert-success" style="margin-top:10px">
+    O domínio dos JOINs é o que separa o "conhecedor básico" do "profissional"!
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE — Lista de Exercícios Dia 7 (para download) -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <div class="day-badge">Dia 7</div>
+  <h1>Lista de Exercícios</h1>
+  <h2>20 questões práticas sobre JOINs e Subconsultas</h2>
+  <div style="display:flex; gap:20px; justify-content:center; margin-top:40px">
+    <a href="../exercises/day07-exercicios.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none;">
+      📄 Abrir Exercícios
+    </a>
+    <a href="../exercises/day07-gabarito.pdf" target="_blank"
+       style="display:flex; align-items:center; gap:12px; background:var(--bg-card,#16213e); color:var(--text-primary); font-weight:700; font-size:1rem; padding:16px 32px; border-radius:10px; text-decoration:none; border:2px solid var(--accent);">
+      🔒 Abrir Gabarito
+    </a>
+  </div>
+</section>
+
+<!-- SLIDE 16 — Resumo -->
+<section class="slide slide-title">
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
+  <h1>Resumo do Dia 7</h1>
+  <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
+    <ul>
+      <li><strong>JOINs:</strong> Combinam colunas de uma ou mais tabelas relacionais com base nos valores das chaves.</li>
+      <li><strong>INNER JOIN:</strong> Traz a interseção (apenas quem tem correspondente).</li>
+      <li><strong>LEFT JOIN:</strong> Traz todos da primeira tabela, preenchendo com <code>NULL</code> o que faltar na segunda.</li>
+      <li><strong>FULL OUTER JOIN:</strong> Traz tudo de todas as tabelas (pouco utilizado, mas existe).</li>
+      <li><strong>Subconsultas:</strong> SELECT dentro de outro SELECT. Bom para cálculos dinâmicos onde JOIN é difícil.</li>
+    </ul>
+  </div>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Resumindo dados com Agrupamento (GROUP BY) e Funções de Agregação! 📊</p>
 </section>
 
 </div>
@@ -8729,8 +9109,7 @@ WHERE e.devolvido = FALSE
     { num: 3, title: 'DDL: Criando o Banco', date: 'sex 11/12' },
     { num: 4, title: 'Chaves e Integridade', date: 'ter 15/12' },
     { num: 5, title: 'DML: Manipulação de Dados', date: 'qua 16/12' },
-    { num: 6, title: 'DQL: Consultas Básicas', date: 'qui 17/12' },
-    { num: 7, title: 'JOINs e Subconsultas', date: 'qui 17/12' },
+    { num: 6, label: '6-7', title: 'DQL, JOINs e Subconsultas', date: 'qui 17/12' },
     { num: 8, title: 'Agregação, Índices e Views', date: 'sex 18/12' },
     { num: 9, title: 'Prova Online', date: 'seg 04/01' },
     { num: 10, title: 'Projeto Final', date: 'ter 05/01' },
@@ -8743,7 +9122,7 @@ WHERE e.devolvido = FALSE
       const li = document.createElement('li');
       li.setAttribute('data-day', day.num);
       
-      const badgeText = day.num === 'intro' ? '0' : day.num;
+      const badgeText = day.num === 'intro' ? '0' : (day.label || day.num);
       li.innerHTML = `<span class="day-number">${badgeText}</span><span class="day-title">${day.title}${day.date ? `<small class="day-date">${day.date}</small>` : ''}</span>`;
       li.addEventListener('click', () => { loadDay(day.num); closeSidebar(); });
       dayList.appendChild(li);
@@ -8855,7 +9234,7 @@ WHERE e.devolvido = FALSE
   
   function updateDayTitle() { 
     const currentInfo = dayInfo.find(d => d.num === state.currentDay) || dayInfo[0];
-    const prefix = state.currentDay === 'intro' ? 'Inicial' : 'Dia ' + currentInfo.num;
+    const prefix = state.currentDay === 'intro' ? 'Inicial' : 'Dia ' + (currentInfo.label || currentInfo.num);
     dayTitle.textContent = prefix + ' — ' + currentInfo.title; 
   }
   
