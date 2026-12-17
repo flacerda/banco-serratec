@@ -6742,30 +6742,33 @@ COMMIT;</div>
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 6</div>
-  <h1>DQL: Consultas e Funções</h1>
-  <h2>SELECT, WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN e funções</h2>
+  <h1>DQL, JOINs e Subconsultas</h1>
+  <h2>SELECT, WHERE, funções, INNER/LEFT/RIGHT JOIN e subconsultas</h2>
 </section>
 
 <section class="slide compact">
   <h1>Roteiro do Dia 6</h1>
-  <p>Com a universidade povoada, aprendemos a <strong>perguntar</strong> ao banco. Este dia se divide em duas partes:</p>
+  <p>Com a universidade povoada, aprendemos a <strong>perguntar</strong> ao banco: primeiro em uma tabela e depois combinando várias.</p>
   <div class="two-columns">
     <div class="column">
-      <h3>Quarta (16/12)</h3>
+      <h3>Consultas em uma tabela (DQL)</h3>
       <ol>
         <li><strong>SELECT</strong>, <code>*</code> e colunas; apelidos com <strong>AS</strong></li>
         <li><strong>WHERE</strong> e operadores de comparação</li>
         <li><strong>AND, OR</strong> e o papel dos parênteses</li>
-      </ol>
-    </div>
-    <div class="column">
-      <h3>Quinta (17/12)</h3>
-      <ol start="4">
         <li><strong>NULL</strong>, <strong>LIKE</strong> e <strong>ILIKE</strong></li>
         <li><strong>ORDER BY, LIMIT, OFFSET, DISTINCT</strong></li>
         <li><strong>IN</strong> e <strong>BETWEEN</strong></li>
         <li><strong>Funções</strong> de texto e número; ordem das cláusulas</li>
         <li><strong>Missão</strong>: detetive de dados</li>
+      </ol>
+    </div>
+    <div class="column">
+      <h3>Consultas em várias tabelas</h3>
+      <ol start="9">
+        <li><strong>JOINs</strong>: INNER, LEFT, RIGHT e FULL</li>
+        <li><strong>Aliases</strong> de tabela e JOIN com múltiplas tabelas</li>
+        <li><strong>Subconsultas</strong>: um SELECT dentro de outro</li>
       </ol>
     </div>
   </div>
@@ -6983,10 +6986,10 @@ COMMIT;</div>
 </section>
 
 <section class="slide compact">
-  <h1>Ponto de Parada: Fim da Parte de Quarta</h1>
+  <h1>Ponto de Parada: Já Dá Para Filtrar</h1>
   <div class="concept-grid">
     <div class="concept-card" style="border-left:3px solid var(--success)"><h3>Já sabemos</h3><p>SELECT e FROM, <code>*</code>, AS, WHERE com comparações, AND, OR, NOT e parênteses.</p></div>
-    <div class="concept-card" style="border-left:3px solid var(--accent)"><h3>Falta (quinta)</h3><p>NULL, LIKE, ORDER BY, LIMIT, DISTINCT, IN, BETWEEN, funções e a missão final.</p></div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)"><h3>Falta</h3><p>NULL, LIKE, ORDER BY, LIMIT, DISTINCT, IN, BETWEEN, funções e a missão final.</p></div>
   </div>
   <div class="alert alert-info">Questões da lista online que já dá para resolver: <strong>Q1 a Q11</strong>.</div>
   <div class="alert alert-success">Se sobrar tempo: abrir o pgAdmin e rodar, na universidade, <code>SELECT nome FROM aluno WHERE curso_id = 1 OR curso_id = 2;</code> e variar a condição.</div>
@@ -6995,9 +6998,9 @@ COMMIT;</div>
 
 <section class="slide slide-section sec-tema">
   <div class="section-icon">⚪</div>
-  <span class="sec-kicker">Quinta</span>
+  <span class="sec-kicker">DQL</span>
   <h1>NULL: O Valor Ausente</h1>
-  <p>Retomando: a parte de quinta começa aqui</p>
+  <p>Agora, o que fazer quando falta um dado</p>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
@@ -7409,7 +7412,7 @@ COMMIT;</div>
 </section>
 
 <section class="slide compact">
-  <h1>Resumo do Dia 6</h1>
+  <h1>Resumo: Consultas com DQL</h1>
   <ul>
     <li><strong>SELECT ... FROM:</strong> escolhe colunas e tabela; <code>*</code> traz tudo; <strong>AS</strong> apelida a coluna na saída.</li>
     <li><strong>WHERE:</strong> filtra linhas com <code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code>, <strong>AND/OR/NOT</strong>; AND vem antes de OR, e parênteses mandam.</li>
@@ -7425,8 +7428,8 @@ COMMIT;</div>
 </section>
 
 <section class="slide compact">
-  <h1>Pratique no Sistema: Lista do Dia 6</h1>
-  <p class="muted" style="margin:4px 0">As 30 questões da lista online usam o que vimos. Os "Sua vez" são <strong>treinos</strong>; a lista é a avaliação.</p>
+  <h1>Pratique no Sistema: Questões de DQL</h1>
+  <p class="muted" style="margin:4px 0">As questões Q1 a Q30 da lista online usam o que vimos até aqui. Os "Sua vez" são <strong>treinos</strong>; a lista é a avaliação.</p>
   <table class="table-visual" style="font-size:0.78em">
     <tr><th>Questões</th><th>Assunto</th><th>Onde praticamos</th></tr>
     <tr><td class="sv-q-wrap"><span class="sv-q">Q1</span> <span class="sv-q">Q2</span></td><td>DQL, SELECT e o asterisco</td><td class="where">Slides 4, 5 e 38</td></tr>
@@ -7449,7 +7452,6 @@ COMMIT;</div>
 
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <div class="day-badge">Parte 2</div>
   <h1>JOINs e Subconsultas</h1>
   <h2>INNER JOIN, LEFT JOIN, RIGHT JOIN, aliases e subconsultas</h2>
 </section>
@@ -7487,7 +7489,7 @@ COMMIT;</div>
 <!-- SLIDE 2 — Ponte com o Dia 6 -->
 <section class="slide">
   <h1>Consultamos uma Tabela. E Agora Várias?</h1>
-  <p>No Dia 6 consultamos cada tabela separadamente com SELECT, WHERE, ORDER BY. Mas os dados do sistema estão distribuídos em múltiplas tabelas:</p>
+  <p>Até aqui consultamos cada tabela separadamente com SELECT, WHERE, ORDER BY. Mas os dados do sistema estão distribuídos em múltiplas tabelas:</p>
   <div class="concept-grid" style="margin-top:15px">
     <div class="concept-card" style="border-left:3px solid var(--accent)">
       <h3>aluno</h3>
@@ -7759,23 +7761,60 @@ COMMIT;</div>
 <!-- SLIDE 12 — Subconsultas -->
 <section class="slide">
   <h1>Subconsultas (Subqueries)</h1>
-  <p>Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar:</p>
-  <div class="code-block"><span class="sql-comment">-- Docentes que ministram cursos com carga > 3500</span>
+  <p style="font-size:1.1rem; margin-bottom:8px">Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar.</p>
+  <div style="display:flex; gap:22px; align-items:stretch; margin-bottom:8px">
+    <div style="flex:0 0 300px; border:3px solid var(--accent); border-radius:14px; padding:8px 12px; background:rgba(0,212,255,0.06)">
+      <div style="color:var(--accent); font-weight:800; font-size:1.05rem; margin-bottom:8px">Consulta externa</div>
+      <div style="border:3px solid #50fa7b; border-radius:10px; padding:10px 12px; background:rgba(80,250,123,0.10)">
+        <div style="color:#50fa7b; font-weight:800; font-size:1.05rem">Subconsulta</div>
+        <div style="color:var(--text-secondary); font-size:0.95rem">roda primeiro e devolve um resultado</div>
+      </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:8px; justify-content:center">
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+        <span>O banco executa a <strong style="color:#50fa7b">subconsulta</strong> e guarda o resultado</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+        <span>A <strong style="color:var(--accent)">consulta externa</strong> usa esse resultado no filtro</span>
+      </div>
+    </div>
+  </div>
+  <div class="code-block" data-highlighted="true" style="font-size:0.95rem; line-height:1.35; padding:12px 18px"><span class="sql-comment">-- Docentes que ministram cursos com carga entre 3500 e 4000</span>
 <span class="sql-keyword">SELECT</span> d.nome
 <span class="sql-keyword">FROM</span> docente d
 <span class="sql-keyword">WHERE</span> d.id <span class="sql-keyword">IN</span> (
-  <span class="sql-keyword">SELECT</span> c.docente_id
+<span style="background:rgba(80,250,123,0.14); border-left:4px solid #50fa7b; display:block; padding-left:10px; margin:2px 0">  <span class="sql-keyword">SELECT</span> c.docente_id
   <span class="sql-keyword">FROM</span> curso c
-  <span class="sql-keyword">WHERE</span> c.carga_horaria > 3500
-    <span class="sql-keyword">AND</span> c.carga_horaria < 4000
-);
+  <span class="sql-keyword">WHERE</span> c.carga_horaria &gt; 3500
+    <span class="sql-keyword">AND</span> c.carga_horaria &lt; 4000</span>);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
-<span class="sql-keyword">SELECT</span> d.nome <span class="sql-keyword">FROM</span> aluno d
-<span class="sql-keyword">WHERE</span> d.curso_id <span class="sql-keyword">IN</span> (
-  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
-  <span class="sql-keyword">WHERE</span> c.carga_horaria > (<span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso)
-);</div>
+<!-- SLIDE 12.5 — Subconsulta com valor calculado -->
+<section class="slide">
+  <h1>Subconsulta com Valor Calculado</h1>
+  <p style="font-size:1.25rem; margin-bottom:12px">A subconsulta também pode <strong>calcular um valor</strong> (como a média) para a consulta de fora comparar. Nesse caso, ela fica <strong>dentro de outra subconsulta</strong>:</p>
+  <div class="code-block" data-highlighted="true" style="font-size:0.95rem; line-height:1.35; padding:12px 18px"><span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
+<span class="sql-keyword">SELECT</span> a.nome <span class="sql-keyword">FROM</span> aluno a
+<span class="sql-keyword">WHERE</span> a.curso_id <span class="sql-keyword">IN</span> (
+<span style="background:rgba(80,250,123,0.14); border-left:4px solid #50fa7b; display:block; padding-left:10px; margin:2px 0">  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
+  <span class="sql-keyword">WHERE</span> c.carga_horaria &gt; (<span style="background:rgba(255,184,108,0.20); border-radius:4px; padding:0 4px"><span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso</span>)</span>);</div>
+  <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px">
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+        <span><strong style="color:#ffb86c">A mais interna</strong> calcula a média de carga horária de todos os cursos</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+        <span><strong style="color:#50fa7b">A do meio</strong> devolve os ids dos cursos acima dessa média</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+        <span><strong style="color:var(--accent)">A externa</strong> lista os alunos desses cursos</span>
+      </div>
+  </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
@@ -7821,7 +7860,7 @@ COMMIT;</div>
     </div>
     <div class="concept-card">
       <h3>Subconsultas</h3>
-      <p>Ideia da subconsulta (J14). A prática fica para amanhã</p>
+      <p>SELECT dentro de outro SELECT, com IN e valor único (J14)</p>
     </div>
   </div>
   <div class="alert alert-info">
@@ -7833,7 +7872,7 @@ COMMIT;</div>
 <!-- SLIDE 16 — Resumo -->
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
-  <h1>Resumo do Dia 7</h1>
+  <h1>Resumo: JOINs e Subconsultas</h1>
   <div style="text-align:left; max-width:800px; margin:0 auto; font-size:1.3rem">
     <ul>
       <li><strong>JOINs:</strong> Combinam colunas de uma ou mais tabelas relacionais com base nos valores das chaves.</li>
@@ -8163,23 +8202,60 @@ COMMIT;</div>
 <!-- SLIDE 12 — Subconsultas -->
 <section class="slide">
   <h1>Subconsultas (Subqueries)</h1>
-  <p>Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar:</p>
-  <div class="code-block"><span class="sql-comment">-- Docentes que ministram cursos com carga > 3500</span>
+  <p style="font-size:1.1rem; margin-bottom:8px">Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar.</p>
+  <div style="display:flex; gap:22px; align-items:stretch; margin-bottom:8px">
+    <div style="flex:0 0 300px; border:3px solid var(--accent); border-radius:14px; padding:8px 12px; background:rgba(0,212,255,0.06)">
+      <div style="color:var(--accent); font-weight:800; font-size:1.05rem; margin-bottom:8px">Consulta externa</div>
+      <div style="border:3px solid #50fa7b; border-radius:10px; padding:10px 12px; background:rgba(80,250,123,0.10)">
+        <div style="color:#50fa7b; font-weight:800; font-size:1.05rem">Subconsulta</div>
+        <div style="color:var(--text-secondary); font-size:0.95rem">roda primeiro e devolve um resultado</div>
+      </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:8px; justify-content:center">
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+        <span>O banco executa a <strong style="color:#50fa7b">subconsulta</strong> e guarda o resultado</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+        <span>A <strong style="color:var(--accent)">consulta externa</strong> usa esse resultado no filtro</span>
+      </div>
+    </div>
+  </div>
+  <div class="code-block" data-highlighted="true" style="font-size:0.95rem; line-height:1.35; padding:12px 18px"><span class="sql-comment">-- Docentes que ministram cursos com carga entre 3500 e 4000</span>
 <span class="sql-keyword">SELECT</span> d.nome
 <span class="sql-keyword">FROM</span> docente d
 <span class="sql-keyword">WHERE</span> d.id <span class="sql-keyword">IN</span> (
-  <span class="sql-keyword">SELECT</span> c.docente_id
+<span style="background:rgba(80,250,123,0.14); border-left:4px solid #50fa7b; display:block; padding-left:10px; margin:2px 0">  <span class="sql-keyword">SELECT</span> c.docente_id
   <span class="sql-keyword">FROM</span> curso c
-  <span class="sql-keyword">WHERE</span> c.carga_horaria > 3500
-    <span class="sql-keyword">AND</span> c.carga_horaria < 4000
-);
+  <span class="sql-keyword">WHERE</span> c.carga_horaria &gt; 3500
+    <span class="sql-keyword">AND</span> c.carga_horaria &lt; 4000</span>);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
-<span class="sql-keyword">SELECT</span> d.nome <span class="sql-keyword">FROM</span> aluno d
-<span class="sql-keyword">WHERE</span> d.curso_id <span class="sql-keyword">IN</span> (
-  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
-  <span class="sql-keyword">WHERE</span> c.carga_horaria > (<span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso)
-);</div>
+<!-- SLIDE 12.5 — Subconsulta com valor calculado -->
+<section class="slide">
+  <h1>Subconsulta com Valor Calculado</h1>
+  <p style="font-size:1.25rem; margin-bottom:12px">A subconsulta também pode <strong>calcular um valor</strong> (como a média) para a consulta de fora comparar. Nesse caso, ela fica <strong>dentro de outra subconsulta</strong>:</p>
+  <div class="code-block" data-highlighted="true" style="font-size:0.95rem; line-height:1.35; padding:12px 18px"><span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
+<span class="sql-keyword">SELECT</span> a.nome <span class="sql-keyword">FROM</span> aluno a
+<span class="sql-keyword">WHERE</span> a.curso_id <span class="sql-keyword">IN</span> (
+<span style="background:rgba(80,250,123,0.14); border-left:4px solid #50fa7b; display:block; padding-left:10px; margin:2px 0">  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
+  <span class="sql-keyword">WHERE</span> c.carga_horaria &gt; (<span style="background:rgba(255,184,108,0.20); border-radius:4px; padding:0 4px"><span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso</span>)</span>);</div>
+  <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px">
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+        <span><strong style="color:#ffb86c">A mais interna</strong> calcula a média de carga horária de todos os cursos</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+        <span><strong style="color:#50fa7b">A do meio</strong> devolve os ids dos cursos acima dessa média</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+        <span><strong style="color:var(--accent)">A externa</strong> lista os alunos desses cursos</span>
+      </div>
+  </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
@@ -8225,7 +8301,7 @@ COMMIT;</div>
     </div>
     <div class="concept-card">
       <h3>Subconsultas</h3>
-      <p>Ideia da subconsulta (J14). A prática fica para amanhã</p>
+      <p>SELECT dentro de outro SELECT, com IN e valor único (J14)</p>
     </div>
   </div>
   <div class="alert alert-info">
@@ -9161,7 +9237,7 @@ WHERE e.devolvido = FALSE
     { num: 3, title: 'DDL: Criando o Banco', date: 'sex 11/12' },
     { num: 4, title: 'Chaves e Integridade', date: 'ter 15/12' },
     { num: 5, title: 'DML: Manipulação de Dados', date: 'qua 16/12' },
-    { num: 6, label: '6-7', title: 'DQL, JOINs e Subconsultas', date: 'qui 17/12' },
+    { num: 6, title: 'DQL, JOINs e Subconsultas', date: 'qui 17/12' },
     { num: 8, title: 'Agregação, Índices e Views', date: 'sex 18/12' },
     { num: 9, title: 'Prova Online', date: 'seg 04/01' },
     { num: 10, title: 'Projeto Final', date: 'ter 05/01' },

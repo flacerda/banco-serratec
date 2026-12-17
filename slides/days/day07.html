@@ -312,23 +312,60 @@
 <!-- SLIDE 12 — Subconsultas -->
 <section class="slide">
   <h1>Subconsultas (Subqueries)</h1>
-  <p>Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar:</p>
-  <div class="code-block"><span class="sql-comment">-- Docentes que ministram cursos com carga > 3500</span>
+  <p style="font-size:1.1rem; margin-bottom:8px">Uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. Útil quando o JOIN seria mais complexo ou quando precisamos de um valor calculado para filtrar.</p>
+  <div style="display:flex; gap:22px; align-items:stretch; margin-bottom:8px">
+    <div style="flex:0 0 300px; border:3px solid var(--accent); border-radius:14px; padding:8px 12px; background:rgba(0,212,255,0.06)">
+      <div style="color:var(--accent); font-weight:800; font-size:1.05rem; margin-bottom:8px">Consulta externa</div>
+      <div style="border:3px solid #50fa7b; border-radius:10px; padding:10px 12px; background:rgba(80,250,123,0.10)">
+        <div style="color:#50fa7b; font-weight:800; font-size:1.05rem">Subconsulta</div>
+        <div style="color:var(--text-secondary); font-size:0.95rem">roda primeiro e devolve um resultado</div>
+      </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:8px; justify-content:center">
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+        <span>O banco executa a <strong style="color:#50fa7b">subconsulta</strong> e guarda o resultado</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+        <span>A <strong style="color:var(--accent)">consulta externa</strong> usa esse resultado no filtro</span>
+      </div>
+    </div>
+  </div>
+  <div class="code-block" data-highlighted="true" style="font-size:0.95rem; line-height:1.35; padding:12px 18px"><span class="sql-comment">-- Docentes que ministram cursos com carga entre 3500 e 4000</span>
 <span class="sql-keyword">SELECT</span> d.nome
 <span class="sql-keyword">FROM</span> docente d
 <span class="sql-keyword">WHERE</span> d.id <span class="sql-keyword">IN</span> (
-  <span class="sql-keyword">SELECT</span> c.docente_id
+<span style="background:rgba(80,250,123,0.14); border-left:4px solid #50fa7b; display:block; padding-left:10px; margin:2px 0">  <span class="sql-keyword">SELECT</span> c.docente_id
   <span class="sql-keyword">FROM</span> curso c
-  <span class="sql-keyword">WHERE</span> c.carga_horaria > 3500
-    <span class="sql-keyword">AND</span> c.carga_horaria < 4000
-);
+  <span class="sql-keyword">WHERE</span> c.carga_horaria &gt; 3500
+    <span class="sql-keyword">AND</span> c.carga_horaria &lt; 4000</span>);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
 
-<span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
-<span class="sql-keyword">SELECT</span> d.nome <span class="sql-keyword">FROM</span> aluno d
-<span class="sql-keyword">WHERE</span> d.curso_id <span class="sql-keyword">IN</span> (
-  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
-  <span class="sql-keyword">WHERE</span> c.carga_horaria > (<span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso)
-);</div>
+<!-- SLIDE 12.5 — Subconsulta com valor calculado -->
+<section class="slide">
+  <h1>Subconsulta com Valor Calculado</h1>
+  <p style="font-size:1.25rem; margin-bottom:12px">A subconsulta também pode <strong>calcular um valor</strong> (como a média) para a consulta de fora comparar. Nesse caso, ela fica <strong>dentro de outra subconsulta</strong>:</p>
+  <div class="code-block" data-highlighted="true" style="font-size:0.95rem; line-height:1.35; padding:12px 18px"><span class="sql-comment">-- Alunos de cursos com carga acima da média</span>
+<span class="sql-keyword">SELECT</span> a.nome <span class="sql-keyword">FROM</span> aluno a
+<span class="sql-keyword">WHERE</span> a.curso_id <span class="sql-keyword">IN</span> (
+<span style="background:rgba(80,250,123,0.14); border-left:4px solid #50fa7b; display:block; padding-left:10px; margin:2px 0">  <span class="sql-keyword">SELECT</span> c.id <span class="sql-keyword">FROM</span> curso c
+  <span class="sql-keyword">WHERE</span> c.carga_horaria &gt; (<span style="background:rgba(255,184,108,0.20); border-radius:4px; padding:0 4px"><span class="sql-keyword">SELECT</span> <span class="sql-function">AVG</span>(carga_horaria) <span class="sql-keyword">FROM</span> curso</span>)</span>);</div>
+  <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px">
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">1</span>
+        <span><strong style="color:#ffb86c">A mais interna</strong> calcula a média de carga horária de todos os cursos</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">2</span>
+        <span><strong style="color:#50fa7b">A do meio</strong> devolve os ids dos cursos acima dessa média</span>
+      </div>
+      <div class="fragment" style="display:flex; align-items:center; gap:14px; padding:10px 16px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:5px solid var(--accent); font-size:1.15rem">
+        <span style="background:var(--accent); color:#0d1117; font-weight:800; border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0">3</span>
+        <span><strong style="color:var(--accent)">A externa</strong> lista os alunos desses cursos</span>
+      </div>
+  </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
