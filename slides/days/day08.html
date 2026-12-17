@@ -3,8 +3,70 @@
 <section class="slide slide-title">
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 8</div>
-  <h1>Agregação, CASE e Views</h1>
-  <h2>COUNT, SUM, AVG, GROUP BY, HAVING, COALESCE, CASE WHEN, Views</h2>
+  <h1>Subconsultas, Agregação, CASE e Views</h1>
+  <h2>Fim das subconsultas, COUNT, SUM, AVG, GROUP BY, HAVING, COALESCE, CASE WHEN, Índices e Views</h2>
+</section>
+
+<!-- SLIDE 1.1 — Subconsultas: continuação (início na aula 7) -->
+<section class="slide">
+  <h1>Subconsultas: Escolha o Operador Certo</h1>
+  <p>Ontem vimos que uma subconsulta é um <strong>SELECT dentro de outro SELECT</strong>. O que decide o operador é <strong>quantos valores</strong> a consulta interna devolve:</p>
+  <div class="concept-grid" style="margin-top:12px">
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>Um valor só</h3>
+      <p>Compare com <code>=</code>, <code>&gt;</code>, <code>&lt;</code>. Ex.: o produto mais caro.</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>Uma lista de valores</h3>
+      <p>Use <code>IN</code> ou <code>NOT IN</code>. Ex.: alunos de cursos de 2400h.</p>
+    </div>
+  </div>
+  <div class="code-block"><span class="sql-comment">-- Um valor: produto(s) com o maior preço</span>
+<span class="sql-keyword">SELECT</span> nome, preco
+<span class="sql-keyword">FROM</span> produto
+<span class="sql-keyword">WHERE</span> preco = (<span class="sql-keyword">SELECT</span> <span class="sql-function">MAX</span>(preco) <span class="sql-keyword">FROM</span> produto);
+
+<span class="sql-comment">-- Uma lista: alunos de cursos com 2400 horas</span>
+<span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> aluno
+<span class="sql-keyword">WHERE</span> curso_id <span class="sql-keyword">IN</span> (<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> curso <span class="sql-keyword">WHERE</span> carga_horaria = 2400);</div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 1.2 — NOT IN e NULL -->
+<section class="slide">
+  <h1>NOT IN: Cuidado com o NULL</h1>
+  <p>Para achar o que <strong>não tem par</strong> (docentes sem curso), usamos <code>NOT IN</code>. Mas se a lista interna tiver um <code>NULL</code>, <strong>nenhuma linha</strong> volta:</p>
+  <div class="code-block"><span class="sql-comment">-- Docentes que não coordenam nenhum curso</span>
+<span class="sql-keyword">SELECT</span> nome
+<span class="sql-keyword">FROM</span> docente
+<span class="sql-keyword">WHERE</span> id <span class="sql-keyword">NOT IN</span> (
+  <span class="sql-keyword">SELECT</span> docente_id <span class="sql-keyword">FROM</span> curso
+  <span class="sql-keyword">WHERE</span> docente_id <span class="sql-keyword">IS NOT NULL</span>   <span class="sql-comment">-- protege contra NULL</span>
+);</div>
+  <div class="alert alert-warning" style="margin-top:10px">
+    <code>id NOT IN (1, 2, NULL)</code> nunca é verdadeiro: o banco não sabe se o id é diferente de "desconhecido". Sempre filtre <code>IS NOT NULL</code> na subconsulta.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
+</section>
+
+<!-- SLIDE 1.3 — Subconsulta ou JOIN? -->
+<section class="slide">
+  <h1>Subconsulta ou JOIN?</h1>
+  <div class="concept-grid" style="margin-top:12px">
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <h3>Prefira JOIN quando</h3>
+      <p>Precisa <strong>mostrar colunas</strong> das duas tabelas no resultado.</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent-secondary)">
+      <h3>Prefira subconsulta quando</h3>
+      <p>Só quer <strong>filtrar</strong> por um valor calculado (média, máximo) ou por uma lista de outra tabela.</p>
+    </div>
+  </div>
+  <div class="alert alert-success" style="margin-top:10px">
+    Em muitos casos os dois chegam ao mesmo resultado. Escolha o que deixa a consulta mais fácil de ler.
+  </div>
+  <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <!-- SLIDE 2 — Ponte com o Dia 7 -->
@@ -371,5 +433,5 @@
       <li><strong>Views:</strong> Salvam subconsultas complexas como tabelas virtuais.</li>
     </ul>
   </div>
-  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Amanhã: Aprofundando no PostgreSQL (Dias 9 e 10 serão revisões e práticas)! 🚀</p>
+  <p style="margin-top:30px; color:var(--text-secondary); font-size:1.2rem; font-weight:bold;">Próximos encontros: Prova Online (seg 04/01) e Projeto Final (ter 05/01)! 🚀</p>
 </section>
