@@ -9019,29 +9019,25 @@ HAVING COUNT(*) > 2;</div>
 </section>
 
 <section class="slide">
-  <h1>Projeto Final</h1>
+  <h1>Projeto Final: Trabalho em Grupo</h1>
   <div class="two-columns">
     <div class="column">
-      <h3>Descrição</h3>
-      <p>Modelar e implementar um banco de dados completo para um tema à sua escolha:</p>
+      <h3>O que fazer</h3>
+      <p>Cada grupo constrói o banco de dados do <strong>cenário sorteado</strong> em 17/12: modelagem, criação, dados e consultas.</p>
       <ul>
-        <li>Sistema de biblioteca</li>
-        <li>Loja virtual</li>
-        <li>Clínica médica</li>
-        <li>Escola / universidade</li>
-        <li>Restaurante / delivery</li>
-        <li>Rede social simplificada</li>
+        <li>As instruções do seu cenário (PDF) estão no <strong>portal do aluno</strong>, em "Seu trabalho final em grupo"</li>
+        <li>Lá também aparecem os <strong>colegas do seu grupo</strong></li>
+        <li>Não há ponto de controle: a divisão de tarefas é do grupo</li>
       </ul>
     </div>
     <div class="column">
       <h3>Requisitos Mínimos</h3>
       <ul>
-        <li>Mínimo <strong>4 tabelas</strong> relacionadas</li>
-        <li>Pelo menos 1 relacionamento <strong>1:N</strong> — (1,1):(0,N)</li>
-        <li>Pelo menos 1 relacionamento <strong>N:M</strong> — (0,N):(0,N)</li>
-        <li>Script SQL com CREATE TABLE + INSERT</li>
-        <li>Mínimo <strong>5 consultas</strong> úteis (com JOIN, GROUP BY)</li>
-        <li>Diagrama ER</li>
+        <li>Mínimo <strong>6 tabelas</strong> relacionadas</li>
+        <li>Relacionamentos <strong>1:N</strong> e <strong>N:M com atributos</strong></li>
+        <li>Uma tabela de <strong>histórico</strong> e uma <strong>FK opcional</strong></li>
+        <li>Dados: 10 linhas nas tabelas principais, 30 nas de movimento</li>
+        <li>Consultas <strong>C1 a C8</strong>, uma <strong>View</strong>, um <strong>índice</strong> e o <strong>desafio final</strong></li>
       </ul>
     </div>
   </div>
@@ -9049,23 +9045,23 @@ HAVING COUNT(*) > 2;</div>
 </section>
 
 <section class="slide">
-  <h1>Projeto Final - Entrega</h1>
+  <h1>Projeto Final: Entrega</h1>
   <div class="concept-grid">
     <div class="concept-card">
-      <h3>Entrega</h3>
-      <p>Arquivo .sql com todo o script</p>
+      <h3>O que entregar</h3>
+      <p>Um arquivo <strong>.sql</strong> que roda do zero, o <strong>DER</strong> e um <strong>README</strong> curto</p>
     </div>
     <div class="concept-card">
       <h3>Prazo</h3>
-      <p>Dia 10 - apresentação em sala</p>
+      <p>Terça, 05/01: entrega e apresentação em sala</p>
     </div>
     <div class="concept-card">
       <h3>Apresentação</h3>
-      <p>5-10 minutos por grupo/individual</p>
+      <p>10 minutos por grupo, e cada aluno responde uma pergunta</p>
     </div>
   </div>
   <div class="alert alert-success" style="margin-top:20px">
-    O projeto deve funcionar no PostgreSQL. Teste tudo antes de apresentar!
+    Antes de entregar, rodem o .sql inteiro em um banco <strong>vazio</strong> do PostgreSQL. Se ele não roda do zero, perde pontos!
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
@@ -9085,41 +9081,44 @@ HAVING COUNT(*) > 2;</div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-logo">
   <div class="day-badge">Dia 10</div>
   <h1>Projeto Final</h1>
-  <h2>Apresentação dos projetos e encerramento do curso</h2>
+  <h2>Apresentação dos trabalhos em grupo e encerramento do curso</h2>
 </section>
 
 <section class="slide">
   <h1>Critérios de Avaliação</h1>
   <table class="table-visual">
-    <tr><th>Critério</th><th>Peso</th><th>Detalhes</th></tr>
-    <tr><td><strong>Modelagem</strong></td><td>25%</td><td>DER correto, normalização, relacionamentos bem definidos</td></tr>
-    <tr><td><strong>DDL</strong></td><td>25%</td><td>CREATE TABLE, tipos de dados, PK, FK, constraints</td></tr>
-    <tr><td><strong>DML</strong></td><td>15%</td><td>INSERT com dados realistas e consistentes</td></tr>
-    <tr><td><strong>Consultas</strong></td><td>25%</td><td>SELECT com JOIN, GROUP BY, HAVING, subconsultas</td></tr>
-    <tr><td><strong>Apresentação</strong></td><td>10%</td><td>Clareza, organização, domínio do conteúdo</td></tr>
+    <tr><th>Critério</th><th>Pontos</th><th>Detalhes</th></tr>
+    <tr><td><strong>Modelagem</strong></td><td>20</td><td>DER correto; N:M com atributo, histórico e FK opcional bem resolvidos</td></tr>
+    <tr><td><strong>DDL</strong></td><td>15</td><td>CREATE TABLE, tipos, PK, FK, constraints; o .sql roda do zero</td></tr>
+    <tr><td><strong>DML</strong></td><td>10</td><td>INSERT com dados realistas e consistentes</td></tr>
+    <tr><td><strong>Consultas</strong></td><td>20</td><td>C1 a C8: JOIN, GROUP BY, HAVING, subconsulta, View e índice</td></tr>
+    <tr><td><strong>Desafio final</strong></td><td>10</td><td>Resolvido e demonstrado com o antes e o depois</td></tr>
+    <tr><td><strong>Apresentação</strong></td><td>5</td><td>Clareza, organização, domínio do conteúdo</td></tr>
+    <tr><td><strong>Parte individual</strong></td><td>20</td><td>Consultas assinadas por cada aluno e resposta à pergunta do professor</td></tr>
   </table>
+  <p style="margin-top:12px">Total de <strong>100 pontos</strong>; nota mínima: <strong>60</strong>.</p>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <section class="slide">
   <h1>Roteiro da Apresentação</h1>
   <ol>
-    <li><strong>Tema escolhido</strong> — qual problema o banco resolve?</li>
-    <li><strong>Diagrama ER</strong> — mostrar as entidades e relacionamentos</li>
-    <li><strong>Estrutura das tabelas</strong> — CREATE TABLE no pgAdmin</li>
-    <li><strong>Dados inseridos</strong> — mostrar registros populados</li>
-    <li><strong>Consultas</strong> — executar as 5+ consultas ao vivo</li>
-    <li><strong>Desafios</strong> — o que foi mais difícil?</li>
+    <li><strong>O cenário</strong> — qual problema o banco resolve?</li>
+    <li><strong>Diagrama ER</strong> — entidades e relacionamentos</li>
+    <li><strong>Decisões de modelagem</strong> — a N:M com atributo, o histórico e a FK opcional</li>
+    <li><strong>O .sql rodando</strong> — tabelas e dados criados do zero no pgAdmin</li>
+    <li><strong>Consultas</strong> — C1 a C8 ao vivo, a View e o desafio final com o antes e o depois</li>
+    <li><strong>Desafios</strong> — o que foi mais difícil? Cada aluno responde uma pergunta</li>
   </ol>
   <div class="alert alert-info" style="margin-top:15px">
-    Tempo por apresentação: <strong>5 a 10 minutos</strong>. Seja objetivo!
+    Tempo por grupo: <strong>10 minutos</strong>. Dividam a fala entre todos!
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
 </section>
 
 <section class="slide">
   <h1>Exemplo de Estrutura</h1>
-  <p>Projeto: <strong>Sistema de Biblioteca</strong></p>
+  <p>Exemplo de <strong>outro tema</strong> (Sistema de Biblioteca), só para ilustrar o nível esperado:</p>
   <div class="er-diagram" style="flex-direction:column; gap:20px;">
     <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap; justify-content:center;">
       <div class="er-entity">autores<br><span style="font-size:0.7rem">id, nome, pais</span></div>
@@ -9168,13 +9167,13 @@ WHERE e.devolvido = FALSE
 <section class="slide">
   <h1>Ordem das Apresentações</h1>
   <div class="alert alert-info" style="font-size:1.2rem; text-align:center; padding:30px">
-    A ordem será definida no dia da apresentação<br>(sorteio ou voluntários primeiro).
+    São 7 grupos de 10 minutos. A ordem será definida no dia<br>(sorteio ou voluntários primeiro).
   </div>
   <div class="concept-grid" style="margin-top:30px">
     <div class="concept-card">
       <div class="card-icon">💻</div>
       <h3>Prepare-se</h3>
-      <p>Deixe o pgAdmin aberto com o banco conectado e as queries prontas</p>
+      <p>Deixe o pgAdmin aberto, o .sql já testado em banco vazio e as queries prontas</p>
     </div>
     <div class="concept-card">
       <div class="card-icon">🎯</div>
@@ -9184,7 +9183,7 @@ WHERE e.devolvido = FALSE
     <div class="concept-card">
       <div class="card-icon">❓</div>
       <h3>Perguntas</h3>
-      <p>Esteja preparado para responder sobre suas decisões de modelagem</p>
+      <p>Cada aluno responde sobre as consultas que assinou e sobre as decisões de modelagem</p>
     </div>
   </div>
   <img src="assets/serratec-logo.svg" alt="Serratec" class="slide-footer-logo">
