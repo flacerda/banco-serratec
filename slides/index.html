@@ -9879,7 +9879,14 @@ WHERE e.devolvido = FALSE
     #sa-acoes button:disabled { opacity: .45; cursor: default; }
     #sa-rodape { margin-top: 20px; font-size: .95rem; color: #6e7681; }
     #sa-rodape a { color: #8b949e; cursor: pointer; text-decoration: underline; }
-    @media print { #sa-btn, #sa-overlay { display: none !important; } }
+    .sa-wrap { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; min-height: 34px; }
+    .sa-q { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.1rem; line-height: 1;
+      background: var(--accent, #58a6ff); color: #0d1117; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+    .sa-q:hover { filter: brightness(1.15); transform: scale(1.08); }
+    .sa-chip { font-size: 1.15rem; font-weight: 800; color: #8b949e; }
+    .sa-chip.fim { color: #3fb950; animation: sa-pop .4s ease-out; }
+    .sa-chip.aviso { color: #f0883e; font-weight: 600; font-size: .95rem; }
+    @media print { #sa-btn, #sa-overlay, .sa-wrap { display: none !important; } }
   </style>
   <button id="sa-btn" type="button" title="Sortear um aluno presente (S)">🎲 Sortear aluno</button>
   <div id="sa-overlay" role="dialog" aria-modal="true" aria-label="Sorteio de aluno">
@@ -9920,7 +9927,7 @@ WHERE e.devolvido = FALSE
     function aleatorio(n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
 
     function buscar(aula) {
-      return fetch('/api/professor/chamada?aula=' + aula, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      return fetch('/api/professor/chamada?aula=' + aula, { credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' } })
         .then(function (r) { if (!r.ok) throw new Error('sem acesso'); return r.json(); })
         .then(function (d) { return (d.alunos || []).filter(function (a) { return a.presente; }); });
     }
@@ -9928,7 +9935,9 @@ WHERE e.devolvido = FALSE
     function atualizarBotao() {
       var ativo = document.querySelector('.slide.active');
       var aula = aulaDoHash();
-      btn.classList.toggle('on', !!(liberado && aula && exercicio(ativo)));
+      var vale = !!(liberado && aula && exercicio(ativo));
+      var n = vale ? decorar(ativo) : 0;
+      btn.classList.toggle('on', vale && n === 0);
     }
     function testarAcesso() {
       var aula = aulaDoHash();
@@ -9939,18 +9948,11 @@ WHERE e.devolvido = FALSE
     function abrir() { ov.classList.add('on'); sortear(); }
     function fechar() { ov.classList.remove('on'); girando = false; }
 
-    function sortear() {
-      if (girando) return;
-      var aula = aulaDoHash(); if (!aula) return;
-      girando = true; btnOutro.disabled = true;
-      elNome.className = 'roda'; elNome.textContent = '…'; elMsg.textContent = ''; elRod.textContent = '';
-      buscar(aula).then(function (presentes) {
+    // Escolhe um presente que ainda nao saiu nesta aula (sem repetir ate acabar a rodada).
+    function escolher(aula) {
+      return buscar(aula).then(function (presentes) {
         cache = presentes;
-        if (!presentes.length) {
-          elNome.className = ''; elNome.textContent = 'Ninguém presente';
-          elMsg.textContent = 'Faça a chamada da aula ' + aula + ' no painel do professor (aba Chamada) e tente de novo.';
-          girando = false; btnOutro.disabled = false; return;
-        }
+        if (!presentes.length) return { vazio: true };
         var feitos = lerSorteados(aula);
         var ids = presentes.map(function (a) { return a.id; });
         var pool = presentes.filter(function (a) { return feitos.indexOf(a.id) < 0; });
@@ -9959,6 +9961,22 @@ WHERE e.devolvido = FALSE
         var vencedor = pool[aleatorio(pool.length)];
         feitos = feitos.filter(function (id) { return ids.indexOf(id) >= 0; }); feitos.push(vencedor.id);
         gravarSorteados(aula, feitos);
+        return { vencedor: vencedor, presentes: presentes, feitos: feitos, nova: nova };
+      });
+    }
+
+    function sortear() {
+      if (girando) return;
+      var aula = aulaDoHash(); if (!aula) return;
+      girando = true; btnOutro.disabled = true;
+      elNome.className = 'roda'; elNome.textContent = '…'; elMsg.textContent = ''; elRod.textContent = '';
+      escolher(aula).then(function (r) {
+        if (r.vazio) {
+          elNome.className = ''; elNome.textContent = 'Ninguém presente';
+          elMsg.textContent = 'Faça a chamada da aula ' + aula + ' no painel do professor (aba Chamada) e tente de novo.';
+          girando = false; btnOutro.disabled = false; return;
+        }
+        var presentes = r.presentes, vencedor = r.vencedor, feitos = r.feitos, nova = r.nova;
         var passos = 20, i = 0;
         (function tick() {
           if (!ov.classList.contains('on')) { girando = false; return; }
@@ -9975,11 +9993,54 @@ WHERE e.devolvido = FALSE
           }
         })();
       }, function () {
-        if (cache.length) { elMsg.textContent = 'Sem conexão: usando a lista da última busca.'; }
         elNome.className = ''; elNome.textContent = 'Sem acesso à chamada';
         elMsg.textContent = 'Entre como professor em /professor e abra os slides de lá.';
         girando = false; btnOutro.disabled = false;
       });
+    }
+
+    // Botao por pergunta: sorteia ali mesmo e mostra o nome ao lado da pergunta.
+    function alvosDaSlide(s) {
+      var ja = s.querySelectorAll('[data-sa]');
+      if (ja.length) return Array.prototype.slice.call(ja);
+      var rows = Array.prototype.filter.call(s.querySelectorAll('.sv-ans tr'), function (tr) { return tr.querySelector('td'); })
+        .map(function (tr) { return tr.querySelector('td'); });
+      if (rows.length) return rows;
+      var nums = Array.prototype.filter.call(s.querySelectorAll('.fragment'), function (f) {
+        var c = f.firstElementChild; return c && c.tagName === 'SPAN' && /^\d+$/.test(c.textContent.trim());
+      });
+      if (nums.length) return nums;
+      var cards = s.querySelectorAll('.concept-card');
+      if (cards.length) return Array.prototype.slice.call(cards);
+      var q = s.querySelector('.alert-warning');
+      return q ? [q] : [];
+    }
+    function sortearNaPergunta(chip, botao) {
+      var aula = aulaDoHash(); if (!aula || botao.disabled) return;
+      botao.disabled = true; chip.className = 'sa-chip'; chip.textContent = '…';
+      escolher(aula).then(function (r) {
+        if (r.vazio) { chip.className = 'sa-chip aviso'; chip.textContent = 'Ninguém presente: faça a chamada.'; botao.disabled = false; return; }
+        var i = 0, passos = 14;
+        (function tick() {
+          if (i < passos) { chip.textContent = bonito(r.presentes[aleatorio(r.presentes.length)].nome); i++; setTimeout(tick, 40 + i * i * 0.7); }
+          else { chip.className = 'sa-chip fim'; chip.textContent = bonito(r.vencedor.nome) + (r.nova ? '  (nova rodada)' : ''); botao.disabled = false; }
+        })();
+      }, function () { chip.className = 'sa-chip aviso'; chip.textContent = 'Sem acesso à chamada.'; botao.disabled = false; });
+    }
+    function decorar(s) {
+      var alvos = alvosDaSlide(s);
+      alvos.forEach(function (el) {
+        if (el.getAttribute('data-sa')) return;
+        el.setAttribute('data-sa', '1');
+        var w = document.createElement('div'); w.className = 'sa-wrap';
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'sa-q'; b.title = 'Sortear aluno para esta pergunta'; b.textContent = '🎲';
+        var c = document.createElement('span'); c.className = 'sa-chip';
+        w.appendChild(b); w.appendChild(c);
+        w.addEventListener('click', function (e) { e.stopPropagation(); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); sortearNaPergunta(c, b); });
+        el.insertBefore(w, el.firstChild);
+      });
+      return alvos.length;
     }
 
     btn.addEventListener('click', abrir);
