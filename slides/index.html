@@ -9928,14 +9928,14 @@ WHERE e.devolvido = FALSE
 
     function buscar(aula) {
       return fetch('/api/professor/chamada?aula=' + aula, { credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' } })
-        .then(function (r) { if (!r.ok) throw new Error('sem acesso'); return r.json(); })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (d) { return (d.alunos || []).filter(function (a) { return a.presente; }); });
     }
 
     function atualizarBotao() {
       var ativo = document.querySelector('.slide.active');
       var aula = aulaDoHash();
-      var vale = !!(liberado && aula && exercicio(ativo));
+      var vale = !!(aula && /^https?:$/.test(location.protocol) && exercicio(ativo));
       var n = vale ? decorar(ativo) : 0;
       btn.classList.toggle('on', vale && n === 0);
     }
@@ -9992,9 +9992,9 @@ WHERE e.devolvido = FALSE
             girando = false; btnOutro.disabled = false;
           }
         })();
-      }, function () {
+      }, function (e) {
         elNome.className = ''; elNome.textContent = 'Sem acesso à chamada';
-        elMsg.textContent = 'Entre como professor em /professor e abra os slides de lá.';
+        elMsg.textContent = 'Erro: ' + ((e && e.message) || 'desconhecido') + '. Recarregue a página e entre como professor.';
         girando = false; btnOutro.disabled = false;
       });
     }
@@ -10025,7 +10025,7 @@ WHERE e.devolvido = FALSE
           if (i < passos) { chip.textContent = bonito(r.presentes[aleatorio(r.presentes.length)].nome); i++; setTimeout(tick, 40 + i * i * 0.7); }
           else { chip.className = 'sa-chip fim'; chip.textContent = bonito(r.vencedor.nome) + (r.nova ? '  (nova rodada)' : ''); botao.disabled = false; }
         })();
-      }, function () { chip.className = 'sa-chip aviso'; chip.textContent = 'Sem acesso à chamada.'; botao.disabled = false; });
+      }, function (e) { chip.className = 'sa-chip aviso'; chip.textContent = 'Não consegui ler a chamada (' + ((e && e.message) || 'erro') + '). Recarregue a página e entre como professor.'; botao.disabled = false; });
     }
     function decorar(s) {
       var alvos = alvosDaSlide(s);
